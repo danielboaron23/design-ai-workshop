@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m2-06 · Orchestration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-blocks .bl-stack{margin-top:32px;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;}
+.bl-layer{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:32px 42px;border-radius:20px;}
+.bl-layer.a{background:var(--inkd);border:2px solid rgba(99,85,245,.4);}
+.bl-layer.b{background:var(--teald);border:1px solid rgba(0,212,160,.32);margin:0 32px;}
+.bl-layer.c{background:var(--amberd);border:1px solid rgba(240,165,0,.3);margin:0 64px;}
+.bl-layer .bl-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.bl-layer.a .bl-n{color:var(--ink2);}
+.bl-layer.b .bl-n{color:var(--teal);}
+.bl-layer.c .bl-n{color:var(--amber);}
+.bl-layer .bl-t{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--w);margin-top:4px;line-height:1;}
+.bl-layer .bl-d{font-size:22px;color:var(--w2);line-height:1.4;font-weight:300;max-width:480px;text-align:right;}
+.bl-layer .bl-d strong{color:var(--w);font-weight:500;}
+.bl-layer .bl-role{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:8px;white-space:nowrap;}
+.bl-layer.a .bl-role{background:rgba(99,85,245,.22);color:var(--ink2);}
+.bl-layer.b .bl-role{background:rgba(0,212,160,.18);color:var(--teal);}
+.bl-layer.c .bl-role{background:rgba(240,165,0,.18);color:var(--amber);}
+
+.s-insight{justify-content:center;}
+.s-insight .in-center{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:40px;}
+.in-arrow-chain{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;}
+.in-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 36px;font-family:var(--mono);font-size:26px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:180px;}
+.in-box.sk{border-color:rgba(99,85,245,.4);color:var(--ink2);}
+.in-box.cc{border-color:rgba(0,212,160,.32);color:var(--teal);}
+.in-box.mcp{border-color:rgba(240,165,0,.32);color:var(--amber);}
+.in-box .ib-t{font-size:28px;}
+.in-box .ib-s{font-family:var(--sans);font-weight:400;font-size:18px;color:var(--w3);}
+.in-arrow{font-family:var(--mono);font-size:40px;color:var(--w3);font-weight:400;}
+.in-line{font-size:42px;font-weight:800;color:var(--w);text-align:center;line-height:1.2;letter-spacing:-.02em;max-width:1400px;}
+.in-line em{font-style:normal;color:var(--ink2);}
+
+.s-pipeline .pipe-title{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);margin-top:16px;margin-bottom:12px;text-align:center;font-weight:500;}
+.s-pipeline .pipeline{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:0;
+  flex:1;margin-top:20px;align-items:stretch;
+}
+.pipe-stage{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:12px;position:relative;}
+.pipe-stage.trig{border-color:rgba(99,85,245,.4);}
+.pipe-stage.read{border-color:rgba(240,165,0,.35);}
+.pipe-stage.proc{border-color:rgba(0,212,160,.32);}
+.pipe-stage.write{border-color:rgba(240,165,0,.35);}
+.pipe-stage.ext{border-color:rgba(148,136,255,.35);}
+.pipe-stage .ps-n{font-family:var(--mono);font-size:18px;letter-spacing:.1em;color:var(--w3);}
+.pipe-stage .ps-tool{font-family:var(--mono);font-size:19px;font-weight:600;}
+.pipe-stage.trig .ps-tool{color:var(--ink2);}
+.pipe-stage.read .ps-tool{color:var(--amber);}
+.pipe-stage.proc .ps-tool{color:var(--teal);}
+.pipe-stage.write .ps-tool{color:var(--amber);}
+.pipe-stage.ext .ps-tool{color:#b8b0ff;}
+.pipe-stage .ps-t{font-size:22px;font-weight:700;color:var(--w);line-height:1.15;letter-spacing:-.01em;}
+.pipe-stage .ps-d{font-size:18px;line-height:1.4;color:var(--w2);font-weight:300;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);}
+.pipe-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:32px;color:var(--w3);font-weight:400;padding:0 8px;}
+.s-pipeline .pipe-legend{margin-top:28px;padding:22px 32px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--w);line-height:1.4;}
+.s-pipeline .pipe-legend .lg{display:flex;align-items:center;gap:12px;}
+.s-pipeline .pipe-legend .lg .d{width:14px;height:14px;border-radius:4px;}
+.s-pipeline .pipe-legend .lg .lbl{font-family:var(--mono);font-size:20px;color:var(--w2);letter-spacing:.06em;}
+
+.s-anatomy .ana-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.ana-code{background:#04040a;border:1px solid var(--line);border-radius:18px;padding:36px 40px;font-family:var(--mono);font-size:20px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;position:relative;overflow:hidden;}
+.ana-code::before{content:".claude/skills/critique-screen/SKILL.md";position:absolute;top:-12px;right:24px;background:var(--ink);color:#fff;padding:4px 12px;border-radius:5px;font-size:16px;font-weight:700;letter-spacing:.08em;}
+.ana-code .fm{color:#4a4a5e;}
+.ana-code .k{color:var(--ink2);font-weight:700;}
+.ana-code .v{color:var(--w);}
+.ana-code .h{color:#ffc14d;font-weight:700;}
+.ana-code .trig{color:var(--teal);}
+.ana-code .path{color:var(--amber);}
+.ana-code .c{color:#4a4a5e;}
+.ana-explain{display:flex;flex-direction:column;gap:20px;justify-content:center;}
+.ana-explain h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.ana-explain h3 em{font-style:normal;color:var(--ink2);}
+.ana-explain .ae-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.ana-explain .ae-d strong{color:var(--w);font-weight:500;}
+.ana-rows{display:flex;flex-direction:column;gap:12px;}
+.ana-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 22px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;}
+.ana-row .n{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--ink2);}
+.ana-row .t{font-size:21px;color:var(--w);line-height:1.4;}
+.ana-row .t strong{color:var(--w);font-weight:600;}
+.ana-row .t code{font-family:var(--mono);font-size:19px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.s-walk .walk-layout{display:flex;flex-direction:column;gap:16px;margin-top:32px;flex:1;}
+.walk-step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px 32px;display:grid;grid-template-columns:100px 1fr 2fr;gap:28px;align-items:center;}
+.walk-step.a{border-color:rgba(99,85,245,.3);}
+.walk-step.b{border-color:rgba(240,165,0,.3);}
+.walk-step.c{border-color:rgba(0,212,160,.3);}
+.walk-step.d{border-color:rgba(255,152,128,.3);}
+.walk-step.e{border-color:rgba(148,136,255,.3);}
+.walk-step .ws-n{font-family:var(--mono);font-size:48px;font-weight:900;line-height:.85;letter-spacing:-.04em;}
+.walk-step.a .ws-n{color:var(--ink2);}
+.walk-step.b .ws-n{color:var(--amber);}
+.walk-step.c .ws-n{color:var(--teal);}
+.walk-step.d .ws-n{color:#ff9880;}
+.walk-step.e .ws-n{color:#b8b0ff;}
+.walk-step .ws-body .ws-tool{font-family:var(--mono);font-size:19px;letter-spacing:.08em;color:var(--w3);margin-bottom:4px;}
+.walk-step .ws-body .ws-t{font-size:24px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.01em;}
+.walk-step .ws-body .ws-d{font-size:20px;color:var(--w2);line-height:1.4;font-weight:300;margin-top:6px;}
+.walk-step .ws-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:14px 20px;font-family:var(--mono);font-size:18px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;}
+.walk-step .ws-code .tag{color:var(--teal);font-weight:600;}
+.walk-step .ws-code .arg{color:var(--amber);}
+.walk-step .ws-code .v{color:var(--w);}
+.walk-step .ws-code .c{color:#4a4a5e;}
+
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:28px;}
+.s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.demo-step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:flex-start;}
+.demo-step .dsn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);background:rgba(0,212,160,.14);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.demo-step .dst{font-size:22px;line-height:1.4;color:var(--w);padding-top:10px;}
+.demo-step .dst strong{color:var(--w);font-weight:600;}
+.demo-step .dst code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-side{display:flex;flex-direction:column;gap:20px;}
+.demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time strong{color:var(--teal);}
+
+.s-compare .cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.cm-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.cm-col.old{border-color:rgba(255,107,80,.3);}
+.cm-col.new{border-color:rgba(0,212,160,.32);}
+.cm-col .cm-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.cm-col.old .cm-h{color:var(--coral);}
+.cm-col.new .cm-h{color:var(--teal);}
+.cm-col .cm-t{font-size:40px;font-weight:800;line-height:1.05;color:var(--w);letter-spacing:-.02em;}
+.cm-col .cm-t em{font-style:normal;}
+.cm-col.old .cm-t em{color:var(--coral);}
+.cm-col.new .cm-t em{color:var(--teal);}
+.cm-col .cm-steps{display:flex;flex-direction:column;gap:10px;}
+.cm-col .cm-step{font-size:22px;line-height:1.4;color:var(--w);display:flex;gap:14px;align-items:flex-start;padding:12px 18px;background:var(--bg3);border-radius:8px;}
+.cm-col .cm-step .icn{font-size:20px;line-height:1;}
+.cm-col .cm-step strong{color:var(--w);font-weight:600;}
+.cm-col .cm-total{margin-top:auto;padding:20px 24px;border-radius:12px;font-family:var(--mono);font-size:36px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;}
+.cm-col.old .cm-total{background:rgba(255,107,80,.1);color:var(--coral);border:1px solid rgba(255,107,80,.3);}
+.cm-col.new .cm-total{background:rgba(0,212,160,.1);color:var(--teal);border:1px solid rgba(0,212,160,.3);}
+.cm-col .cm-total .lbl{font-size:20px;color:var(--w2);font-weight:400;letter-spacing:.1em;text-transform:uppercase;}
+
+.s-more .more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.more-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.more-card.a{border-color:rgba(99,85,245,.28);}
+.more-card.b{border-color:rgba(0,212,160,.28);}
+.more-card .mc-cmd{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.01em;}
+.more-card.a .mc-cmd{color:var(--ink2);}
+.more-card.b .mc-cmd{color:var(--teal);}
+.more-card .mc-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.more-card .mc-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.more-card .mc-d strong{color:var(--w);font-weight:500;}
+.more-pipe{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg3);border-radius:10px;flex-wrap:wrap;margin-top:auto;}
+.more-pipe .mp-n{font-family:var(--mono);font-size:19px;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--w);}
+.more-pipe .mp-n.mcp{background:rgba(240,165,0,.16);color:var(--amber);}
+.more-pipe .mp-n.file{background:rgba(0,212,160,.14);color:var(--teal);}
+.more-pipe .mp-n.ext{background:rgba(148,136,255,.16);color:#b8b0ff;}
+.more-pipe .mp-a{font-family:var(--mono);color:var(--w3);font-size:18px;}
+
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 2 · 6 במאי 2026</div>
+  <div class="lesson-tag">שיעור 06 · מודול 2</div>
+  <h1 class="hero">Skill + MCP<br><em>+ Claude Code.</em></h1>
+  <div class="cover-lede">שלושה אבני הבניין נפגשים. Skill מזהה, Claude Code מריץ, MCP מחבר החוצה. <code>/critique-screen</code> משלב את כולם.</div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>04 / 13 · ~35 דק'</span>
+  </div>
+</section>
+
+<section data-label="blocks" class="s-blocks">
+  <div class="kicker">הפתיחה · שלושה אבני בניין</div>
+  <h1 class="title-sm">כל אחד לבד <em>טוב.</em> יחד <em>עוצמה.</em></h1>
+
+  <div class="bl-stack">
+    <div class="bl-layer a">
+      <div>
+        <div class="bl-n">אבן 01</div>
+        <div class="bl-t">Skill</div>
+      </div>
+      <div class="bl-d">מזהה מתי הבקשה מתאימה · טוען הוראות · מה שעוזר עובר אוטומטית</div>
+      <div class="bl-role">ה-"מוח"</div>
+    </div>
+
+    <div class="bl-layer b">
+      <div>
+        <div class="bl-n">אבן 02</div>
+        <div class="bl-t">Claude Code</div>
+      </div>
+      <div class="bl-d">מריץ את הפעולה · קורא/עורך קבצים · מחליט על tool calls</div>
+      <div class="bl-role">ה-"גוף"</div>
+    </div>
+
+    <div class="bl-layer c">
+      <div>
+        <div class="bl-n">אבן 03</div>
+        <div class="bl-t">MCP</div>
+      </div>
+      <div class="bl-d">מחבר לכלים חיצוניים · Figma, GitHub, Slack, Drive · מעבר לתיקייה</div>
+      <div class="bl-role">ה-"ידיים"</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="insight" class="s-insight">
+  <div class="kicker">01 / התובנה</div>
+  <h1 class="title-sm">Skills <em>יכולות להפעיל MCPs.</em></h1>
+
+  <div class="in-center">
+    <div class="in-arrow-chain">
+      <div class="in-box sk">
+        <div class="ib-t">SKILL.md</div>
+        <div class="ib-s">Trigger + instructions</div>
+      </div>
+      <div class="in-arrow">→</div>
+      <div class="in-box cc">
+        <div class="ib-t">Claude Code</div>
+        <div class="ib-s">Orchestrator</div>
+      </div>
+      <div class="in-arrow">→</div>
+      <div class="in-box mcp">
+        <div class="ib-t">Figma MCP</div>
+        <div class="ib-s">External tool</div>
+      </div>
+    </div>
+
+    <div class="in-line">
+      Skill אומרת מה — Claude Code מבצע — <em>MCP מגיע לכלים.</em>
+    </div>
+
+    <div class="in-line" style="font-size:28px;font-weight:300;color:var(--w2);">
+      זה אומר: <strong style="color:var(--w);font-weight:500;">פקודה אחת</strong> יכולה להפעיל flow של 6-7 פעולות בין 3 כלים שונים. בלי שהמשתמש יחשוב על שום דבר.
+    </div>
+  </div>
+</section>
+
+<section data-label="pipeline" class="s-pipeline">
+  <div class="kicker">02 / Pipeline · /critique-screen</div>
+  <h1 class="title-sm">שש תחנות. <em>פקודה אחת.</em></h1>
+  <div class="pipe-title">TRIGGER: המשתמש כותב <code style="font-family:var(--mono);color:var(--teal);">/critique-screen &lt;figma-url&gt;</code></div>
+
+  <div class="pipeline">
+    <div class="pipe-stage trig">
+      <div class="ps-n">01 · DETECT</div>
+      <div class="ps-tool">Skill</div>
+      <div class="ps-t">טוענת SKILL.md</div>
+      <div class="ps-d">ה-description מזהה trigger · Claude Code טוען הוראות</div>
+    </div>
+
+    <div class="pipe-arrow">→</div>
+
+    <div class="pipe-stage read">
+      <div class="ps-n">02 · READ</div>
+      <div class="ps-tool">Figma MCP</div>
+      <div class="ps-t">get_figma_file</div>
+      <div class="ps-d">קריאת המסך · טקסט · צבעים · components</div>
+    </div>
+
+    <div class="pipe-arrow">→</div>
+
+    <div class="pipe-stage proc">
+      <div class="ps-n">03 · ANALYZE</div>
+      <div class="ps-tool">Claude Code</div>
+      <div class="ps-t">ניתוח · מוצא bugs</div>
+      <div class="ps-d">משווה ל-CLAUDE.md + brand tokens</div>
+    </div>
+
+    <div class="pipe-arrow">→</div>
+
+    <div class="pipe-stage write">
+      <div class="ps-n">04 · WRITE</div>
+      <div class="ps-tool">File Write</div>
+      <div class="ps-t">briefs/audit.md</div>
+      <div class="ps-d">דוח מובנה · commit-able</div>
+    </div>
+
+    <div class="pipe-arrow">→</div>
+
+    <div class="pipe-stage ext">
+      <div class="ps-n">05 · CREATE</div>
+      <div class="ps-tool">GitHub MCP</div>
+      <div class="ps-t">create_issue</div>
+      <div class="ps-d">issue לכל bug · labels · assignees</div>
+    </div>
+  </div>
+
+  <div class="pipe-legend">
+    <div class="lg"><span class="d" style="background:rgba(99,85,245,.5);"></span><span class="lbl">Skill layer</span></div>
+    <div class="lg"><span class="d" style="background:rgba(240,165,0,.5);"></span><span class="lbl">MCP calls</span></div>
+    <div class="lg"><span class="d" style="background:rgba(0,212,160,.5);"></span><span class="lbl">Claude Code (tools)</span></div>
+    <div class="lg"><span class="d" style="background:rgba(148,136,255,.5);"></span><span class="lbl">External effect</span></div>
+    <div class="lg"><strong style="color:var(--teal);font-weight:600;">⏱ ~90 שניות</strong></div>
+  </div>
+</section>
+
+<section data-label="anatomy" class="s-anatomy">
+  <div class="kicker">03 / SKILL.md של /critique-screen</div>
+  <h1 class="title-sm">איך נראה <em>skill שמדריך MCP.</em></h1>
+
+  <div class="ana-layout">
+    <div class="ana-code"><span class="fm">---</span>
+<span class="k">name:</span> <span class="v">critique-screen</span>
+<span class="k">description:</span> <span class="v">Critique a Figma screen,</span>
+  <span class="v">write audit, open GitHub issues.</span>
+  <span class="trig">Trigger on: "critique", "audit",</span>
+  <span class="trig">"review screen", figma.com URLs</span>
+<span class="fm">---</span>
+
+<span class="h">## Workflow</span>
+
+<span class="h">### Step 1: Read design</span>
+Use <span class="trig">Figma MCP</span> to fetch frame from URL.
+Read text, colors, components.
+
+<span class="h">### Step 2: Analyze</span>
+Compare to <span class="path">CLAUDE.md</span> tone + brand tokens.
+Find: copy issues, hierarchy, a11y.
+
+<span class="h">### Step 3: Write audit</span>
+Create <span class="path">briefs/audit-{date}.md</span>
+Structure: element · issue · fix
+
+<span class="h">### Step 4: Open issues</span>
+For each critical bug, use
+<span class="trig">GitHub MCP</span> → <span class="trig">create_issue</span>
+Labels: <span class="v">"design-bug", "a11y"</span>
+
+<span class="h">## Reference</span>
+<span class="c">- brand/voice.md</span>
+<span class="c">- brand/tokens.json</span></div>
+
+    <div class="ana-explain">
+      <h3>Markdown אחד. <em>שלושה כלים.</em></h3>
+      <div class="ae-d">
+        שימו לב: ה-SKILL.md <strong>לא מריץ את הכלים בעצמו</strong> — הוא מסביר ל-Claude Code מה לעשות באיזה שלב. Claude Code בוחר את הכלי הנכון.
+      </div>
+
+      <div class="ana-rows">
+        <div class="ana-row">
+          <div class="n">01</div>
+          <div class="t"><code>description</code> · <strong>triggers מפורשים</strong> — "critique", "audit" וכן URL של Figma</div>
+        </div>
+        <div class="ana-row">
+          <div class="n">02</div>
+          <div class="t">Steps ממוספרים · <strong>Claude עוקב ברצף</strong></div>
+        </div>
+        <div class="ana-row">
+          <div class="n">03</div>
+          <div class="t">מזכיר MCPs <strong>בשמם המדויק</strong> — Figma MCP, GitHub MCP</div>
+        </div>
+        <div class="ana-row">
+          <div class="n">04</div>
+          <div class="t">Reference ל-CLAUDE.md + brand files → <strong>קונטקסט נטען</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="walkthrough-1" class="s-walk">
+  <div class="kicker">04 / מה באמת קורה · Step 1-2</div>
+  <h1 class="title-sm">טריגר ו<em>קריאה.</em></h1>
+
+  <div class="walk-layout">
+    <div class="walk-step a">
+      <div class="ws-n">01</div>
+      <div class="ws-body">
+        <div class="ws-tool">SKILL DETECTION</div>
+        <div class="ws-t">Claude מזהה trigger ב-prompt של המשתמש</div>
+        <div class="ws-d">המשתמש כותב: "critique figma.com/...". "critique" + URL → match ל-<code>critique-screen</code>. SKILL.md נטען.</div>
+      </div>
+      <div class="ws-code"><span class="c"># Internal:</span>
+<span class="tag">Matched skill:</span> <span class="arg">critique-screen</span>
+<span class="tag">Loading:</span> <span class="arg">SKILL.md (120 lines)</span>
+<span class="tag">Context added:</span> <span class="v">+ workflow steps</span></div>
+    </div>
+
+    <div class="walk-step b">
+      <div class="ws-n">02</div>
+      <div class="ws-body">
+        <div class="ws-tool">FIGMA MCP CALL</div>
+        <div class="ws-t">Claude קורא את העיצוב דרך MCP</div>
+        <div class="ws-d">Claude Code מפעיל <code>Figma MCP → get_file</code> עם ה-URL. חוזר בחזרה עם structured data של הframe.</div>
+      </div>
+      <div class="ws-code"><span class="c"># Tool call:</span>
+<span class="tag">[Figma MCP]</span> <span class="tag">get_file</span>
+  <span class="arg">url:</span> <span class="v">"figma.com/file/abc..."</span>
+<span class="c"># Response: 14 text nodes,</span>
+<span class="c"># 8 colors, 4 components</span></div>
+    </div>
+
+    <div class="walk-step c">
+      <div class="ws-n">03</div>
+      <div class="ws-body">
+        <div class="ws-tool">LOCAL CONTEXT</div>
+        <div class="ws-t">Claude קורא גם את ה-context המקומי</div>
+        <div class="ws-d">Skill הזכיר brand/voice.md + brand/tokens.json. Claude <code>Read</code>s them לפני ה-analysis.</div>
+      </div>
+      <div class="ws-code"><span class="c"># Local reads:</span>
+<span class="tag">[Read]</span> <span class="arg">brand/voice.md</span>
+<span class="tag">[Read]</span> <span class="arg">brand/tokens.json</span>
+<span class="tag">[Read]</span> <span class="arg">CLAUDE.md</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="walkthrough-2" class="s-walk">
+  <div class="kicker">05 / Step 3-5 · כתיבה והוצאה</div>
+  <h1 class="title-sm">אנליזה · דוח · <em>issues.</em></h1>
+
+  <div class="walk-layout">
+    <div class="walk-step c">
+      <div class="ws-n">03</div>
+      <div class="ws-body">
+        <div class="ws-tool">ANALYZE · Claude Code</div>
+        <div class="ws-t">השוואה של Figma vs local → מציאת bugs</div>
+        <div class="ws-d">Claude מזהה: 3 copy issues (לא מתואם voice.md) · 2 color bugs (hex לא ב-tokens) · 1 a11y issue.</div>
+      </div>
+      <div class="ws-code"><span class="c"># Analysis output:</span>
+<span class="tag">Found:</span> <span class="arg">3 copy issues</span>
+<span class="tag">      </span> <span class="arg">2 color bugs</span>
+<span class="tag">      </span> <span class="arg">1 a11y critical</span></div>
+    </div>
+
+    <div class="walk-step d">
+      <div class="ws-n">04</div>
+      <div class="ws-body">
+        <div class="ws-tool">FILE WRITE · Local</div>
+        <div class="ws-t">כתיבת דוח מובנה לתיקייה</div>
+        <div class="ws-d">Claude Code <code>Write</code>s ל-<code>briefs/audit-2026-04-21.md</code> עם טבלה מפורטת. נשמר בפרויקט, ready ל-commit.</div>
+      </div>
+      <div class="ws-code"><span class="c"># File write:</span>
+<span class="tag">[Write]</span> <span class="arg">briefs/audit-...md</span>
+<span class="c"># 86 lines · table format</span>
+<span class="tag">✓</span> <span class="v">File saved</span></div>
+    </div>
+
+    <div class="walk-step e">
+      <div class="ws-n">05</div>
+      <div class="ws-body">
+        <div class="ws-tool">GITHUB MCP · External</div>
+        <div class="ws-t">פתיחת 6 issues אוטומטית</div>
+        <div class="ws-d">לכל bug: <code>GitHub MCP → create_issue</code> עם title, body, labels. stakeholders מקבלים mention.</div>
+      </div>
+      <div class="ws-code"><span class="c"># External:</span>
+<span class="tag">[GitHub MCP]</span> <span class="tag">create_issue</span> × 6
+  <span class="arg">labels:</span> <span class="v">design-bug, a11y</span>
+<span class="tag">✓</span> <span class="v">#42-#47 opened</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="demo" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">/critique-screen · live · ~5 דק'</span>
+  </div>
+  <h1 class="title-sm">פקודה אחת. <em>3 כלים · 6 issues.</em></h1>
+
+  <div class="demo-setup">
+    <span class="s-k">Setup</span>
+    <span class="s-t">Project <code>design-system</code> · Skill <code>critique-screen</code> ב-<code>.claude/skills/</code> · Figma MCP + GitHub MCP מותקנים ו-authenticated.</span>
+  </div>
+
+  <div class="demo-flow">
+    <div class="demo-steps">
+      <div class="ds-head">מה קורה במסך</div>
+      <div class="demo-step">
+        <span class="dsn">01</span>
+        <span class="dst">בצ׳אט: <strong>"critique this screen figma.com/file/abc?node-id=50"</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">02</span>
+        <span class="dst">רואים: <code>✓ Skill activated: critique-screen</code></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">03</span>
+        <span class="dst"><code>[Figma MCP] get_file</code> — <strong>קריאה של 14 text nodes</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">04</span>
+        <span class="dst"><code>[Read] brand/voice.md</code> + <code>tokens.json</code> + <code>CLAUDE.md</code></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">05</span>
+        <span class="dst"><code>[Write] briefs/audit-2026-04-21.md</code> — <strong>86 שורות</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">06</span>
+        <span class="dst"><code>[GitHub MCP] create_issue × 6</code> — <strong>#42-#47 פתוחים</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">07</span>
+        <span class="dst">הדגש: <strong>הקהל לא כתב שום דבר</strong> — רק את הפקודה. 3 כלים עבדו אוטומטית.</span>
+      </div>
+    </div>
+
+    <div class="demo-side">
+      <div class="demo-goal">
+        <div class="dg-h">המטרה להראות</div>
+        <div class="dg-t">חיסכון של 30 דקות עבודה לפקודה אחת.</div>
+        <div class="dg-d">הדגש: <strong>Skill = הידע. MCP = הידיים. Claude Code = המנצח.</strong> יחד — workflow שלם.</div>
+      </div>
+      <div class="demo-fallback">
+        <div class="df-h">Fallback</div>
+        <div class="df-t">אם משהו נכשל · יש <strong>screenshot של ה-3 tools calls</strong> + briefs/audit.md + GitHub issues. מסבירים את ה-flow על screenshots.</div>
+        <div class="demo-time">
+          <span>⏱</span>
+          <span><strong>5 דקות</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="before-after" class="s-compare">
+  <div class="kicker">06 / השוואת עומס</div>
+  <h1 class="title-sm">לפני ו<em>אחרי orchestration.</em></h1>
+
+  <div class="cm-grid">
+    <div class="cm-col old">
+      <div class="cm-h">בלי orchestration · ידני</div>
+      <div class="cm-t">15 פעולות. <em>30+ דקות.</em></div>
+      <div class="cm-steps">
+        <div class="cm-step"><span class="icn">🖱</span><span>פותחים Figma, מוצאים את ה-frame</span></div>
+        <div class="cm-step"><span class="icn">📸</span><span>Screenshot · שמירה לתיקייה</span></div>
+        <div class="cm-step"><span class="icn">📋</span><span>מעתיקים טקסט ידנית</span></div>
+        <div class="cm-step"><span class="icn">📖</span><span>פותחים brand guidelines</span></div>
+        <div class="cm-step"><span class="icn">💭</span><span>מנתחים ידנית, כותבים הערות</span></div>
+        <div class="cm-step"><span class="icn">📝</span><span>פותחים doc, מעצבים audit report</span></div>
+        <div class="cm-step"><span class="icn">🌐</span><span>פותחים GitHub, בוחרים repo</span></div>
+        <div class="cm-step"><span class="icn">✍️</span><span>כותבים 6 issues בנפרד · labels, assignees</span></div>
+      </div>
+      <div class="cm-total">
+        <span>~30 דק׳</span>
+        <span class="lbl">פר audit</span>
+      </div>
+    </div>
+
+    <div class="cm-col new">
+      <div class="cm-h">עם orchestration</div>
+      <div class="cm-t">פקודה אחת. <em>90 שניות.</em></div>
+      <div class="cm-steps">
+        <div class="cm-step"><span class="icn">⌨️</span><span><strong>"critique figma.com/..."</strong></span></div>
+        <div class="cm-step"><span class="icn">✨</span><span>Skill מזהה · טוענת workflow</span></div>
+        <div class="cm-step"><span class="icn">🎨</span><span>Figma MCP קורא את המסך</span></div>
+        <div class="cm-step"><span class="icn">📂</span><span>Claude קורא brand + CLAUDE.md</span></div>
+        <div class="cm-step"><span class="icn">🧠</span><span>ניתוח · זיהוי 6 bugs</span></div>
+        <div class="cm-step"><span class="icn">📄</span><span>audit.md נכתב בתיקייה</span></div>
+        <div class="cm-step"><span class="icn">🎯</span><span>GitHub: 6 issues פתוחים · labels + assignees</span></div>
+        <div class="cm-step"><span class="icn">💬</span><span>הודעה חוזרת: "done, 6 issues opened"</span></div>
+      </div>
+      <div class="cm-total">
+        <span>~90 שנ׳</span>
+        <span class="lbl">פר audit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="more-examples" class="s-more">
+  <div class="kicker">07 / עוד orchestration patterns</div>
+  <h1 class="title-sm">שני workflows <em>שכדאי לבנות אחר כך.</em></h1>
+
+  <div class="more-grid">
+    <div class="more-card a">
+      <div class="mc-cmd">/design-handoff</div>
+      <div class="mc-t">מעיצוב ל-dev handoff</div>
+      <div class="mc-d">Skill שאוסף specs מ-Figma (MCP) · כותב Notion page עם design specs · שולח הודעה ל-Slack עם link. <strong>כל הצוות בלופ.</strong></div>
+      <div class="more-pipe">
+        <span class="mp-n">Skill</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n mcp">Figma MCP</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n ext">Notion MCP</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n ext">Slack MCP</span>
+      </div>
+    </div>
+
+    <div class="more-card b">
+      <div class="mc-cmd">/brand-drift-check</div>
+      <div class="mc-t">בדיקת drift בין Figma לקוד</div>
+      <div class="mc-d">Skill ששולף tokens מ-Figma · משווה ל-<code>brand/tokens.json</code> · מוצא drift · פותח PR תיקון אוטומטי. <strong>maintenance ברקע.</strong></div>
+      <div class="more-pipe">
+        <span class="mp-n">Skill</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n mcp">Figma MCP</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n file">file write</span>
+        <span class="mp-a">→</span>
+        <span class="mp-n ext">GitHub PR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="gotchas" class="s-gotchas" style="background:var(--bg);padding:100px;">
+  <div class="kicker">08 / Gotchas של orchestration</div>
+  <h1 class="title-sm">ארבע טעויות <em>שיעלו לכם זמן.</em></h1>
+
+  <style>
+  .s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+  .gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+  .gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+  .gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+  .gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+  .gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+  .gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+  .gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+  .gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+  .gt-card .gt-fix .f-t code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+  </style>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">Skill לא מפעילה MCP</div>
+      </div>
+      <div class="gt-bad">כתבתם ב-SKILL.md "open issue" אבל Claude לא משתמש ב-GitHub MCP — עובד מקומית בלבד.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>תזכירו את ה-MCP בשמו המדויק.</strong> "Use <code>GitHub MCP</code> → <code>create_issue</code>" — לא סתם "פתח issue".</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">Steps בלי סדר ברור</div>
+      </div>
+      <div class="gt-bad">SKILL.md כתוב כ-"עשה X, Y, Z" בפסקה אחת. Claude מבצע בסדר אקראי, tools לפעמים קופצים.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>Step 1 · Step 2 · Step 3</strong> ממוספרים, עם headings. Claude עוקב לפי הסדר.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">אין confirmation לפעולות externa</div>
+      </div>
+      <div class="gt-bad">Skill יוצרת 30 issues בטעות (בגלל פרומפט עמום). אין לכם מושג עד שמסתכלים ב-GitHub.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">בפעולות חיצוניות · <code>/permissions</code> שיידרש <strong>confirmation על create_issue</strong>. ask before destroy.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">Skill ענקית ש"עושה הכל"</div>
+      </div>
+      <div class="gt-bad">אחת שעושה audit + fix + PR + merge + deploy. <strong>לא דבגיבילית, לא חלקית.</strong></div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>Skill אחת = workflow אחד.</strong> /audit, /fix, /pr — נפרדים. מרכיבים לפי צורך.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="סיום" class="s-close">
+  <h1>Skill + MCP = <em>כוח.</em></h1>
+  <div class="cl-lede">3 אבני בניין · workflow אחד · שעות של עבודה → 90 שניות. <strong style="color:var(--w);font-weight:500;">השיעור הבא:</strong> נצלול לעומק Figma MCP ב-CLI.</div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 05 · הבא (m2-04)</div>
+      <div class="cn-t">Figma MCP · advanced · design tokens sync</div>
+      <div class="cn-d">Batch operations · automated sync · design tokens workflow מלא.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m2-06 · Orchestration</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

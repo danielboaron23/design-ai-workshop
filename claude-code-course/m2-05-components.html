@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m2-05 · Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-reality .re-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1;margin-top:32px;}
+.re-stat{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:40px 36px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;}
+.re-stat.a{border-color:rgba(255,107,80,.3);}
+.re-stat.b{border-color:rgba(240,165,0,.3);}
+.re-stat.c{border-color:rgba(148,136,255,.3);}
+.re-stat .re-num{font-family:var(--mono);font-size:96px;font-weight:900;line-height:.9;letter-spacing:-.04em;}
+.re-stat.a .re-num{color:var(--coral);}
+.re-stat.b .re-num{color:var(--amber);}
+.re-stat.c .re-num{color:#b8b0ff;}
+.re-stat .re-t{font-size:28px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.015em;}
+.re-stat .re-d{font-size:21px;line-height:1.4;color:var(--w2);font-weight:300;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+.s-reality .re-quote{margin-top:32px;padding:28px 40px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;display:flex;gap:24px;align-items:center;font-size:26px;color:var(--w);line-height:1.5;}
+.s-reality .re-quote .qk{font-family:var(--mono);color:var(--ink2);font-size:24px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-reality .re-quote strong{color:var(--w);font-weight:600;}
+
+.s-dimensions .dm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.dm-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.dm-card.a{border-color:rgba(99,85,245,.3);}
+.dm-card.b{border-color:rgba(0,212,160,.3);}
+.dm-card.c{border-color:rgba(240,165,0,.3);}
+.dm-card.d{border-color:rgba(148,136,255,.3);}
+.dm-card .dm-n{font-family:var(--mono);font-size:56px;font-weight:900;line-height:.85;letter-spacing:-.04em;}
+.dm-card.a .dm-n{color:var(--ink2);}
+.dm-card.b .dm-n{color:var(--teal);}
+.dm-card.c .dm-n{color:var(--amber);}
+.dm-card.d .dm-n{color:#b8b0ff;}
+.dm-card .dm-t{font-size:32px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.dm-card .dm-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.dm-card .dm-d strong{color:var(--w);font-weight:500;}
+.dm-checks{display:flex;flex-direction:column;gap:10px;margin-top:auto;}
+.dm-checks li{font-size:20px;color:var(--w);line-height:1.4;display:flex;gap:12px;align-items:flex-start;}
+.dm-checks li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:10px;flex-shrink:0;}
+.dm-card.a .dm-checks li::before{background:var(--ink2);}
+.dm-card.b .dm-checks li::before{background:var(--teal);}
+.dm-card.c .dm-checks li::before{background:var(--amber);}
+.dm-card.d .dm-checks li::before{background:#b8b0ff;}
+.dm-checks li strong{color:var(--w);font-weight:600;}
+
+.s-report .rp-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.rp-code{background:#04040a;border:1px solid var(--line);border-radius:18px;padding:36px 40px;font-family:var(--mono);font-size:18px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;position:relative;overflow:hidden;}
+.rp-code::before{content:"briefs/audit-components.md";position:absolute;top:-12px;right:24px;background:#ffc14d;color:#1a1a0a;padding:4px 12px;border-radius:5px;font-size:16px;font-weight:700;letter-spacing:.08em;}
+.rp-code .h1{color:#ffc14d;font-weight:700;font-size:20px;}
+.rp-code .h2{color:var(--ink2);font-weight:700;}
+.rp-code .tbl-head{color:var(--w3);}
+.rp-code .file{color:var(--teal);}
+.rp-code .hi{color:var(--coral);}
+.rp-code .md{color:var(--amber);}
+.rp-code .ok{color:var(--teal);}
+.rp-code .c{color:#4a4a5e;}
+.rp-explain{display:flex;flex-direction:column;gap:20px;justify-content:center;}
+.rp-explain h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.rp-explain h3 em{font-style:normal;color:var(--ink2);}
+.rp-explain .rp-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.rp-explain .rp-d strong{color:var(--w);font-weight:500;}
+.rp-rows{display:flex;flex-direction:column;gap:12px;}
+.rp-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.rp-row .n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink2);}
+.rp-row .t{font-size:21px;color:var(--w);line-height:1.4;}
+.rp-row .t strong{color:var(--w);font-weight:600;}
+
+.s-dodont .dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.dd-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.dd-col.good{border-color:rgba(0,212,160,.3);}
+.dd-col.bad{border-color:rgba(255,107,80,.28);}
+.dd-col .dd-h{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.dd-col .dd-mark{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}
+.dd-col.good .dd-mark{background:rgba(0,212,160,.22);color:var(--teal);}
+.dd-col.bad .dd-mark{background:rgba(255,107,80,.22);color:var(--coral);}
+.dd-col .dd-title{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.dd-col.good .dd-title{color:var(--teal);}
+.dd-col.bad .dd-title{color:var(--coral);}
+.dd-col .dd-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.dd-col .dd-d strong{color:var(--w);font-weight:500;}
+.dd-code{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-family:var(--mono);font-size:19px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;flex:1;}
+.dd-code .k{color:var(--ink2);}
+.dd-code .v{color:var(--w);}
+.dd-code .s{color:var(--teal);}
+.dd-code .r{color:var(--coral);}
+.dd-code .c{color:#4a4a5e;}
+.dd-code .comp{color:#b8b0ff;font-weight:700;}
+
+.s-a11y .a11y-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.a11y-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:16px;}
+.a11y-card.a{border-color:rgba(0,212,160,.28);}
+.a11y-card.b{border-color:rgba(99,85,245,.28);}
+.a11y-card.c{border-color:rgba(240,165,0,.28);}
+.a11y-card.d{border-color:rgba(148,136,255,.28);}
+.a11y-card .a-n{font-family:var(--mono);font-size:22px;letter-spacing:.1em;font-weight:600;}
+.a11y-card.a .a-n{color:var(--teal);}
+.a11y-card.b .a-n{color:var(--ink2);}
+.a11y-card.c .a-n{color:var(--amber);}
+.a11y-card.d .a-n{color:#b8b0ff;}
+.a11y-card .a-t{font-size:26px;font-weight:800;color:var(--w);line-height:1.15;letter-spacing:-.015em;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.a11y-card .a-d{font-size:21px;line-height:1.5;color:var(--w2);font-weight:300;}
+.a11y-card .a-checks{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
+.a11y-card .a-checks li{font-size:19px;color:var(--w);line-height:1.4;display:flex;gap:10px;align-items:flex-start;}
+.a11y-card .a-checks li::before{content:"✓";color:var(--teal);font-weight:700;margin-top:2px;flex-shrink:0;}
+.a11y-card .a-checks li code{font-family:var(--mono);font-size:17px;background:var(--bg3);padding:1px 6px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.s-naming .nm-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.nm-tree{background:#04040a;border:1px solid var(--line);border-radius:18px;padding:32px 36px;font-family:var(--mono);font-size:19px;line-height:1.8;color:#c4c1b8;direction:ltr;text-align:left;position:relative;}
+.nm-tree::before{font-size:16px;font-weight:700;letter-spacing:.08em;position:absolute;top:-12px;right:24px;padding:4px 12px;border-radius:5px;}
+.nm-tree.bad::before{content:"✕ Inconsistent";background:var(--coral);color:#fff;}
+.nm-tree.good::before{content:"✓ Conventional";background:var(--teal);color:#02221a;}
+.nm-tree .dir{color:var(--ink2);}
+.nm-tree .file{color:var(--w);}
+.nm-tree .good-file{color:var(--teal);}
+.nm-tree .bad-file{color:var(--coral);}
+.nm-tree .c{color:#4a4a5e;}
+.nm-tree .idx{color:#ffc14d;font-weight:600;}
+.nm-tree .comment-issue{color:var(--coral);}
+
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:28px;}
+.s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.demo-step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:flex-start;}
+.demo-step .dsn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);background:rgba(0,212,160,.14);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.demo-step .dst{font-size:22px;line-height:1.4;color:var(--w);padding-top:10px;}
+.demo-step .dst strong{color:var(--w);font-weight:600;}
+.demo-step .dst code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-side{display:flex;flex-direction:column;gap:20px;}
+.demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time strong{color:var(--teal);}
+
+.s-plan .plan-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;}
+.plan-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.plan-col.p1{border-color:rgba(255,107,80,.3);}
+.plan-col.p2{border-color:rgba(240,165,0,.3);}
+.plan-col.p3{border-color:rgba(0,212,160,.3);}
+.plan-col .pl-tag{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;padding:6px 14px;border-radius:6px;align-self:flex-start;}
+.plan-col.p1 .pl-tag{background:rgba(255,107,80,.14);color:var(--coral);}
+.plan-col.p2 .pl-tag{background:rgba(240,165,0,.14);color:var(--amber);}
+.plan-col.p3 .pl-tag{background:rgba(0,212,160,.14);color:var(--teal);}
+.plan-col .pl-t{font-size:32px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.plan-col .pl-est{font-family:var(--mono);font-size:22px;color:var(--w2);padding-bottom:14px;border-bottom:1px solid var(--line);}
+.plan-col .pl-est strong{color:var(--w);}
+.plan-col .pl-items{display:flex;flex-direction:column;gap:12px;}
+.plan-col .pl-item{font-size:21px;color:var(--w);line-height:1.4;display:flex;gap:14px;align-items:flex-start;padding:12px 18px;background:var(--bg3);border-radius:10px;}
+.plan-col .pl-item .icn{font-size:22px;line-height:1;}
+.plan-col .pl-item strong{color:var(--w);font-weight:600;}
+.plan-col .pl-item code{font-family:var(--mono);font-size:19px;background:rgba(255,255,255,.05);padding:2px 8px;border-radius:4px;color:var(--teal);}
+.plan-merge{grid-column:span 2;padding:20px 30px;background:var(--inkd);border:1px solid rgba(99,85,245,.3);border-radius:14px;display:flex;gap:20px;align-items:center;font-size:22px;color:var(--w);line-height:1.4;}
+.plan-merge .k{font-family:var(--mono);color:var(--ink2);font-size:20px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.plan-merge strong{color:var(--w);font-weight:600;}
+
+.s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+.gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 2 · 6 במאי 2026</div>
+  <div class="lesson-tag">שיעור 06 · מודול 2</div>
+  <h1 class="hero">Components<br><em>· audit סדרתי.</em></h1>
+  <div class="cover-lede">20 components · 4 ממדים · <code>/audit</code> אחד. רואים הכל, מתעדפים, מתקנים. <strong>Design System נקי בלי לצאת מ-claude.</strong></div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>06 / 11 · ~30 דק'</span>
+  </div>
+</section>
+
+<section data-label="reality" class="s-reality">
+  <div class="kicker">הפתיחה · המציאות</div>
+  <h1 class="title-sm">Design System <em>מזדקן מהר יותר מהצוות.</em></h1>
+
+  <div class="re-grid">
+    <div class="re-stat a">
+      <div class="re-num">62%</div>
+      <div class="re-t">Components עם inconsistency</div>
+      <div class="re-d">ב-audit של Design Systems בנמצא — בממוצע <strong>62% מהרכיבים</strong> חורגים מהקונבנציות שנקבעו.</div>
+    </div>
+    <div class="re-stat b">
+      <div class="re-num">4.2</div>
+      <div class="re-t">hours/week · maintenance</div>
+      <div class="re-d">זמן ממוצע שצוות design system משקיע <strong>רק ב-maintenance</strong>. לא פיצ׳רים חדשים.</div>
+    </div>
+    <div class="re-stat c">
+      <div class="re-num">0.8</div>
+      <div class="re-t">audits per quarter</div>
+      <div class="re-d">רוב הצוותים עושים audit <strong>פחות מפעם ברבעון</strong> — כי זה כואב. החוב מצטבר.</div>
+    </div>
+  </div>
+
+  <div class="re-quote">
+    <span class="qk">Insight</span>
+    <span><strong>Claude Code הופך את ה-audit ל-5 דקות</strong> במקום 4 שעות. זה משנה את כל הדינמיקה של maintenance.</span>
+  </div>
+</section>
+
+<section data-label="dimensions" class="s-dimensions">
+  <div class="kicker">01 / 4 ממדי audit</div>
+  <h1 class="title-sm">מה Claude Code <em>בודק</em> בכל component.</h1>
+
+  <div class="dm-grid">
+    <div class="dm-card a">
+      <div class="dm-n">01</div>
+      <div class="dm-t">Props API consistency</div>
+      <div class="dm-d">האם <strong>אותם props מופיעים באותו אופן</strong> בכל ה-components? <code>size</code> אותם ערכים? <code>variant</code> אותו pattern?</div>
+      <ul class="dm-checks">
+        <li><strong>Prop names</strong> — naming convention אחיד</li>
+        <li><strong>Types</strong> — אותה enum ל-size/variant</li>
+        <li><strong>Defaults</strong> — ברירות מחדל עקביות</li>
+        <li><strong>Required vs optional</strong> — logic מובן</li>
+      </ul>
+    </div>
+
+    <div class="dm-card b">
+      <div class="dm-n">02</div>
+      <div class="dm-t">Accessibility (a11y)</div>
+      <div class="dm-d">האם ה-component <strong>עובד למשתמשים שמשתמשים במקלדת / קוראי מסך?</strong> ARIA, semantic HTML, contrast, focus.</div>
+      <ul class="dm-checks">
+        <li><strong>ARIA</strong> labels, roles, states</li>
+        <li><strong>Keyboard nav</strong> · Tab, Enter, Esc</li>
+        <li><strong>Focus states</strong> · visible + logical</li>
+        <li><strong>Color contrast</strong> · WCAG AA min</li>
+      </ul>
+    </div>
+
+    <div class="dm-card c">
+      <div class="dm-n">03</div>
+      <div class="dm-t">Naming + structure</div>
+      <div class="dm-d">האם ה-files בתיקייה <strong>עקביים בשמות ובמבנה?</strong> זה מה שעושה design system <em>readable</em> לחברי צוות חדשים.</div>
+      <ul class="dm-checks">
+        <li><strong>File names</strong> · <code>Button/index.tsx</code></li>
+        <li><strong>Test files</strong> · <code>.test.tsx</code> colocated</li>
+        <li><strong>Stories</strong> · <code>.stories.tsx</code></li>
+        <li><strong>Folder depth</strong> · consistent hierarchy</li>
+      </ul>
+    </div>
+
+    <div class="dm-card d">
+      <div class="dm-n">04</div>
+      <div class="dm-t">Design tokens usage</div>
+      <div class="dm-d">האם <strong>הקוד משתמש ב-tokens</strong> או שיש hardcoded hex/px? ה-drift-killer ברמת component.</div>
+      <ul class="dm-checks">
+        <li><strong>Colors</strong> — רק <code>tokens.color.*</code></li>
+        <li><strong>Spacing</strong> — רק <code>tokens.space.*</code></li>
+        <li><strong>Radius</strong> — רק <code>tokens.radius.*</code></li>
+        <li><strong>Typography</strong> — רק <code>tokens.font.*</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-label="report" class="s-report">
+  <div class="kicker">02 / מבנה דוח ה-audit</div>
+  <h1 class="title-sm">טבלה <em>מפרידה חשוב מרעש.</em></h1>
+
+  <div class="rp-layout">
+    <div class="rp-code"><span class="h1"># Component Audit · 2026-04</span>
+
+<span class="h2">## Summary</span>
+<span class="c">- 20 components scanned</span>
+<span class="c">- 17 issues found</span>
+<span class="c">- 3 priority 1 · 8 priority 2 · 6 nits</span>
+
+<span class="h2">## Findings</span>
+
+| File | Line | Issue | Severity | Fix |
+|------|------|-------|----------|-----|
+| <span class="file">Button.tsx</span> | <span class="md">12</span> | <span class="hi">hardcoded #6355F5</span> | <span class="hi">P1</span> | use token |
+| <span class="file">Card.tsx</span>   | <span class="md">34</span> | <span class="hi">missing aria-label</span> | <span class="hi">P1</span> | add ARIA |
+| <span class="file">Input.tsx</span>  | <span class="md">8</span>  | <span class="md">inconsistent size</span> | <span class="md">P2</span> | align |
+| <span class="file">Modal.tsx</span>  | <span class="md">45</span> | <span class="md">focus trap missing</span> | <span class="md">P2</span> | add |
+| <span class="file">Badge.tsx</span>  | -    | <span class="ok">no stories file</span> | <span class="ok">nit</span> | add |
+
+<span class="h2">## Fix Plan</span>
+<span class="c">See next section for prioritized plan</span>
+
+<span class="h2">## Conventions Applied</span>
+<span class="c">- CLAUDE.md rules</span>
+<span class="c">- brand/tokens.json</span>
+<span class="c">- a11y: WCAG AA</span></div>
+
+    <div class="rp-explain">
+      <h3>מובנה, קצר, <em>commit-able.</em></h3>
+      <div class="rp-d">
+        הדוח לא מאמר — זו <strong>טבלה שאפשר לסקור ב-5 דקות.</strong> צוות מסתכל, מחליט מה לתקן, נותן למישהו.
+      </div>
+
+      <div class="rp-rows">
+        <div class="rp-row">
+          <div class="n">01</div>
+          <div class="t"><strong>Summary</strong> · מספרים + priority breakdown</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">02</div>
+          <div class="t"><strong>Findings table</strong> · file · line · issue · severity · fix</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">03</div>
+          <div class="t"><strong>Fix plan</strong> · מסודר לפי עדיפות · זמן משוער</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">04</div>
+          <div class="t"><strong>Conventions used</strong> · שקיפות · מאיפה ה-rules</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="props" class="s-dodont">
+  <div class="kicker">03 / Props API · consistency</div>
+  <h1 class="title-sm">אותם <em>props · אותן משמעויות.</em></h1>
+
+  <div class="dd-grid">
+    <div class="dd-col good">
+      <div class="dd-h">
+        <span class="dd-mark">✓</span>
+        <span class="dd-title">עקבי · scannable</span>
+      </div>
+      <div class="dd-d">
+        <strong>אותו enum ל-<code>size</code> בכל component.</strong> Designer יודע מה לצפות. Engineer יכול לחזות API.
+      </div>
+      <div class="dd-code"><span class="comp">Button</span>
+<span class="k">size:</span> <span class="s">'sm' | 'md' | 'lg'</span>
+<span class="k">variant:</span> <span class="s">'primary' | 'secondary'</span>
+<span class="k">disabled:</span> <span class="s">boolean</span>
+
+<span class="comp">Input</span>
+<span class="k">size:</span> <span class="s">'sm' | 'md' | 'lg'</span>   <span class="c">← same</span>
+<span class="k">variant:</span> <span class="s">'default' | 'error'</span>
+<span class="k">disabled:</span> <span class="s">boolean</span>   <span class="c">← same</span>
+
+<span class="comp">Card</span>
+<span class="k">size:</span> <span class="s">'sm' | 'md' | 'lg'</span>   <span class="c">← same</span>
+<span class="k">elevation:</span> <span class="s">'flat' | 'raised'</span></div>
+    </div>
+
+    <div class="dd-col bad">
+      <div class="dd-h">
+        <span class="dd-mark">✕</span>
+        <span class="dd-title">מבולגן · כל אחד בשלו</span>
+      </div>
+      <div class="dd-d">
+        Component אחד <code>size</code>, אחר <code>scale</code>, שלישי עם מספרים. <strong>כל שימוש דורש בדיקה.</strong>
+      </div>
+      <div class="dd-code"><span class="comp">Button</span>
+<span class="k">size:</span> <span class="r">'small' | 'medium' | 'large'</span>
+<span class="k">kind:</span> <span class="r">'primary' | 'alt'</span>
+<span class="k">isDisabled:</span> <span class="r">boolean</span>
+
+<span class="comp">Input</span>
+<span class="k">scale:</span> <span class="r">1 | 2 | 3</span>   <span class="comment-issue">← different!</span>
+<span class="k">state:</span> <span class="r">'normal' | 'err'</span>
+<span class="k">readonly:</span> <span class="r">boolean</span>   <span class="comment-issue">← inconsistent</span>
+
+<span class="comp">Card</span>
+<span class="k">sm:</span> <span class="r">boolean</span>  <span class="comment-issue">← booleans?!</span>
+<span class="k">md:</span> <span class="r">boolean</span>
+<span class="k">lg:</span> <span class="r">boolean</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="a11y" class="s-a11y">
+  <div class="kicker">04 / Accessibility · component-level</div>
+  <h1 class="title-sm">Checklist של 4 כללי זהב. <em>Claude מוצא את כולם.</em></h1>
+
+  <div class="a11y-grid">
+    <div class="a11y-card a">
+      <div class="a-n">01 · SEMANTIC HTML</div>
+      <div class="a-t">התחלה נכונה</div>
+      <div class="a-d">Button הוא <code>&lt;button&gt;</code>, לא <code>&lt;div onClick&gt;</code>. מוסיף focus + keyboard חינם.</div>
+      <ul class="a-checks">
+        <li><code>&lt;button&gt;</code> ל-actions</li>
+        <li><code>&lt;a&gt;</code> ל-navigation</li>
+        <li><code>&lt;label&gt;</code> כל input</li>
+        <li><code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> · landmarks</li>
+      </ul>
+    </div>
+
+    <div class="a11y-card b">
+      <div class="a-n">02 · ARIA</div>
+      <div class="a-t">מה שה-HTML לא מתאר</div>
+      <div class="a-d">Custom components (combobox, tabs) צריכים <strong>ARIA roles + states</strong>. Claude מזהה מה חסר.</div>
+      <ul class="a-checks">
+        <li><code>aria-label</code> לאייקונים</li>
+        <li><code>aria-expanded</code> · dropdown</li>
+        <li><code>aria-describedby</code> · errors</li>
+        <li><code>role</code> · רק כשצריך</li>
+      </ul>
+    </div>
+
+    <div class="a11y-card c">
+      <div class="a-n">03 · FOCUS + KEYBOARD</div>
+      <div class="a-t">עובד בלי עכבר</div>
+      <div class="a-d">Modal נסגר ב-Esc? Menu נפתח ב-Enter? <strong>focus ring ברור.</strong> זה מבחן ה-Tab.</div>
+      <ul class="a-checks">
+        <li><code>:focus-visible</code> ring נראה</li>
+        <li>Tab order הגיוני</li>
+        <li>Esc סוגר modals</li>
+        <li>Enter/Space מפעיל</li>
+      </ul>
+    </div>
+
+    <div class="a11y-card d">
+      <div class="a-n">04 · CONTRAST</div>
+      <div class="a-t">קריאות</div>
+      <div class="a-d">WCAG AA · <strong>4.5:1</strong> לטקסט רגיל, <strong>3:1</strong> לטקסט גדול. Claude מחשב מה-tokens.</div>
+      <ul class="a-checks">
+        <li>body text · <strong>4.5:1 min</strong></li>
+        <li>large text (18+) · <strong>3:1 min</strong></li>
+        <li>UI components · <strong>3:1 min</strong></li>
+        <li>Disabled · מותר להיות חלש</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-label="naming" class="s-naming">
+  <div class="kicker">05 / Naming + structure</div>
+  <h1 class="title-sm">מבנה <em>קובע cognitive load.</em></h1>
+
+  <div class="nm-layout">
+    <div class="nm-tree bad"><span class="c">// Before · inconsistent</span>
+<span class="dir">📁 components/</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="bad-file">button.tsx</span>              <span class="comment-issue">← lowercase</span>
+<span class="c">├─</span> <span class="bad-file">Button-test.tsx</span>        <span class="comment-issue">← wrong pattern</span>
+<span class="c">├─</span> <span class="bad-file">ButtonStories.js</span>       <span class="comment-issue">← wrong ext</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="dir">📁 Card/</span>
+<span class="c">│   ├─</span> <span class="bad-file">Card.tsx</span>
+<span class="c">│   ├─</span> <span class="bad-file">styles.css</span>         <span class="comment-issue">← no prefix</span>
+<span class="c">│   └─</span> <span class="bad-file">test.tsx</span>           <span class="comment-issue">← no name</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="dir">📁 Input/</span>
+<span class="c">│   ├─</span> <span class="bad-file">index.tsx</span>          <span class="comment-issue">← inconsistent</span>
+<span class="c">│   └─</span> <span class="bad-file">Input.test.tsx</span>
+<span class="c">│</span>
+<span class="c">└─</span> <span class="bad-file">Modal/Modal.tsx</span>
+    <span class="bad-file">+ no tests</span>           <span class="comment-issue">← missing</span></div>
+
+    <div class="nm-tree good"><span class="c">// After · Claude refactored</span>
+<span class="dir">📁 components/</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="dir">📁 Button/</span>
+<span class="c">│   ├─</span> <span class="idx">index.tsx</span>          <span class="c">← export</span>
+<span class="c">│   ├─</span> <span class="good-file">Button.tsx</span>         <span class="c">← impl</span>
+<span class="c">│   ├─</span> <span class="good-file">Button.test.tsx</span>    <span class="c">← tests</span>
+<span class="c">│   └─</span> <span class="good-file">Button.stories.tsx</span>  <span class="c">← docs</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="dir">📁 Card/</span>
+<span class="c">│   ├─</span> <span class="idx">index.tsx</span>
+<span class="c">│   ├─</span> <span class="good-file">Card.tsx</span>
+<span class="c">│   ├─</span> <span class="good-file">Card.test.tsx</span>
+<span class="c">│   └─</span> <span class="good-file">Card.stories.tsx</span>
+<span class="c">│</span>
+<span class="c">├─</span> <span class="dir">📁 Input/</span>
+<span class="c">│   ├─</span> <span class="idx">index.tsx</span>
+<span class="c">│   ├─</span> <span class="good-file">Input.tsx</span>
+<span class="c">│   ├─</span> <span class="good-file">Input.test.tsx</span>
+<span class="c">│   └─</span> <span class="good-file">Input.stories.tsx</span>
+<span class="c">│</span>
+<span class="c">└─</span> <span class="dir">📁 Modal/</span> <span class="c">· identical pattern</span></div>
+  </div>
+</section>
+
+<section data-label="demo" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">Audit · 20 components · ~5 דק'</span>
+  </div>
+  <h1 class="title-sm">Claude עובר על <em>כל התיקייה.</em></h1>
+
+  <div class="demo-setup">
+    <span class="s-k">Setup</span>
+    <span class="s-t">Project <code>design-system</code> · <code>components/</code> עם <strong>20 components</strong> · CLAUDE.md עם conventions · tokens.json.</span>
+  </div>
+
+  <div class="demo-flow">
+    <div class="demo-steps">
+      <div class="ds-head">שלבי ה-audit</div>
+      <div class="demo-step">
+        <span class="dsn">01</span>
+        <span class="dst">בצ׳אט: <code>/audit-components components/</code></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">02</span>
+        <span class="dst"><code>[Glob] components/**/*.tsx</code> — <strong>20 קבצים נמצאו</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">03</span>
+        <span class="dst"><code>[Read] CLAUDE.md</code> + <code>brand/tokens.json</code> — conventions</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">04</span>
+        <span class="dst">Claude <strong>קורא 20 קבצים בשניות</strong> · מנתח 4 ממדים במקביל</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">05</span>
+        <span class="dst"><code>[Write] briefs/audit-2026-04.md</code> — <strong>17 issues · טבלה מלאה</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">06</span>
+        <span class="dst">פרומפט המשך: <strong>"generate fix plan by priority"</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">07</span>
+        <span class="dst"><code>[Write] briefs/fix-plan.md</code> — P1/P2/nit sections עם estimates</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">08</span>
+        <span class="dst">הדגש: <strong>5 דקות · 2 קבצים · design system עם roadmap brief</strong></span>
+      </div>
+    </div>
+
+    <div class="demo-side">
+      <div class="demo-goal">
+        <div class="dg-h">המטרה להראות</div>
+        <div class="dg-t">Claude Code במקום של 4 שעות reviewer.</div>
+        <div class="dg-d">הדגש: <strong>audit-able · commit-able · assignable.</strong> זה לא "רעיונות" — זה plan עם שורות, קבצים, זמנים.</div>
+      </div>
+      <div class="demo-fallback">
+        <div class="df-h">Fallback</div>
+        <div class="df-t">אם התיקייה גדולה וה-run ארוך — יש <strong>audit.md מוכן מראש</strong>. פותחים, מראים את ה-structure, מסבירים על הדוגמה.</div>
+        <div class="demo-time">
+          <span>⏱</span>
+          <span><strong>5 דקות</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="plan" class="s-plan">
+  <div class="kicker">07 / Fix plan · מ-findings לעבודה</div>
+  <h1 class="title-sm">17 issues → <em>3 קבוצות עבודה.</em></h1>
+
+  <div class="plan-layout">
+    <div class="plan-col p1">
+      <span class="pl-tag">P1 · URGENT</span>
+      <div class="pl-t">Blocking · 3 פריטים</div>
+      <div class="pl-est">⏱ <strong>2-3 שעות</strong> · assignee 1</div>
+      <div class="pl-items">
+        <div class="pl-item">
+          <span class="icn">🎨</span>
+          <span><code>Button.tsx:12</code> · hardcoded hex → token</span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">♿</span>
+          <span><code>Card.tsx:34</code> · missing <code>aria-label</code></span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">♿</span>
+          <span><code>Modal.tsx:45</code> · focus trap חסר</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-col p2">
+      <span class="pl-tag">P2 · important</span>
+      <div class="pl-t">Consistency · 8 פריטים</div>
+      <div class="pl-est">⏱ <strong>1-2 ימים</strong> · assignee 2</div>
+      <div class="pl-items">
+        <div class="pl-item">
+          <span class="icn">🔧</span>
+          <span><strong>Size prop</strong> · 5 components → align enum</span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">🔧</span>
+          <span><strong>Variant naming</strong> · primary vs alt</span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">🎨</span>
+          <span><strong>3 hardcoded spacings</strong> → tokens</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-col p3">
+      <span class="pl-tag">P3 · nit</span>
+      <div class="pl-t">Polish · 6 פריטים</div>
+      <div class="pl-est">⏱ <strong>2-3 שעות</strong> · whenever</div>
+      <div class="pl-items">
+        <div class="pl-item">
+          <span class="icn">📚</span>
+          <span><strong>Badge, Chip</strong> · add stories</span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">📁</span>
+          <span><strong>File naming</strong> · 3 folders need refactor</span>
+        </div>
+        <div class="pl-item">
+          <span class="icn">🧪</span>
+          <span><strong>Test coverage</strong> · 2 components missing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-merge">
+      <span class="k">Automate</span>
+      <span>כל הלפחות — <strong>Claude Code יכול לעשות P1+P2 לבד</strong> בגיבוי review. פקודה אחת: <code>/apply-fix-plan briefs/fix-plan.md</code></span>
+    </div>
+  </div>
+</section>
+
+<section data-label="gotchas" class="s-gotchas">
+  <div class="kicker">08 / Gotchas · component audits</div>
+  <h1 class="title-sm">ארבעה בורות. <em>שיעכבו את ה-audit.</em></h1>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">CLAUDE.md בלי conventions</div>
+      </div>
+      <div class="gt-bad">Claude עושה audit אבל <strong>בלי מד השוואה</strong> — ממציא conventions משלו. הדוח לא מתאים לצוות.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">לפני audit ראשון · <strong>מתעדים conventions ב-CLAUDE.md.</strong> Props, naming, folder structure.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">Audit בלי priority</div>
+      </div>
+      <div class="gt-bad">הדוח מכיל 40 פריטים שווים. צוות מסתכל, מוצף, <strong>שם על המדף.</strong> חוזר לא לקרות.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">תמיד מבקשים <strong>priority (P1/P2/nit).</strong> + זמן estimate. + assignee suggestion.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">מריצים fix אוטומטי ללא PR</div>
+      </div>
+      <div class="gt-bad">Claude מבצע 17 תיקונים ב-17 קבצים ו-commit ל-main. <strong>אחד מהם שבר משהו.</strong> לא ברור מה.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>PR per priority group</strong> — P1 PR, P2 PR, nit PR. reviewer מסתכל, tests רצים, merge.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">a11y רק בתחילת הפרויקט</div>
+      </div>
+      <div class="gt-bad">Component חדש נוסף בלי audit · a11y ממשיך להישבר. ה-design system <strong>רגרסיה.</strong></div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>Audit quarterly (אוטומטי).</strong> או hook על PR חדש שמוסיף component. לא חד-פעמי.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="סיום" class="s-close">
+  <h1>4 שעות → <em>5 דקות.</em></h1>
+  <div class="cl-lede">Design System מתוחזק · audits תכופים · fix plan ברור. <strong style="color:var(--w);font-weight:500;">השיעור האחרון:</strong> מרכיבים הכל — מעיצוב לקוד בזרימה אחת.</div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 07 · אחרון (m2-07)</div>
+      <div class="cn-t">Workflow מלא · מעיצוב להוצאה לפועל</div>
+      <div class="cn-d">Figma → spec → קוד → PR. אוטומציה מלאה · end-to-end · design-to-production בזרימה אחת.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m2-05 · Components</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

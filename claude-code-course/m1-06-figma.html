@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m1-06 · Figma MCP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:144px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--ink2);font-size:28px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-gap .gap-split{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.gap-side{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:48px 44px;display:flex;flex-direction:column;gap:24px;}
+.gap-side.old{border-color:rgba(255,107,80,.3);}
+.gap-side.new{border-color:rgba(0,212,160,.32);}
+.gap-side .gs-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.gap-side.old .gs-h{color:var(--coral);}
+.gap-side.new .gs-h{color:var(--teal);}
+.gap-side .gs-t{font-size:40px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;}
+.gap-side .gs-t em{font-style:normal;}
+.gap-side.old .gs-t em{color:var(--coral);}
+.gap-side.new .gs-t em{color:var(--teal);}
+.gap-side .gs-steps{display:flex;flex-direction:column;gap:12px;margin-top:auto;}
+.gap-side .gs-step{font-size:23px;line-height:1.4;color:var(--w);display:flex;gap:14px;align-items:flex-start;}
+.gap-side .gs-step::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:10px;flex-shrink:0;}
+.gap-side.old .gs-step::before{background:var(--coral);opacity:.6;}
+.gap-side.new .gs-step::before{background:var(--teal);}
+.gap-side .gs-step strong{color:var(--w);font-weight:600;}
+.gap-side .gs-time{font-family:var(--mono);font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+.gap-side.old .gs-time{color:var(--coral);}
+.gap-side.new .gs-time{color:var(--teal);}
+.gap-side .gs-tl{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.1em;text-transform:uppercase;margin-top:6px;}
+
+.s-concept .cc-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;flex:1;margin-top:32px;align-items:center;}
+.cc-diagram{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:48px;display:flex;flex-direction:column;gap:24px;align-items:center;}
+.cc-node{padding:22px 32px;border-radius:14px;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:14px;min-width:300px;justify-content:center;}
+.cc-node.figma{background:rgba(99,85,245,.18);border:1px solid rgba(99,85,245,.35);color:var(--ink2);}
+.cc-node.mcp{background:rgba(0,212,160,.14);border:1px solid rgba(0,212,160,.32);color:var(--teal);}
+.cc-node.claude{background:var(--bg3);border:1px solid var(--line);color:var(--w);}
+.cc-node.files{background:rgba(240,165,0,.14);border:1px solid rgba(240,165,0,.32);color:var(--amber);}
+.cc-arrow{font-family:var(--mono);font-size:28px;font-weight:900;color:var(--ink2);line-height:1;}
+.cc-arrow-label{font-family:var(--mono);font-size:18px;color:var(--w3);letter-spacing:.1em;text-transform:uppercase;margin-top:-18px;margin-bottom:-4px;}
+.cc-explain{display:flex;flex-direction:column;gap:22px;}
+.cc-explain h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.cc-explain h3 em{font-style:normal;color:var(--ink2);}
+.cc-explain .cc-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.cc-explain .cc-d strong{color:var(--w);font-weight:500;}
+.cc-rows{display:flex;flex-direction:column;gap:14px;}
+.cc-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.cc-row .cr-n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink2);}
+.cc-row .cr-t{font-size:22px;color:var(--w);line-height:1.4;}
+.cc-row .cr-t strong{color:var(--w);font-weight:600;}
+.cc-row .cr-t code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.s-setup .setup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:32px;}
+.st-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:22px;position:relative;}
+.st-card.active .st-n{color:var(--ink2);}
+.st-card .st-n{font-family:var(--mono);font-size:108px;font-weight:900;line-height:.85;letter-spacing:-.04em;color:var(--w3);}
+.st-card .st-t{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--w);}
+.st-card .st-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.st-card .st-d code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--ink2);border:1px solid var(--line);}
+.st-card .st-d strong{color:var(--w);font-weight:500;}
+.st-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:19px;line-height:1.5;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.st-code .cmd{color:var(--teal);}
+.st-code .arg{color:var(--amber);}
+.st-code .c{color:#4a4a5e;}
+.st-code .v{color:var(--w);}
+.st-code .k{color:var(--ink2);}
+
+.s-sees .sees-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.sees-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.sees-col.yes{border-color:rgba(0,212,160,.3);}
+.sees-col.no{border-color:rgba(255,107,80,.28);}
+.sees-col .sees-h{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.sees-col .sees-mark{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}
+.sees-col.yes .sees-mark{background:rgba(0,212,160,.22);color:var(--teal);}
+.sees-col.no .sees-mark{background:rgba(255,107,80,.22);color:var(--coral);}
+.sees-col .sees-title{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.sees-col.yes .sees-title{color:var(--teal);}
+.sees-col.no .sees-title{color:var(--coral);}
+.sees-item{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:flex-start;padding:18px 22px;background:var(--bg3);border-radius:12px;border:1px solid var(--line);}
+.sees-item .si-ic{font-size:26px;line-height:1;padding-top:2px;}
+.sees-item .si-t{font-size:22px;color:var(--w);font-weight:500;line-height:1.3;}
+.sees-item .si-d{font-size:20px;color:var(--w2);line-height:1.4;margin-top:4px;font-weight:300;}
+.sees-item .si-d code{font-family:var(--mono);font-size:18px;background:rgba(255,255,255,.04);padding:2px 8px;border-radius:4px;color:var(--ink2);border:1px solid var(--line);}
+
+.s-usecase{display:flex;flex-direction:column;}
+.uc-kicker-row{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.uc-badge{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:.14em;padding:8px 16px;border-radius:6px;text-transform:uppercase;}
+.uc-badge.copy{background:var(--inkd);color:var(--ink2);}
+.uc-badge.crit{background:var(--teald);color:var(--teal);}
+.uc-badge.code{background:var(--amberd);color:var(--amber);}
+.uc-num{font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;}
+.s-usecase h1.title-sm{margin-bottom:28px;}
+.uc-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;}
+.uc-prompt-box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px;display:flex;flex-direction:column;gap:18px;}
+.uc-prompt-box .uc-lbl{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);}
+.uc-prompt-box .uc-prompt{background:#04040a;border:1px solid var(--line);border-radius:14px;padding:24px 28px;font-family:var(--mono);font-size:21px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;}
+.uc-prompt-box .uc-prompt .k{color:var(--ink2);}
+.uc-prompt-box .uc-prompt .s{color:var(--teal);}
+.uc-prompt-box .uc-prompt .c{color:#4a4a5e;}
+.uc-prompt-box .uc-prompt .a{color:var(--amber);}
+.uc-output{background:var(--bg2);border:1px solid rgba(0,212,160,.3);border-radius:22px;padding:36px;display:flex;flex-direction:column;gap:16px;}
+.uc-output .uc-lbl{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);}
+.uc-tools{display:flex;flex-direction:column;gap:10px;}
+.uc-tool-msg{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.2);border-radius:8px;padding:10px 16px;font-family:var(--mono);font-size:20px;color:var(--teal);}
+.uc-tool-msg strong{color:var(--w);font-weight:600;}
+.uc-out-item{padding:16px 22px;border-radius:10px;background:var(--bg3);border:1px solid var(--line);}
+.uc-out-item .u-label{font-family:var(--mono);font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--w3);margin-bottom:6px;}
+.uc-out-item .u-new{font-size:22px;color:var(--w);line-height:1.3;font-weight:500;}
+.uc-out-item .u-new strong{color:var(--teal);font-weight:600;}
+.uc-bullet{font-size:22px;line-height:1.5;color:var(--w);display:flex;gap:12px;align-items:flex-start;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+.uc-bullet::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:10px;flex-shrink:0;}
+.uc-bullet strong{color:var(--w);font-weight:600;}
+.uc-bullet em{font-style:normal;color:var(--w2);font-weight:300;}
+
+.uc-code-preview{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:20px 26px;font-family:var(--mono);font-size:19px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;overflow:hidden;}
+.uc-code-preview .tag{color:var(--ink2);}
+.uc-code-preview .attr{color:var(--amber);}
+.uc-code-preview .val{color:var(--teal);}
+.uc-code-preview .c{color:#4a4a5e;}
+.uc-code-preview .text{color:var(--w);}
+
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:28px;}
+.s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--ink2);border:1px solid var(--line);}
+.demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.demo-step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:flex-start;}
+.demo-step .dsn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);background:rgba(0,212,160,.14);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.demo-step .dst{font-size:22px;line-height:1.4;color:var(--w);padding-top:10px;}
+.demo-step .dst strong{color:var(--w);font-weight:600;}
+.demo-step .dst code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--ink2);border:1px solid var(--line);}
+.demo-side{display:flex;flex-direction:column;gap:20px;}
+.demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time strong{color:var(--teal);}
+
+.s-tips .tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.tip-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;position:relative;}
+.tip-card.a{border-color:rgba(99,85,245,.28);}
+.tip-card.b{border-color:rgba(0,212,160,.28);}
+.tip-card.c{border-color:rgba(240,165,0,.28);}
+.tip-card.d{border-color:rgba(148,136,255,.3);}
+.tip-card .tip-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;}
+.tip-card.a .tip-n{color:var(--ink2);}
+.tip-card.b .tip-n{color:var(--teal);}
+.tip-card.c .tip-n{color:var(--amber);}
+.tip-card.d .tip-n{color:#b8b0ff;}
+.tip-card .tip-t{font-size:28px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.015em;}
+.tip-card .tip-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.tip-card .tip-d strong{color:var(--w);font-weight:500;}
+.tip-sample{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:16px 22px;font-family:var(--mono);font-size:19px;line-height:1.5;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.tip-sample .k{color:var(--ink2);}
+.tip-sample .s{color:var(--teal);}
+.tip-sample .c{color:#4a4a5e;}
+
+.s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+.gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 1 · 3 במאי 2026</div>
+  <div class="lesson-tag">שיעור 06 · מודול 1</div>
+  <h1 class="hero">Figma <em>→</em><br><em>Claude Code.</em></h1>
+  <div class="cover-lede">Claude Code קורא <strong>Figma ישירות דרך MCP</strong>, ו<strong>כותב את התוצר לתיקייה שלכם</strong>. לא יותר screenshots, לא יותר copy-paste.</div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>06 / 12 · ~30 דק'</span>
+  </div>
+</section>
+
+<section data-label="הפער" class="s-gap">
+  <div class="kicker">הפתיחה · הפער</div>
+  <h1 class="title-sm">עיצוב <em>→</em> קוד <em>→</em> קובץ. <em>חוליה אחת.</em></h1>
+
+  <div class="gap-split">
+    <div class="gap-side old">
+      <div class="gs-h">בלי MCP · workflow ידני</div>
+      <div class="gs-t">Figma + editor + <em>memory</em></div>
+      <div class="gs-steps">
+        <div class="gs-step"><strong>מעתיקים</strong> screen מ-Figma</div>
+        <div class="gs-step"><strong>שומרים</strong> screenshot לתיקייה</div>
+        <div class="gs-step"><strong>מעלים</strong> ל-Claude + מסבירים</div>
+        <div class="gs-step"><strong>מעתיקים</strong> back את הפלט לקוד</div>
+      </div>
+      <div>
+        <div class="gs-time">~20 דק'</div>
+        <div class="gs-tl">פר feature</div>
+      </div>
+    </div>
+
+    <div class="gap-side new">
+      <div class="gs-h">עם MCP · חיבור ישיר</div>
+      <div class="gs-t">Figma URL + <em>file path</em></div>
+      <div class="gs-steps">
+        <div class="gs-step"><strong>מדביקים</strong> Figma URL ל-Claude Code</div>
+        <div class="gs-step">Claude <strong>קורא</strong> את העיצוב דרך MCP</div>
+        <div class="gs-step">Claude <strong>כותב</strong> קובץ חדש בתיקייה</div>
+        <div class="gs-step">בודקים את ה-diff · iterate חי</div>
+      </div>
+      <div>
+        <div class="gs-time">~3 דק'</div>
+        <div class="gs-tl">פר feature</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="concept" class="s-concept">
+  <div class="kicker">01 / מה זה MCP</div>
+  <h1 class="title-sm">Model Context Protocol = <em>USB לכלים.</em></h1>
+
+  <div class="cc-layout">
+    <div class="cc-diagram">
+      <div class="cc-node figma">🎨 Figma API</div>
+      <div class="cc-arrow">↓</div>
+      <div class="cc-arrow-label">MCP Protocol</div>
+      <div class="cc-node mcp">⚡ Figma MCP Server</div>
+      <div class="cc-arrow">↓</div>
+      <div class="cc-arrow-label">tools · structured data</div>
+      <div class="cc-node claude">🤖 Claude Code</div>
+      <div class="cc-arrow">↓</div>
+      <div class="cc-arrow-label">Write/Edit</div>
+      <div class="cc-node files">📁 הקבצים שלכם</div>
+    </div>
+
+    <div class="cc-explain">
+      <h3>MCP = <em>השפה</em> בין Claude לכלים.</h3>
+      <div class="cc-d">פרוטוקול פתוח של Anthropic — <strong>כל כלי שמדבר MCP</strong> (Figma, GitHub, Slack, DB) Claude Code יכול לדבר איתו. Figma הוא אחד מני רבים.</div>
+
+      <div class="cc-rows">
+        <div class="cc-row">
+          <div class="cr-n">01</div>
+          <div class="cr-t">MCP = <strong>standard</strong>, לא proprietary. כמו USB.</div>
+        </div>
+        <div class="cc-row">
+          <div class="cr-n">02</div>
+          <div class="cr-t">מתקינים פעם אחת · <code>claude mcp add</code></div>
+        </div>
+        <div class="cc-row">
+          <div class="cr-n">03</div>
+          <div class="cr-t">Claude Code מגלה את ה-tools אוטומטית</div>
+        </div>
+        <div class="cc-row">
+          <div class="cr-n">04</div>
+          <div class="cr-t">הכל קורה <strong>מקומית</strong> — המידע לא עוזב את המחשב שלכם</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="setup" class="s-setup">
+  <div class="kicker">02 / התקנה · 3 צעדים</div>
+  <h1 class="title-sm">פקודה אחת. <em>פעם אחת.</em></h1>
+
+  <div class="setup-grid">
+    <div class="st-card active">
+      <div class="st-n">01</div>
+      <div class="st-t">Install</div>
+      <div class="st-d">הרצה של פקודה בטרמינל (או ב-claude.ai/code → Settings → MCP). <strong>זה מוריד ומחבר את ה-server.</strong></div>
+      <div class="st-code"><span class="cmd">claude mcp add</span> <span class="arg">figma-dev</span>
+<span class="c">  --server</span> <span class="v">npx</span>
+<span class="c">  --arg</span> <span class="v">@figma/dev-mode-mcp</span></div>
+    </div>
+
+    <div class="st-card active">
+      <div class="st-n">02</div>
+      <div class="st-t">Authenticate</div>
+      <div class="st-d">Claude מבקש Personal Access Token של Figma. מעתיקים מ-<code>figma.com → Settings → Security → PAT</code>, מדביקים פעם אחת.</div>
+      <div class="st-code"><span class="c"># Figma settings:</span>
+<span class="k">Generate new token</span>
+<span class="v">scope:</span> <span class="arg">file_content:read</span>
+<span class="c"># paste into prompt</span></div>
+    </div>
+
+    <div class="st-card active">
+      <div class="st-n">03</div>
+      <div class="st-t">Use</div>
+      <div class="st-d">בצ׳אט — מדביקים <strong>Figma URL</strong> ושואלים. Claude Code יקרא אוטומטית, ויכתוב את התוצר כ-file ב-project.</div>
+      <div class="st-code"><span class="c"># בצ׳אט:</span>
+<span class="k">"Review</span>
+<span class="s">figma.com/file/abc?node-id=42</span>
+<span class="k">+ write to briefs/audit.md"</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="what-sees" class="s-sees">
+  <div class="kicker">03 / מה Claude Code קורא מ-Figma</div>
+  <h1 class="title-sm">מבנה ותוכן. <em>עם תמונות לרפרנס.</em></h1>
+
+  <div class="sees-grid">
+    <div class="sees-col yes">
+      <div class="sees-h">
+        <span class="sees-mark">✓</span>
+        <span class="sees-title">דרך MCP · קורא</span>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">📝</span>
+        <div>
+          <div class="si-t">כל הטקסט במסך</div>
+          <div class="si-d">headlines · button labels · errors · tooltips · microcopy</div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">🎨</span>
+        <div>
+          <div class="si-t">Color styles + variables</div>
+          <div class="si-d">שמות: <code>primary/500</code>, hex values, dark mode tokens</div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">📐</span>
+        <div>
+          <div class="si-t">Auto-layout + spacing</div>
+          <div class="si-d">flex/grid, padding, gap — <strong>ready for CSS</strong></div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">🧩</span>
+        <div>
+          <div class="si-t">Components + instances</div>
+          <div class="si-d">שמות, props, variants — מתורגם ל-React component</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sees-col no">
+      <div class="sees-h">
+        <span class="sees-mark">✕</span>
+        <span class="sees-title">מוגבל / לא רואה</span>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">🖼️</span>
+        <div>
+          <div class="si-t">תמונות raster</div>
+          <div class="si-d">רואה שיש תמונה, לא את התוכן שלה ברזולוציה מלאה</div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">✨</span>
+        <div>
+          <div class="si-t">אפקטים ויזואליים</div>
+          <div class="si-d">Drop shadows, blur — יודע שיש, פחות את ה"תחושה"</div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">🎬</span>
+        <div>
+          <div class="si-t">Prototype transitions</div>
+          <div class="si-d">Interactions ו-smart animate — חלקית. לא מדמה playback</div>
+        </div>
+      </div>
+      <div class="sees-item">
+        <span class="si-ic">🔒</span>
+        <div>
+          <div class="si-t">קבצים ללא גישה</div>
+          <div class="si-d">PAT = החשבון שלכם. קובץ פרטי של לקוח? נדרשת view access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="uc-copy" class="s-usecase">
+  <div class="kicker">04 / Use Case 01</div>
+  <div class="uc-kicker-row">
+    <span class="uc-badge copy">UX COPY</span>
+    <span class="uc-num">Audit → briefs/copy-audit.md</span>
+  </div>
+  <h1 class="title-sm">UX copy audit <em>שנכתב אל הפרויקט שלכם.</em></h1>
+
+  <div class="uc-layout">
+    <div class="uc-prompt-box">
+      <div class="uc-lbl">פרומפט</div>
+      <div class="uc-prompt"><span class="c"># Role</span>
+<span class="k">Senior UX writer</span> <span class="c">for wellness</span>
+
+<span class="c"># Task</span>
+Audit all copy in
+<span class="s">figma.com/file/abc?node-id=42</span>
+
+<span class="c"># Context</span>
+Match tone in <span class="a">CLAUDE.md</span>
+Reference <span class="a">brand/voice.md</span>
+
+<span class="c"># Format</span>
+Write output to
+<span class="s">briefs/healthhub/copy-audit.md</span>
+Table: element · current · proposed</div>
+      <div class="uc-lbl" style="margin-top:10px;">הסוד</div>
+      <div class="uc-bullet"><span><strong>כתיבה ל-file.</strong> <em>לא רק תצוגה בצ׳אט — התוצר נשמר בפרויקט לשימוש צוות.</em></span></div>
+    </div>
+
+    <div class="uc-output">
+      <div class="uc-lbl">מה קורה במסך</div>
+      <div class="uc-tools">
+        <div class="uc-tool-msg"><strong>[Figma MCP]</strong> fetch file · 14 text nodes</div>
+        <div class="uc-tool-msg"><strong>[Read]</strong> brand/voice.md</div>
+        <div class="uc-tool-msg"><strong>[Write]</strong> briefs/healthhub/copy-audit.md · 42 lines</div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-label">בתוך הקובץ החדש</div>
+        <div class="u-new"><strong>"Get started now"</strong> → <strong>"התחל בקצב שלך"</strong></div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-new"><strong>"No data yet"</strong> → <strong>"עוד לא נרשמה מדידה"</strong></div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-new">Plus 4 more fixes, ready to review in PR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="uc-critique" class="s-usecase">
+  <div class="kicker">05 / Use Case 02</div>
+  <div class="uc-kicker-row">
+    <span class="uc-badge crit">CRITIQUE</span>
+    <span class="uc-num">Review → briefs/critique.md</span>
+  </div>
+  <h1 class="title-sm">Feedback מקצועי · <em>מתועד בתיקייה.</em></h1>
+
+  <div class="uc-layout">
+    <div class="uc-prompt-box">
+      <div class="uc-lbl">פרומפט</div>
+      <div class="uc-prompt"><span class="c"># Role</span>
+<span class="k">Senior Product Designer</span>
+<span class="c">10+ years mobile-first</span>
+
+<span class="c"># Task</span>
+Critique onboarding flow in
+<span class="s">figma.com/file/abc?node-id=50</span>
+
+<span class="c"># Context</span>
+First impression critical
+Focus: hierarchy, affordance,
+cognitive load
+
+<span class="c"># Format</span>
+Write to <span class="a">briefs/critique.md</span>
+Structure: 3 strengths +
+3 issues + 1 priority fix</div>
+      <div class="uc-lbl" style="margin-top:10px;">הסוד</div>
+      <div class="uc-bullet"><span><strong>ממוקד.</strong> <em>"Critique" רחב מדי. "hierarchy + affordance" = feedback שמיש.</em></span></div>
+    </div>
+
+    <div class="uc-output">
+      <div class="uc-lbl">הקובץ שנוצר</div>
+      <div class="uc-tools">
+        <div class="uc-tool-msg"><strong>[Figma MCP]</strong> fetch 4 frames · onboarding</div>
+        <div class="uc-tool-msg"><strong>[Write]</strong> briefs/critique.md · 68 lines</div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-label">Strength · ב-critique.md</div>
+        <div class="u-new">✓ <strong>Progress indicator</strong> — מפחית חרדה ב-onboarding</div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-label">Issue</div>
+        <div class="u-new">⚠ CTA משני בצבע חלש — <strong>מתחרה עם illustration</strong></div>
+      </div>
+      <div class="uc-out-item">
+        <div class="u-label">Priority 01</div>
+        <div class="u-new">🎯 Primary button, 16px, מעל ה-illustration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="uc-code" class="s-usecase">
+  <div class="kicker">06 / Use Case 03</div>
+  <div class="uc-kicker-row">
+    <span class="uc-badge code">CODE</span>
+    <span class="uc-num">Design → components/*.tsx</span>
+  </div>
+  <h1 class="title-sm">מ-Figma <em>ל-component אמיתי</em> בפרויקט.</h1>
+
+  <div class="uc-layout">
+    <div class="uc-prompt-box">
+      <div class="uc-lbl">פרומפט</div>
+      <div class="uc-prompt"><span class="c"># Role</span>
+<span class="k">Frontend engineer</span>
+<span class="c">React + Tailwind</span>
+
+<span class="c"># Task</span>
+Convert this frame to component:
+<span class="s">figma.com/file/abc?node-id=73</span>
+
+<span class="c"># Context</span>
+Use tokens from <span class="a">brand/colors.json</span>
+Follow pattern from <span class="a">card.tsx</span>
+Preserve a11y
+
+<span class="c"># Format</span>
+Write to <span class="a">components/OnboardingStep.tsx</span>
+Semantic HTML, no inline hex</div>
+    </div>
+
+    <div class="uc-output">
+      <div class="uc-lbl">הפלט · component חי</div>
+      <div class="uc-tools">
+        <div class="uc-tool-msg"><strong>[Figma MCP]</strong> read frame structure</div>
+        <div class="uc-tool-msg"><strong>[Read]</strong> brand/colors.json + card.tsx</div>
+        <div class="uc-tool-msg"><strong>[Write]</strong> components/OnboardingStep.tsx · 62 lines</div>
+      </div>
+      <div class="uc-code-preview"><span class="c">// components/OnboardingStep.tsx</span>
+<span class="tag">&lt;section</span> <span class="attr">className</span>=<span class="val">"flex flex-col p-6"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;ProgressBar</span> <span class="attr">step</span>=<span class="val">{2}</span> <span class="attr">total</span>=<span class="val">{4}</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;Illustration</span> <span class="attr">src</span>=<span class="val">"/breathe.svg"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;h1</span> <span class="attr">className</span>=<span class="val">"text-2xl"</span><span class="tag">&gt;</span>
+    <span class="text">בוא נכיר — בקצב שלך</span>
+  <span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;Button</span> <span class="attr">variant</span>=<span class="val">"primary"</span><span class="tag">&gt;</span>המשך<span class="tag">&lt;/Button&gt;</span>
+<span class="tag">&lt;/section&gt;</span></div>
+      <div class="uc-bullet"><span><strong>הערה:</strong> <em>Starting point איכותי. תמיד review לפני merge.</em></span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="demo" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">Full audit + write · ~5 דקות</span>
+  </div>
+  <h1 class="title-sm">HealthHub onboarding — <em>3 פעולות · 3 קבצים.</em></h1>
+
+  <div class="demo-setup">
+    <span class="s-k">Setup</span>
+    <span class="s-t">Project: <code>design-system/</code> מחובר · MCP Figma מותקן · <code>briefs/</code> ריק. Figma file של 4 מסכי onboarding מוכן.</span>
+  </div>
+
+  <div class="demo-flow">
+    <div class="demo-steps">
+      <div class="ds-head">מה קורה במסך · כל שלב יוצר קובץ</div>
+      <div class="demo-step">
+        <span class="dsn">01</span>
+        <span class="dst">מעתיקים Figma URL · מדביקים בצ׳אט. <strong>Figma MCP fetch · 4 frames.</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">02</span>
+        <span class="dst">פרומפט 1: <strong>"UX copy audit → briefs/copy-audit.md"</strong> → Claude writes 42-line file</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">03</span>
+        <span class="dst">פרומפט 2: <strong>"Critique hierarchy → briefs/critique.md"</strong> → Claude writes 68-line file</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">04</span>
+        <span class="dst">פרומפט 3: <strong>"Build frame 2 → components/OnboardingStep.tsx"</strong> → Claude writes component</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">05</span>
+        <span class="dst">פתיחת ה-3 קבצים ב-file tree — <strong>3 תוצרים ממשיים, לא טקסט בצ׳אט</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">06</span>
+        <span class="dst">הדגש: <strong>שיחה אחת, Figma URL אחד, 3 קבצים חדשים בתיקייה</strong> — ready for PR</span>
+      </div>
+    </div>
+
+    <div class="demo-side">
+      <div class="demo-goal">
+        <div class="dg-h">המטרה להראות</div>
+        <div class="dg-t">מ-Figma URL לתיקייה עם 3 תוצרים, ב-5 דקות.</div>
+        <div class="dg-d">הדגש: <strong>התוצרים חיים בפרויקט</strong> — לא בצ׳אט. ready להעברה, commit, merge.</div>
+      </div>
+      <div class="demo-fallback">
+        <div class="df-h">Fallback</div>
+        <div class="df-t">אם Figma MCP איטי — יש gallery של 3 קבצים מוכנים מראש ב-<strong>demo-fallback/</strong>. מסבירים על screenshot של Figma.</div>
+        <div class="demo-time">
+          <span>⏱</span>
+          <span><strong>5 דקות</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="tips" class="s-tips">
+  <div class="kicker">07 / Tips לתוצאות מעולות</div>
+  <h1 class="title-sm">ארבעה טיפים <em>שמשנים הכל.</em></h1>
+
+  <div class="tips-grid">
+    <div class="tip-card a">
+      <div class="tip-n">01 · FRAME, NOT FILE</div>
+      <div class="tip-t">URL של frame ספציפי</div>
+      <div class="tip-d"><strong>תמיד URL עם <code>?node-id=</code></strong> — לא URL של קובץ שלם. Claude Code יעבוד מהר יותר, מדויק יותר.</div>
+      <div class="tip-sample"><span class="c"># ✓ frame ספציפי</span>
+figma.com/file/abc/...
+<span class="c">       ?</span><span class="k">node-id=42:100</span>
+
+<span class="c"># ✕ קובץ שלם</span>
+figma.com/file/abc</div>
+    </div>
+
+    <div class="tip-card b">
+      <div class="tip-n">02 · WRITE TO FILE</div>
+      <div class="tip-t">תמיד מכוונים לקובץ יעד</div>
+      <div class="tip-d">בניגוד ל-chat — <strong>Claude Code יכול לכתוב לקובץ.</strong> נצלו את זה. הפלט הופך ל-artifact של הפרויקט.</div>
+      <div class="tip-sample"><span class="c"># בפרומפט:</span>
+<span class="k">Format:</span>
+<span class="s">Write output to</span>
+<span class="s">briefs/audit.md</span></div>
+    </div>
+
+    <div class="tip-card c">
+      <div class="tip-n">03 · CLAUDE.md FIRST</div>
+      <div class="tip-t">הקונטקסט של הפרויקט חשוב</div>
+      <div class="tip-d">Claude Code יקרא את CLAUDE.md אוטומטית. <strong>וודאו שיש שם טון המותג</strong> לפני שמבקשים copy audit.</div>
+      <div class="tip-sample"><span class="c"># ב-CLAUDE.md:</span>
+<span class="k">## Voice</span>
+<span class="s">Hebrew, calm,</span>
+<span class="s">non-clinical</span></div>
+    </div>
+
+    <div class="tip-card d">
+      <div class="tip-n">04 · ITERATE LOCALLY</div>
+      <div class="tip-t">פעם 1 בקשה, פעם 2 בקובץ</div>
+      <div class="tip-d">קובץ ה-audit כתוב? פתחו אותו, ערכו, ובקשו <strong>"apply changes from audit.md to Figma"</strong>. loop סגור.</div>
+      <div class="tip-sample"><span class="c"># flow:</span>
+<span class="s">1. Read Figma → write audit</span>
+<span class="s">2. Review audit locally</span>
+<span class="s">3. Apply back via Figma MCP</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="gotchas" class="s-gotchas">
+  <div class="kicker">08 · מגבלות וטעויות</div>
+  <h1 class="title-sm">מה <em>לא</em> תקבלו מ-Figma MCP.</h1>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">אין PAT מוגדר</div>
+      </div>
+      <div class="gt-bad">MCP מותקן אבל לא authenticated. מקבלים שגיאה: "Figma returned 401". עובדים 10 דקות לחפש באגים.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">PAT <strong>לפני השימוש הראשון.</strong> figma.com → Settings → Security → Generate new token.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">Pixel-perfect expectations</div>
+      </div>
+      <div class="gt-bad">מבקשים "CSS מדויק 1:1" ומקבלים component שמחמיץ ב-4px ובעומק צל. מאכזבים.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">MCP = <strong>starting point.</strong> ה-90% הראשונים חינם. 10% אחרונים — משלמים עליהם ידנית.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">Figma file פרטי של לקוח</div>
+      </div>
+      <div class="gt-bad">מקבלים שגיאה: "File not accessible" כי הקובץ לא משותף לחשבון שלכם.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">חייבים <strong>View access</strong> בחשבון שה-PAT שייך אליו. ביקשו access, או עברו ל-export manual.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">לא review לפני merge</div>
+      </div>
+      <div class="gt-bad">Claude כותב component ל-<code>components/</code>. אתם commit ישר בלי לפתוח ולקרוא. שבוע אחרי: 3 bugs ב-production.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">כל קובץ ש-Claude כותב = <strong>draft.</strong> פתחו. קראו. תקנו אם צריך. ורק אז commit.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="סיום" class="s-close">
+  <h1>Figma → Claude → <em>file.</em></h1>
+  <div class="cl-lede">Claude Code לא רק קורא עיצוב — הוא <strong style="color:var(--w);font-weight:500;">כותב לפרויקט שלכם</strong>. השיעור האחרון של היום: לוקחים את הכל ומתחילים פרויקט אמיתי.</div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 07 · אחרון במודול 1</div>
+      <div class="cn-t">התחלת עבודה על פרויקט מלווה</div>
+      <div class="cn-d">כל משתתף לוקח פרויקט אישי · מרכיב CLAUDE.md + Skill + Figma MCP · הדרכה ממוקדת בזמן אמת.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m1-06 · Figma MCP</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

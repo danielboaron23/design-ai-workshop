@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מבוא חדש · Design AI 8.0</title>
+<meta name="robots" content="noindex">
+<!--
+  Workshop chapter "מבוא חדש": the Design AI 8.0 show (opening remarks, then the flight talk "Three Gates"),
+  played inside the workshop shell (workshop.html) straight from its folder in this repository: ../design-ai-8-keynote/
+  Nothing is copied, so an edit to the keynote deck shows up here on the next reload.
+
+  This page does what stage.html does there (one frame, opening first, then the talk), and it also speaks the
+  workshop shell's language (workshop-bridge.js): ws-pos / ws-cross / ws-hotkey up, ws-cmd down.
+  The two decks count their slides separately; the shell sees them as one chapter (opening 1-17, talk 18-56).
+
+  Needs the three folders side by side under one server: claude-code-course, d2c-conference, design-ai-8-keynote (serve.py at the repository root does that).
+  Opened as a file (file://) it still plays and the shell's buttons still work; only the keys at the two ends
+  of the chapter and the slide names in the table of contents need a server.
+-->
+<style>
+html,body{margin:0;height:100%;background:#050506;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#050506}
+</style>
+</head>
+<body>
+<iframe id="deck" allow="autoplay; fullscreen" title="מבוא חדש"></iframe>
+<script>
+(function(){
+  var ROOT = '../design-ai-8-keynote/';
+  var OPENING = ROOT + 'opening/index.html', FLIGHT = ROOT + 'index.html';
+  var f = document.getElementById('deck');
+  var nO = 17, nF = 39;            // slide counts: replaced by the real ones as soon as the decks are read
+  var labels = { o: [], f: [] };
+  var last = null;                 // the last deck-state the deck in the frame sent
+  var loaded = false;              // the deck is loaded on the first visit to this chapter, not when the shell opens
+  var embedded = window.parent !== window;
+
+  function up(msg){ if (embedded){ try { window.parent.postMessage(msg, '*'); } catch (e) {} } }
+  function inFlight(){
+    if (last) return last.deck !== 'opening';
+    try { return !/\/opening\//.test(f.contentWindow.location.pathname); } catch (e) { return false; }
+  }
+  function cur(){ return !loaded || !last ? 0 : (last.deck === 'opening' ? last.index : nO + last.index); }
+  function allLabels(){
+    var out = [];
+    for (var i = 0; i < nO; i++) out.push(labels.o[i] || ('פתיחה · שקופית ' + (i + 1)));
+    for (var j = 0; j < nF; j++) out.push(labels.f[j] || ('שלושה שערים · שקופית ' + (j + 1)));
+    return out;
+  }
+  // more: the chapter's last slide still has clicks of its own (thank-you, then the QR), so the shell's "next" stays here
+  function report(){
+    var more = !!last && last.deck !== 'opening' && last.index === nF - 1 && (last.step || 0) < (last.steps || 0);
+    up({ type: 'ws-pos', engine: 'deck', cur: cur(), total: nO + nF, labels: allLabels(), more: more });
+  }
+
+  // slide names and counts for the table of contents, read from the two files (works on a server, not on file://)
+  function readDeck(url, key){
+    if (!window.fetch) return;
+    fetch(url).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
+      if (!html) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var t = Array.prototype.map.call(doc.querySelectorAll('.slide'), function(s){ return s.getAttribute('data-title') || ''; });
+      if (!t.length) return;
+      labels[key] = t;
+      if (key === 'o') nO = t.length; else nF = t.length;
+      report();
+    }).catch(function(){});
+  }
+  readDeck(OPENING, 'o'); readDeck(FLIGHT, 'f');
+
+  function load(url){
+    loaded = true; last = null;
+    try { f.contentWindow.location.replace(new URL(url, location.href).href); } catch (e) { f.src = url; }
+  }
+  function ensure(){ if (!loaded) load(OPENING + '#1'); }
+  function goTo(index){
+    index = Math.max(0, Math.min(nO + nF - 1, index | 0));
+    var toFlight = index >= nO, n = toFlight ? index - nO + 1 : index + 1;
+    if (loaded && last && toFlight === inFlight()){
+      if (last.index === n - 1) return;
+      try { f.contentWindow.location.hash = '#' + n; return; } catch (e) {}
+    }
+    load((toFlight ? FLIGHT : OPENING) + '#' + n);
+  }
+  function nav(dir){
+    ensure();
+    // back from the first slide of the talk returns to the last slide of the opening (as stage.html does)
+    if (dir === 'prev' && last && last.deck !== 'opening' && last.index === 0 && !last.step){ load(OPENING + '#' + nO); return; }
+    try { f.contentWindow.postMessage({ type: 'deck-nav', dir: dir, id: Date.now() + '-' + Math.random() }, '*'); } catch (e) {}
+  }
+
+  function toggleFs(){
+    var d; try { d = window.top.document; } catch (e) { d = document; }
+    if (d.fullscreenElement) d.exitFullscreen();
+    else { var p = d.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); }
+  }
+
+  var NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'], PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+  function atEnd(){ return !!last && last.deck !== 'opening' && last.index === nF - 1 && (last.step || 0) >= (last.steps || 0); }
+  function atStart(){ return !!last && last.deck === 'opening' && last.index === 0 && !last.step; }
+
+  // the deck in the frame takes the keys itself; the ones that belong to the shell are caught here first
+  function hook(){
+    var w;
+    try { w = f.contentWindow; w.document; } catch (e) { return; }   // file://: no access, the deck keeps its own keys
+    try { w.focus(); } catch (e) {}
+    w.addEventListener('keydown', function(e){
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){
+        e.preventDefault(); e.stopImmediatePropagation(); up({ type: 'ws-hotkey', key: 'toc' }); return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (embedded && (e.key === 'm' || e.key === 'M')){
+        e.preventDefault(); e.stopImmediatePropagation(); up({ type: 'ws-hotkey', key: 'toc' }); return;
+      }
+      if (e.key === 'f' || e.key === 'F' || e.key === 'F5'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat) toggleFs();
+        return;
+      }
+      if (NEXT.indexOf(e.key) >= 0 && atEnd()){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat) up({ type: 'ws-cross', dir: 'next' });
+        return;
+      }
+      if (PREV.indexOf(e.key) >= 0 && atStart()){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat) up({ type: 'ws-cross', dir: 'prev' });
+        return;
+      }
+      if (PREV.indexOf(e.key) >= 0 && last && last.deck !== 'opening' && last.index === 0 && !last.step){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat) load(OPENING + '#' + nO);
+      }
+    }, true);
+  }
+  f.addEventListener('load', hook);
+
+  addEventListener('message', function(e){
+    var d = e.data || {};
+    if (e.source === f.contentWindow){
+      if (d.type === 'stage-fs') toggleFs();
+      else if (d.type === 'deck-state'){ last = d; report(); }
+      return;
+    }
+    if (d.type !== 'ws-cmd') return;
+    if (d.cmd === 'report') report();
+    else if (d.cmd === 'focus'){ ensure(); try { f.contentWindow.focus(); } catch (err) {} }
+    else if (d.cmd === 'next' || d.cmd === 'prev') nav(d.cmd);
+    else if (d.cmd === 'goto') goTo(d.index);
+  });
+
+  // if this page itself has the keyboard (not the frame), pass the keys on and give the frame the focus
+  addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var dir = NEXT.indexOf(e.key) >= 0 ? 'next' : PREV.indexOf(e.key) >= 0 ? 'prev' : null;
+    if (!dir) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (dir === 'next' && atEnd()) up({ type: 'ws-cross', dir: 'next' });
+    else if (dir === 'prev' && atStart()) up({ type: 'ws-cross', dir: 'prev' });
+    else nav(dir);
+    try { f.contentWindow.focus(); } catch (err) {}
+  });
+  addEventListener('focus', function(){ try { f.contentWindow.focus(); } catch (e) {} });
+
+  // when the shell moves to another chapter this frame is hidden, not unloaded: stop any clip, so no sound plays from a slide nobody sees
+  var paused = [];
+  function clips(){ try { return Array.prototype.slice.call(f.contentWindow.document.querySelectorAll('video')); } catch (e) { return []; } }
+  function onShown(hidden){
+    if (hidden){ paused = clips().filter(function(v){ return !v.paused; }); paused.forEach(function(v){ v.pause(); }); }
+    else { paused.forEach(function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }); paused = []; }
+  }
+  try {
+    var host = window.frameElement;
+    if (host && window.MutationObserver){
+      var was = host.classList.contains('hidden');
+      new MutationObserver(function(){
+        var now = host.classList.contains('hidden');
+        if (now !== was){ was = now; onShown(now); }
+      }).observe(host, { attributes: true, attributeFilter: ['class'] });
+    }
+  } catch (e) {}
+
+  if (!embedded) ensure();   // opened on its own: just play
+  setTimeout(report, 150);
+})();
+</script>
+</body>
+</html>

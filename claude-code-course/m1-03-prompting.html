@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m1-03 · ניסוח פרומפטים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:144px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--ink2);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-gap .gap-compare{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:40px;}
+.gap-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:48px 44px;display:flex;flex-direction:column;gap:24px;}
+.gap-col.bad{border-color:rgba(255,107,80,.3);}
+.gap-col.good{border-color:rgba(0,212,160,.32);}
+.gap-col .gc-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.gap-col.bad .gc-h{color:var(--coral);}
+.gap-col.good .gc-h{color:var(--teal);}
+.gap-col .gc-prompt{background:#04040a;border:1px solid var(--line);border-radius:14px;padding:28px 32px;font-family:var(--mono);font-size:22px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;}
+.gap-col .gc-prompt.rtl{direction:rtl;text-align:right;}
+.gap-col .gc-prompt .k{color:var(--ink2);}
+.gap-col .gc-prompt .s{color:var(--teal);}
+.gap-col .gc-prompt .c{color:#4a4a5e;}
+.gap-col .gc-prompt .r{color:var(--coral);}
+.gap-col .gc-out{font-size:23px;line-height:1.5;color:var(--w);font-weight:500;padding:20px 24px;border-radius:12px;}
+.gap-col.bad .gc-out{background:rgba(255,107,80,.08);border:1px solid rgba(255,107,80,.22);}
+.gap-col.good .gc-out{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.25);}
+.gap-col .gc-out em{font-style:normal;color:var(--w2);font-weight:300;display:block;margin-top:8px;font-size:21px;}
+
+.s-formula{justify-content:center;}
+.s-formula .formula-box{margin-top:32px;padding:60px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;gap:32px;align-items:center;}
+.formula-eq{font-family:var(--mono);font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--w);display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;direction:ltr;}
+.formula-eq .op{color:var(--w3);font-weight:400;}
+.formula-eq .r{color:var(--ink2);}
+.formula-eq .t{color:var(--teal);}
+.formula-eq .c{color:var(--amber);}
+.formula-eq .f{color:#ff9880;}
+.formula-eq .opt{color:var(--w3);font-size:48px;font-weight:400;}
+.formula-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;width:100%;}
+.fl{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;}
+.fl.r{border-color:rgba(99,85,245,.35);}
+.fl.t{border-color:rgba(0,212,160,.3);}
+.fl.c{border-color:rgba(240,165,0,.3);}
+.fl.f{border-color:rgba(255,152,128,.3);}
+.fl .fl-k{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1;}
+.fl.r .fl-k{color:var(--ink2);}
+.fl.t .fl-k{color:var(--teal);}
+.fl.c .fl-k{color:var(--amber);}
+.fl.f .fl-k{color:#ff9880;}
+.fl .fl-t{font-size:22px;font-weight:700;color:var(--w);}
+.fl .fl-d{font-size:20px;line-height:1.4;color:var(--w2);font-weight:300;}
+.formula-example{background:#04040a;border:1px solid var(--line);border-radius:14px;padding:32px 40px;font-family:var(--mono);font-size:22px;line-height:1.8;direction:ltr;text-align:left;width:100%;}
+.formula-example .label{display:inline-block;min-width:90px;font-weight:600;}
+.formula-example .r-l{color:var(--ink2);}
+.formula-example .t-l{color:var(--teal);}
+.formula-example .c-l{color:var(--amber);}
+.formula-example .f-l{color:#ff9880;}
+.formula-example .val{color:var(--w);}
+
+.s-rt .rt-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.rt-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:24px;}
+.rt-col.role{border-color:rgba(99,85,245,.35);}
+.rt-col.task{border-color:rgba(0,212,160,.3);}
+.rt-col .rt-tag{font-family:var(--mono);font-size:36px;font-weight:800;letter-spacing:-.01em;line-height:1;padding-bottom:8px;}
+.rt-col.role .rt-tag{color:var(--ink2);}
+.rt-col.task .rt-tag{color:var(--teal);}
+.rt-col .rt-sub{font-size:28px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.rt-col .rt-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.rt-col .rt-d strong{color:var(--w);font-weight:500;}
+.rt-rules{display:flex;flex-direction:column;gap:12px;}
+.rt-rule{font-size:23px;line-height:1.4;color:var(--w);display:flex;gap:14px;align-items:flex-start;}
+.rt-rule::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:11px;flex-shrink:0;}
+.rt-col.role .rt-rule::before{background:var(--ink2);}
+.rt-col.task .rt-rule::before{background:var(--teal);}
+.rt-rule strong{color:var(--w);font-weight:600;}
+.rt-code{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-family:var(--mono);font-size:22px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.rt-code .k{color:var(--ink2);}
+.rt-code .t{color:var(--teal);}
+.rt-code .s{color:#b8b0ff;}
+.rt-code .c{color:#4a4a5e;}
+
+.s-cf .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.cf-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:24px;}
+.cf-col.ctx{border-color:rgba(240,165,0,.3);}
+.cf-col.fmt{border-color:rgba(255,152,128,.3);}
+.cf-col .rt-tag{font-family:var(--mono);font-size:36px;font-weight:800;letter-spacing:-.01em;line-height:1;padding-bottom:8px;}
+.cf-col.ctx .rt-tag{color:var(--amber);}
+.cf-col.fmt .rt-tag{color:#ff9880;}
+.cf-col .rt-sub{font-size:28px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.cf-col .rt-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.cf-col .rt-d strong{color:var(--w);font-weight:500;}
+.cf-col .rt-rules{display:flex;flex-direction:column;gap:12px;}
+.cf-col .rt-rule{font-size:23px;line-height:1.4;color:var(--w);display:flex;gap:14px;align-items:flex-start;}
+.cf-col .rt-rule::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:11px;flex-shrink:0;}
+.cf-col.ctx .rt-rule::before{background:var(--amber);}
+.cf-col.fmt .rt-rule::before{background:#ff9880;}
+.cf-col .rt-rule strong{color:var(--w);font-weight:600;}
+.cf-code{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-family:var(--mono);font-size:22px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.cf-code .k{color:var(--amber);}
+.cf-code .f{color:#ff9880;}
+.cf-code .c{color:#4a4a5e;}
+.cf-code .s{color:var(--teal);}
+
+.s-fewshot .fs-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.fs-explain{display:flex;flex-direction:column;gap:24px;padding-top:20px;}
+.fs-explain h3{font-size:44px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;}
+.fs-explain h3 em{font-style:normal;color:var(--ink2);}
+.fs-explain .fse-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.fs-explain .fse-d strong{color:var(--w);font-weight:500;}
+.fs-rules{display:flex;flex-direction:column;gap:14px;}
+.fs-rule{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.fs-rule .n{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink2);}
+.fs-rule .t{font-size:22px;color:var(--w);line-height:1.4;}
+.fs-rule .t strong{color:var(--w);font-weight:600;}
+.fs-example{background:#04040a;border:1px solid var(--line);border-radius:16px;padding:36px 40px;font-family:var(--mono);font-size:22px;line-height:1.8;color:#c4c1b8;direction:ltr;text-align:left;overflow:hidden;}
+.fs-example .tag{color:var(--ink2);font-weight:600;}
+.fs-example .input{color:var(--w);}
+.fs-example .out-good{color:var(--teal);}
+.fs-example .out-bad{color:var(--coral);}
+.fs-example .c{color:#4a4a5e;}
+.fs-example .sep{color:var(--w3);}
+
+.s-xml .xml-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.xml-code{background:#04040a;border:1px solid var(--line);border-radius:16px;padding:40px;font-family:var(--mono);font-size:22px;line-height:1.8;color:#c4c1b8;direction:ltr;text-align:left;}
+.xml-code .tag{color:var(--ink2);font-weight:600;}
+.xml-code .tag-close{color:var(--ink2);opacity:.7;}
+.xml-code .attr{color:var(--amber);}
+.xml-code .val{color:var(--w);}
+.xml-code .c{color:#4a4a5e;}
+.xml-code .good-text{color:var(--teal);}
+.xml-side{display:flex;flex-direction:column;gap:22px;justify-content:center;}
+.xml-side h3{font-size:42px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.xml-side h3 em{font-style:normal;color:var(--ink2);}
+.xml-side .xs-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.xml-side .xs-d strong{color:var(--w);font-weight:500;}
+.xml-when{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+.xml-when .when{font-size:22px;color:var(--w);line-height:1.4;display:flex;gap:14px;align-items:flex-start;}
+.xml-when .when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:11px;flex-shrink:0;}
+.xml-when .when strong{color:var(--w);font-weight:600;}
+
+.s-thinking .th-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;align-items:stretch;}
+.th-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:22px;position:relative;}
+.th-col.on{border-color:rgba(99,85,245,.35);background:linear-gradient(180deg,var(--inkd) 0%,var(--bg2) 80%);}
+.th-col.off{border-color:rgba(255,255,255,.12);}
+.th-col .th-badge{font-family:var(--mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:8px 14px;border-radius:6px;align-self:flex-start;}
+.th-col.on .th-badge{background:rgba(99,85,245,.22);color:var(--ink2);}
+.th-col.off .th-badge{background:rgba(255,255,255,.05);color:var(--w3);}
+.th-col .th-t{font-size:40px;font-weight:800;line-height:1.05;color:var(--w);letter-spacing:-.02em;}
+.th-col .th-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.th-col .th-d strong{color:var(--w);font-weight:500;}
+.th-list{display:flex;flex-direction:column;gap:12px;margin-top:auto;}
+.th-list li{font-size:22px;color:var(--w);line-height:1.4;display:flex;gap:14px;align-items:flex-start;padding:14px 18px;background:var(--bg3);border-radius:10px;}
+.th-list li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:11px;flex-shrink:0;}
+.th-col.on .th-list li::before{background:var(--ink2);}
+.th-col.off .th-list li::before{background:var(--w3);opacity:.5;}
+
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:28px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:24px;}
+.demo-ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;}
+.rung{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:16px;position:relative;}
+.rung .rg-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.rung .rg-name{font-size:24px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.01em;}
+.rung .rg-prompt{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:17px;line-height:1.5;color:#c4c1b8;direction:ltr;text-align:left;min-height:130px;}
+.rung .rg-prompt .r-add{color:var(--teal);}
+.rung .rg-prompt .c{color:#4a4a5e;}
+.rung .rg-out{font-size:20px;line-height:1.4;padding:14px 18px;border-radius:10px;font-weight:500;margin-top:auto;}
+.rung.v1 .rg-n{color:var(--coral);}
+.rung.v1 .rg-out{background:rgba(255,107,80,.1);color:var(--w);border:1px solid rgba(255,107,80,.2);}
+.rung.v2 .rg-n, .rung.v3 .rg-n{color:var(--amber);}
+.rung.v2 .rg-out, .rung.v3 .rg-out{background:rgba(240,165,0,.1);color:var(--w);border:1px solid rgba(240,165,0,.2);}
+.rung.v4 .rg-n{color:var(--teal);}
+.rung.v4 .rg-out{background:rgba(0,212,160,.12);color:var(--w);border:1px solid rgba(0,212,160,.3);}
+.rung.v4{border-color:rgba(0,212,160,.3);}
+.demo-time-bar{margin-top:24px;padding:18px 28px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time-bar strong{color:var(--teal);}
+
+.s-anti .anti-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;flex:1;margin-top:32px;}
+.anti{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:20px;padding:32px 36px;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.anti .an-left, .anti .an-right{display:flex;flex-direction:column;gap:12px;}
+.anti .an-label{font-family:var(--mono);font-size:20px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.anti .an-label.bad{color:var(--coral);}
+.anti .an-label.good{color:var(--teal);}
+.anti .an-sample{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:18px 22px;font-family:var(--mono);font-size:20px;line-height:1.5;color:#c4c1b8;direction:ltr;text-align:left;flex:1;}
+.anti .an-sample .r{color:var(--coral);}
+.anti .an-sample .g{color:var(--teal);}
+.anti .an-sample .k{color:var(--ink2);}
+.anti .an-sample .c{color:#4a4a5e;}
+.anti .an-title{font-size:24px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:12px;border-bottom:1px solid var(--line);}
+
+.s-cheat .cs-template{margin-top:32px;background:#04040a;border:1px solid var(--line);border-radius:20px;padding:48px;font-family:var(--mono);font-size:26px;line-height:1.9;color:#c4c1b8;direction:ltr;text-align:left;}
+.cs-template .r{color:var(--ink2);font-weight:600;}
+.cs-template .t{color:var(--teal);font-weight:600;}
+.cs-template .c{color:var(--amber);font-weight:600;}
+.cs-template .f{color:#ff9880;font-weight:600;}
+.cs-template .e{color:#b8b0ff;font-weight:600;}
+.cs-template .ph{color:#4a4a5e;}
+.cs-template .val{color:var(--w);}
+.s-cheat .cs-rules{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.cs-rule{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:10px;}
+.cs-rule .cr-n{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;font-weight:600;}
+.cs-rule .cr-t{font-size:22px;color:var(--w);line-height:1.4;font-weight:500;}
+.cs-rule .cr-t em{font-style:normal;color:var(--w2);font-weight:300;}
+
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 1 · 3 במאי 2026</div>
+  <div class="lesson-tag">שיעור 03 · מודול 1</div>
+  <h1 class="hero">ניסוח<br><em>פרומפטים.</em></h1>
+  <div class="cover-lede">הנוסחה ש-80% מהפרומפטים עובדים איתה <strong>בפעם הראשונה</strong>&nbsp;— <code>R · T · C · F</code>. מותאם לעבודה עם קבצים.</div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>03 / 12 · ~30 דק'</span>
+  </div>
+</section>
+
+<section data-label="הפער" class="s-gap">
+  <div class="kicker">הפתיחה · אותו Claude, שני פלטים</div>
+  <h1 class="title-sm">למה <em>"תקן את ה-button"</em><br>נותן תוצר שלא שמיש?</h1>
+
+  <div class="gap-compare">
+    <div class="gap-col bad">
+      <div class="gc-h">גרסה A · ללא מבנה</div>
+      <div class="gc-prompt rtl">"תקן את ה-button
+שייראה יותר טוב"</div>
+      <div class="gc-out">
+        Claude מנחש: משנה padding, צבע, מוסיף shadow... <em>לא ברור אם זה מה שרצית, מה לא בסדר במקור, ולמה.</em>
+      </div>
+    </div>
+
+    <div class="gap-col good">
+      <div class="gc-h">גרסה B · מבנה R·T·C·F</div>
+      <div class="gc-prompt"><span class="c"># Role</span>
+<span class="k">Senior React engineer</span>
+
+<span class="c"># Task</span>
+<span class="k">Review + refactor</span>
+<span class="s">components/button.tsx</span>
+
+<span class="c"># Context</span>
+<span class="s">Brand: brand/colors.json</span>
+<span class="s">Not using tokens = bug</span>
+
+<span class="c"># Format</span>
+<span class="s">Edit directly + 2-sentence</span>
+<span class="s">summary of changes</span></div>
+      <div class="gc-out">
+        Claude קורא colors.json, מוצא 3 hex hardcoded, מחליף לטוקנים, כותב summary. <em>שמיש · מדיד · reviewable.</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="הנוסחה" class="s-formula">
+  <div class="kicker">01 / הנוסחה המרכזית</div>
+  <h1 class="title-sm">ארבעה רכיבים. <em>כל השאר הוא עידון.</em></h1>
+
+  <div class="formula-box">
+    <div class="formula-eq">
+      <span>prompt</span><span class="op">=</span>
+      <span class="r">Role</span><span class="op">+</span>
+      <span class="t">Task</span><span class="op">+</span>
+      <span class="c">Context</span><span class="op">+</span>
+      <span class="f">Format</span>
+      <span class="opt">&nbsp;[+ Examples]</span>
+    </div>
+
+    <div class="formula-legend">
+      <div class="fl r">
+        <div class="fl-k">R</div>
+        <div class="fl-t">Role</div>
+        <div class="fl-d">מי אני מבקש שתהיה — Senior React engineer, DevOps, a11y expert.</div>
+      </div>
+      <div class="fl t">
+        <div class="fl-k">T</div>
+        <div class="fl-t">Task</div>
+        <div class="fl-d">פעולה אחת · פועל ברור · קבצים ספציפיים · תוצר מדיד.</div>
+      </div>
+      <div class="fl c">
+        <div class="fl-k">C</div>
+        <div class="fl-t">Context</div>
+        <div class="fl-d">מה ב-CLAUDE.md · אילו constraints · מה אסור לשבור.</div>
+      </div>
+      <div class="fl f">
+        <div class="fl-k">F</div>
+        <div class="fl-t">Format</div>
+        <div class="fl-d">Edit הקובץ · write · או רק דוח. שפה, מבנה, אורך.</div>
+      </div>
+    </div>
+
+    <div class="formula-example">
+      <div><span class="label r-l">Role:</span><span class="val">Senior React + Tailwind engineer (10+ yrs)</span></div>
+      <div><span class="label t-l">Task:</span><span class="val">Refactor components/button.tsx to use brand tokens</span></div>
+      <div><span class="label c-l">Context:</span><span class="val">Tokens in brand/colors.json · no inline hex · preserve all props</span></div>
+      <div><span class="label f-l">Format:</span><span class="val">Edit file directly + 3-bullet summary</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="role-task" class="s-rt">
+  <div class="kicker">02 / Role · Task</div>
+  <h1 class="title-sm">Role · <em>מי.</em> Task · <em>מה.</em></h1>
+
+  <div class="rt-grid">
+    <div class="rt-col role">
+      <div class="rt-tag">R · Role</div>
+      <div class="rt-sub">תפקיד ספציפי לתחום הקוד.</div>
+      <div class="rt-d">ככל שה-Role ממוקד לטכנולוגיה — <strong>Claude מגייס patterns מעולם הדעת הנכון.</strong> "מהנדס" = כללי. "React + Tailwind engineer" = מדויק.</div>
+      <div class="rt-rules">
+        <div class="rt-rule"><span><strong>Senior / 10+ years</strong> — מושך איכות</span></div>
+        <div class="rt-rule"><span><strong>Stack ספציפי</strong> — React · Vue · Swift · etc.</span></div>
+        <div class="rt-rule"><span><strong>דומיין כשצריך</strong> — accessibility / perf / a11y</span></div>
+        <div class="rt-rule"><span>1 משפט, 5-15 מילה</span></div>
+      </div>
+      <div class="rt-code"><span class="c">// ✓ טוב</span>
+<span class="k">You are</span> <span class="s">a senior React engineer</span>
+<span class="k">specializing in</span> <span class="s">design systems</span>.
+
+<span class="c">// ✕ גרוע</span>
+<span class="k">You are</span> <span class="s">a coding assistant</span>.</div>
+    </div>
+
+    <div class="rt-col task">
+      <div class="rt-tag">T · Task</div>
+      <div class="rt-sub">פועל אחד. תוצר מדיד. קובץ ספציפי.</div>
+      <div class="rt-d">המשימה הכי חשובה היא ה-<strong>פועל הראשי</strong> + <strong>הקובץ/תיקייה</strong> שעליו פועלים. משימה אחת לפרומפט — אם יש שתיים, זה שני פרומפטים.</div>
+      <div class="rt-rules">
+        <div class="rt-rule"><span><strong>פעלים של Claude Code:</strong> Review / Refactor / Edit / Generate</span></div>
+        <div class="rt-rule"><span><strong>תמיד file path או @mention</strong></span></div>
+        <div class="rt-rule"><span>ללא "וגם בדוק..." — זה משימה חדשה</span></div>
+        <div class="rt-rule"><span>מספרים עובדים: "3 fixes" ≫ "some fixes"</span></div>
+      </div>
+      <div class="rt-code"><span class="c">// ✓ טוב</span>
+<span class="k">Refactor</span> <span class="t">components/button.tsx</span>
+<span class="s">to use tokens from colors.json</span>.
+
+<span class="c">// ✕ גרוע</span>
+<span class="k">Fix the codebase</span>
+<span class="s">and make it better</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="context-format" class="s-cf">
+  <div class="kicker">03 / Context · Format</div>
+  <h1 class="title-sm">Context · <em>למה.</em> Format · <em>איך.</em></h1>
+
+  <div class="cf-grid">
+    <div class="cf-col ctx">
+      <div class="rt-tag">C · Context</div>
+      <div class="rt-sub">מה Claude צריך לדעת שהוא לא יודע.</div>
+      <div class="rt-d">CLAUDE.md נותן חלק. אבל <strong>לכל פרומפט יש ניואנסים:</strong> אילו קבצים קריטיים, מה אסור לשנות, מה ה-constraints של ה-task הזה.</div>
+      <div class="rt-rules">
+        <div class="rt-rule"><span><strong>קבצי reference</strong> — "מבוסס על <code>brand/colors.json</code>"</span></div>
+        <div class="rt-rule"><span><strong>Dependencies</strong> — "משמש ב-Home, Login, Settings"</span></div>
+        <div class="rt-rule"><span><strong>Constraints</strong> — "אל תשנה את ה-props API"</span></div>
+        <div class="rt-rule"><span><strong>תקדימים</strong> — "כמו שעשינו ב-card.tsx"</span></div>
+      </div>
+      <div class="cf-code"><span class="k">Context:</span>
+<span class="s">Tokens in brand/colors.json</span>
+<span class="s">Button used in 12 pages</span>
+<span class="s">Must preserve props API</span>
+<span class="s">Same pattern as card.tsx</span></div>
+    </div>
+
+    <div class="cf-col fmt">
+      <div class="rt-tag">F · Format</div>
+      <div class="rt-sub">מה ה-action + מה הפלט הסופי.</div>
+      <div class="rt-d">ב-Claude Code זה קריטי: האם <strong>לערוך את הקובץ</strong> ישירות, לכתוב חדש, או רק לספק דוח? בלי לציין — Claude ינחש.</div>
+      <div class="rt-rules">
+        <div class="rt-rule"><span><strong>Action:</strong> "Edit the file" · "Create new" · "Just review"</span></div>
+        <div class="rt-rule"><span><strong>מבנה פלט:</strong> Markdown · JSON · code-only · comments only</span></div>
+        <div class="rt-rule"><span><strong>אורך:</strong> "max 3 bullets", "one paragraph"</span></div>
+        <div class="rt-rule"><span><strong>שפה:</strong> Hebrew · English · code in English</span></div>
+      </div>
+      <div class="cf-code"><span class="f">Format:</span>
+<span class="s">- Edit file directly</span>
+<span class="s">- Then 3-bullet summary</span>
+<span class="s">- Hebrew bullets</span>
+<span class="s">- No code in summary</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="few-shot" class="s-fewshot">
+  <div class="kicker">04 / Few-shot</div>
+  <h1 class="title-sm">הדגמה <em>תמיד עדיפה</em> על הסבר.</h1>
+
+  <div class="fs-layout">
+    <div class="fs-explain">
+      <h3>1-3 דוגמאות <em>= פלט עקבי.</em></h3>
+      <div class="fse-d">במקום להסביר מה אתה רוצה — <strong>הראה.</strong> Few-shot הכי שימושי כאשר יש לכם תבנית קבועה (commit messages, code reviews, PR descriptions).</div>
+
+      <div class="fs-rules">
+        <div class="fs-rule"><div class="n">01</div><div class="t"><strong>1-3 דוגמאות בלבד.</strong> יותר = רעש.</div></div>
+        <div class="fs-rule"><div class="n">02</div><div class="t">דוגמאות <strong>נכונות</strong> של הפלט הרצוי.</div></div>
+        <div class="fs-rule"><div class="n">03</div><div class="t">שמרו על <strong>אותו פורמט</strong> — Input → Output.</div></div>
+        <div class="fs-rule"><div class="n">04</div><div class="t">סיימו ב-<strong>Input חדש</strong> בלי Output — זה הרמז.</div></div>
+      </div>
+    </div>
+
+    <div class="fs-example"><span class="c">// Task</span>
+<span class="tag">Classify</span> each line as <span class="out-good">token</span> or <span class="out-bad">hardcoded</span>.
+
+<span class="c">// Examples</span>
+<span class="tag">Input:</span>  <span class="input">bg-[#6355F5]</span>
+<span class="tag">Output:</span> <span class="out-bad">hardcoded</span>
+
+<span class="tag">Input:</span>  <span class="input">bg-primary-500</span>
+<span class="tag">Output:</span> <span class="out-good">token</span>
+
+<span class="tag">Input:</span>  <span class="input">text-muted-foreground</span>
+<span class="tag">Output:</span> <span class="out-good">token</span>
+
+<span class="sep">---</span>
+
+<span class="c">// Now you</span>
+<span class="tag">Input:</span>  <span class="input">shadow-[0_2px_8px_rgba(0,0,0,.1)]</span>
+<span class="tag">Output:</span> <span class="c">?</span></div>
+  </div>
+</section>
+
+<section data-label="xml" class="s-xml">
+  <div class="kicker">05 / XML Tags</div>
+  <h1 class="title-sm">מפרידים חלקים. <em>Claude מבין מבנה.</em></h1>
+
+  <div class="xml-layout">
+    <div class="xml-code"><span class="tag">&lt;context&gt;</span>
+  <span class="val">Design system for 5 wellness clients.</span>
+  <span class="val">Tokens live in brand/colors.json.</span>
+  <span class="val">CLAUDE.md forbids inline hex.</span>
+<span class="tag-close">&lt;/context&gt;</span>
+
+<span class="tag">&lt;examples&gt;</span>
+  <span class="tag">&lt;good&gt;</span><span class="good-text">bg-primary-500</span><span class="tag-close">&lt;/good&gt;</span>
+  <span class="tag">&lt;good&gt;</span><span class="good-text">text-muted-foreground</span><span class="tag-close">&lt;/good&gt;</span>
+  <span class="tag">&lt;bad&gt;</span><span class="val">bg-[#6355F5]</span><span class="tag-close">&lt;/bad&gt;</span>
+<span class="tag-close">&lt;/examples&gt;</span>
+
+<span class="tag">&lt;task&gt;</span>
+  <span class="val">Refactor components/button.tsx.</span>
+  <span class="val">Replace all hex with tokens.</span>
+<span class="tag-close">&lt;/task&gt;</span>
+
+<span class="tag">&lt;format&gt;</span>
+  <span class="val">Edit file directly.</span>
+  <span class="val">Then list changes:</span>
+  <span class="val">- line num · old → new</span>
+<span class="tag-close">&lt;/format&gt;</span></div>
+
+    <div class="xml-side">
+      <h3>XML = <em>פיגומים.</em></h3>
+      <div class="xs-d">הפיצ׳ר היחיד שהוא <strong>רשמי באנתרופיק עצמה.</strong> XML tags מפרידים את חלקי הפרומפט כך ש-Claude <strong>לא מערבב ביניהם</strong> — קריטי לפרומפטים ארוכים עם examples.</div>
+
+      <div class="xml-when">
+        <div class="when"><span><strong>מתי:</strong> פרומפט עם 3+ רכיבים</span></div>
+        <div class="when"><span><strong>מתי:</strong> יש גם examples וגם context</span></div>
+        <div class="when"><span><strong>מתי:</strong> הפרומפט ארוך מ-10 שורות</span></div>
+        <div class="when"><span><strong>מתי:</strong> רוצים פלט structured</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="extended-thinking" class="s-thinking">
+  <div class="kicker">06 / חידוש · Extended Thinking</div>
+  <h1 class="title-sm">Sonnet 4.6: "<em>חשוב לפני שתערוך.</em>"</h1>
+  <div class="lede" style="max-width:1500px;">Toggle בפינה — Claude <strong>מקבל זמן לחשוב</strong> לפני שנוגע בקבצים. בלי לשנות את הפרומפט.</div>
+
+  <div class="th-layout">
+    <div class="th-col on">
+      <span class="th-badge">✓ עם Thinking</span>
+      <div class="th-t">שימושי כש...</div>
+      <div class="th-d">המשימה דורשת <strong>תכנון רב-שלבי</strong> או הערכה של trade-offs — לא רק תיקון מקומי.</div>
+      <ul class="th-list">
+        <li>Refactor חוצה-קבצים (component + 5 callers)</li>
+        <li>Migration בין libraries (Material → Radix)</li>
+        <li>Architecture decisions (איפה State?)</li>
+        <li>Debug של בעיה מורכבת (race condition)</li>
+        <li>Audit של design system עם trade-offs</li>
+      </ul>
+    </div>
+
+    <div class="th-col off">
+      <span class="th-badge">✕ בלי Thinking</span>
+      <div class="th-t">לא צריך כש...</div>
+      <div class="th-d">המשימה <strong>ישירה ומקומית</strong> — Thinking יעכב בלי לשפר.</div>
+      <ul class="th-list">
+        <li>Rename variable</li>
+        <li>Change color value</li>
+        <li>Add prop to component</li>
+        <li>Format file</li>
+        <li>שיחה קלה, Q&A על הקוד</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-label="demo" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">Before/After · 4 שלבים · ~4 דקות</span>
+  </div>
+  <h1 class="title-sm">מפרומפט עצלן <em>לפרומפט שעובד על הקוד.</em></h1>
+
+  <div class="demo-ladder">
+    <div class="rung v1">
+      <div class="rg-n">V1 · כלום</div>
+      <div class="rg-name">"תקן את button"</div>
+      <div class="rg-prompt">fix button</div>
+      <div class="rg-out">Claude מנחש — משנה padding, מוסיף shadow. לא קשור למה שרצית.</div>
+    </div>
+
+    <div class="rung v2">
+      <div class="rg-n">V2 · +Role</div>
+      <div class="rg-name">מוסיפים תפקיד</div>
+      <div class="rg-prompt"><span class="r-add">You are a senior React engineer.</span>
+fix button</div>
+      <div class="rg-out">יותר מקצועי — אבל עדיין לא יודע איזה button ומה לא בסדר.</div>
+    </div>
+
+    <div class="rung v3">
+      <div class="rg-n">V3 · +Task +Context</div>
+      <div class="rg-name">מוסיפים קובץ</div>
+      <div class="rg-prompt">You are a senior React engineer.
+<span class="r-add">Refactor components/button.tsx
+to use tokens from
+brand/colors.json instead of hex.</span></div>
+      <div class="rg-out">טוב — Claude עושה משהו בקובץ. אבל לא ברור אם ערך ישירות או רק הציע.</div>
+    </div>
+
+    <div class="rung v4">
+      <div class="rg-n">V4 · +Format</div>
+      <div class="rg-name">הגרסה שעובדת ✓</div>
+      <div class="rg-prompt">You are a senior React engineer.
+Refactor components/button.tsx
+to use tokens from brand/colors.json.
+<span class="r-add">Format: Edit file directly,
+then list each change as
+"line N: old → new".</span></div>
+      <div class="rg-out">Claude עורך, מדווח line-by-line. <strong>reviewable, revertable, מדיד.</strong></div>
+    </div>
+  </div>
+
+  <div class="demo-time-bar">
+    <span>הרעיון: <strong>להוסיף שכבה אחת בכל איטרציה</strong> — לא "פרומפט מנצח" מהתחלה</span>
+    <span>⏱ <strong>4 דקות</strong></span>
+  </div>
+</section>
+
+<section data-label="anti-patterns" class="s-anti">
+  <div class="kicker">07 / אנטי-פטרנים</div>
+  <h1 class="title-sm">ארבע תבניות <em>שהורסות פרומפטים.</em></h1>
+
+  <div class="anti-grid">
+    <div class="anti">
+      <div class="an-left">
+        <div class="an-title">01 · המרובה משימות</div>
+        <div class="an-label bad">✕ גרוע</div>
+        <div class="an-sample"><span class="r">Refactor button.tsx,</span>
+<span class="r">write docs,</span>
+<span class="r">and add tests.</span></div>
+      </div>
+      <div class="an-right">
+        <div class="an-title">משימה אחת לפרומפט.</div>
+        <div class="an-label good">✓ טוב</div>
+        <div class="an-sample"><span class="g">Refactor button.tsx.</span>
+<span class="c">// אחר כך:</span>
+<span class="g">Now write docs for it.</span></div>
+      </div>
+    </div>
+
+    <div class="anti">
+      <div class="an-left">
+        <div class="an-title">02 · ה"אולי" / "נסה"</div>
+        <div class="an-label bad">✕ גרוע</div>
+        <div class="an-sample"><span class="r">Maybe try to improve</span>
+<span class="r">button.tsx if you can,</span>
+<span class="r">I'm not sure.</span></div>
+      </div>
+      <div class="an-right">
+        <div class="an-title">פועל ישיר, בלי hedging.</div>
+        <div class="an-label good">✓ טוב</div>
+        <div class="an-sample"><span class="g">Refactor button.tsx to</span>
+<span class="g">use brand tokens. Edit file.</span></div>
+      </div>
+    </div>
+
+    <div class="anti">
+      <div class="an-left">
+        <div class="an-title">03 · "תעשה שזה טוב"</div>
+        <div class="an-label bad">✕ גרוע</div>
+        <div class="an-sample"><span class="r">Make it clean.</span>
+<span class="r">Make it professional.</span>
+<span class="r">Make it maintainable.</span></div>
+      </div>
+      <div class="an-right">
+        <div class="an-title">קריטריונים מדידים.</div>
+        <div class="an-label good">✓ טוב</div>
+        <div class="an-sample"><span class="g">Max 80 chars per line.</span>
+<span class="g">No inline hex colors.</span>
+<span class="g">TypeScript strict mode.</span></div>
+      </div>
+    </div>
+
+    <div class="anti">
+      <div class="an-left">
+        <div class="an-title">04 · הסותר</div>
+        <div class="an-label bad">✕ גרוע</div>
+        <div class="an-sample"><span class="r">Be concise but detailed.</span>
+<span class="r">Refactor but don't change.</span>
+<span class="r">Safe but creative.</span></div>
+      </div>
+      <div class="an-right">
+        <div class="an-title">בחרו צד.</div>
+        <div class="an-label good">✓ טוב</div>
+        <div class="an-sample"><span class="g">Prioritize: correctness first,</span>
+<span class="g">brevity second. Preserve</span>
+<span class="g">public API exactly.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="template" class="s-cheat">
+  <div class="kicker">08 / התבנית שתשתמשו בה</div>
+  <h1 class="title-sm">Copy-paste <em>לכל פרומפט רציני.</em></h1>
+
+  <div class="cs-template"><span class="r">Role:</span> <span class="ph">[senior {stack} engineer in {domain}]</span>
+
+<span class="t">Task:</span> <span class="ph">[verb + file_path + measurable output]</span>
+
+<span class="c">Context:</span>
+  <span class="ph">- Reference files: {paths}</span>
+  <span class="ph">- Constraints: {what not to break}</span>
+  <span class="ph">- Precedent: {similar to X}</span>
+
+<span class="f">Format:</span>
+  <span class="ph">- Action: {Edit / Write / Review only}</span>
+  <span class="ph">- Report: {bullets / diff / summary}</span>
+  <span class="ph">- Language: {Hebrew / English}</span>
+
+<span class="e">Examples:</span> <span class="ph">[optional · 1-3 input/output]</span></div>
+
+  <div class="cs-rules">
+    <div class="cs-rule"><div class="cr-n">Rule 01</div><div class="cr-t">File path ≫ תיאור. <em>"components/button.tsx" ≫ "the button".</em></div></div>
+    <div class="cs-rule"><div class="cr-n">Rule 02</div><div class="cr-t">משימה אחת. <em>"וגם" = prompt חדש.</em></div></div>
+    <div class="cs-rule"><div class="cr-n">Rule 03</div><div class="cr-t">הגדירו action. <em>Edit · Write · Review — לא "תעזור לי".</em></div></div>
+  </div>
+</section>
+
+<section data-label="סיום" class="s-close">
+  <h1>R · T · C · F. <em>זה הכל.</em></h1>
+  <div class="cl-lede">ארבעה רכיבים, תבנית אחת, 80% מהמקרים עובדים בפעם הראשונה — גם על קוד. <strong style="color:var(--w);font-weight:500;">השיעור הבא:</strong> הופכים את זה ל-Skill שעובד אוטומטית.</div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 04 · הבא בתור</div>
+      <div class="cn-t">הבנת תפקיד ה-Skill</div>
+      <div class="cn-d">מהטקסט הזה ל-SKILL.md שנטען אוטומטית · טריגרים · איך הופכים פרומפט טוב ליכולת חוזרת.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m1-03 · Prompting</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

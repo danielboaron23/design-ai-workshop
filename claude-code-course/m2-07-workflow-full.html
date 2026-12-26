@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m2-07 · Full Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-scenario .sc-layout{margin-top:32px;display:grid;grid-template-columns:1fr 2fr;gap:40px;flex:1;align-items:stretch;}
+.sc-brief{background:var(--bg2);border:1px solid rgba(99,85,245,.32);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.sc-brief .sb-tag{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;padding:6px 14px;border-radius:6px;background:var(--inkd);color:var(--ink2);align-self:flex-start;text-transform:uppercase;}
+.sc-brief .sb-t{font-size:36px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.sc-brief .sb-client{font-family:var(--mono);font-size:22px;color:var(--w3);padding-bottom:14px;border-bottom:1px solid var(--line);}
+.sc-brief .sb-d{font-size:22px;line-height:1.5;color:var(--w);font-weight:400;}
+.sc-brief .sb-d strong{color:var(--w);font-weight:600;}
+.sc-brief .sb-reqs{display:flex;flex-direction:column;gap:10px;}
+.sc-brief .sb-reqs li{font-size:20px;color:var(--w2);line-height:1.4;display:flex;gap:12px;align-items:flex-start;}
+.sc-brief .sb-reqs li::before{content:"•";color:var(--ink2);font-weight:700;flex-shrink:0;}
+.sc-brief .sb-due{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:22px;color:var(--w3);display:flex;justify-content:space-between;}
+.sc-brief .sb-due strong{color:var(--amber);}
+.sc-plan{background:var(--bg2);border:1px solid rgba(0,212,160,.3);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.sc-plan h3{font-size:36px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.sc-plan h3 em{font-style:normal;color:var(--teal);}
+.sc-plan .sp-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.sc-plan .sp-d strong{color:var(--w);font-weight:500;}
+.sc-stages-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;}
+.sc-stage-mini{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;}
+.sc-stage-mini .sm-n{font-family:var(--mono);font-size:18px;color:var(--teal);font-weight:600;}
+.sc-stage-mini .sm-t{font-size:20px;font-weight:600;color:var(--w);line-height:1.2;}
+.sc-stage-mini .sm-tool{font-family:var(--mono);font-size:16px;color:var(--w3);}
+
+.s-flow{padding:80px 100px !important;}
+.s-flow .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;margin-top:24px;}
+.flow-stage{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;position:relative;}
+.flow-stage.s1{border-color:rgba(99,85,245,.32);}
+.flow-stage.s2{border-color:rgba(240,165,0,.32);}
+.flow-stage.s3{border-color:rgba(0,212,160,.32);}
+.flow-stage.s4{border-color:rgba(148,136,255,.32);}
+.flow-stage .fs-n{font-family:var(--mono);font-size:18px;letter-spacing:.08em;font-weight:600;color:var(--w3);}
+.flow-stage .fs-tool{font-family:var(--mono);font-size:19px;font-weight:700;}
+.flow-stage.s1 .fs-tool{color:var(--ink2);}
+.flow-stage.s2 .fs-tool{color:var(--amber);}
+.flow-stage.s3 .fs-tool{color:var(--teal);}
+.flow-stage.s4 .fs-tool{color:#b8b0ff;}
+.flow-stage .fs-t{font-size:20px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.01em;}
+.flow-stage .fs-d{font-size:17px;line-height:1.4;color:var(--w2);font-weight:300;}
+.flow-stage .fs-artifact{margin-top:auto;padding:10px 14px;background:var(--bg3);border-radius:8px;font-family:var(--mono);font-size:16px;color:var(--teal);border:1px solid var(--line);}
+.flow-stage .fs-artifact strong{color:var(--w);font-weight:500;}
+.s-flow .flow-time{margin-top:28px;padding:22px 32px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;}
+.flow-time-block{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:20px;}
+.flow-time-block:first-child{border-left:none;padding-left:0;}
+.flow-time-block .tb-k{font-family:var(--mono);font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.flow-time-block .tb-v{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--w);letter-spacing:-.02em;}
+.flow-time-block.t .tb-v{color:var(--teal);}
+
+.s-stage-detail{display:flex;flex-direction:column;}
+.stage-head{display:flex;align-items:center;gap:20px;margin-bottom:28px;}
+.stage-head .sh-num{font-family:var(--mono);font-size:32px;font-weight:700;letter-spacing:-.01em;padding:8px 16px;border-radius:8px;background:var(--inkd);color:var(--ink2);}
+.stage-head .sh-tag{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);}
+.s-stage-detail h1.title-sm{margin-bottom:28px;}
+.sd-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;}
+.sd-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.sd-col .sd-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-bottom:14px;border-bottom:1px solid var(--line);}
+.sd-col.input .sd-h{color:var(--amber);}
+.sd-col.output .sd-h{color:var(--teal);}
+.sd-col .sd-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.01em;}
+.sd-col .sd-d{font-size:21px;line-height:1.5;color:var(--w2);font-weight:300;}
+.sd-col .sd-d strong{color:var(--w);font-weight:500;}
+.sd-col .sd-d code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.sd-code{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:24px 28px;font-family:var(--mono);font-size:19px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.sd-code .k{color:var(--ink2);}
+.sd-code .v{color:var(--w);}
+.sd-code .s{color:var(--teal);}
+.sd-code .a{color:var(--amber);}
+.sd-code .c{color:#4a4a5e;}
+.sd-code .comp{color:#b8b0ff;}
+.sd-items{display:flex;flex-direction:column;gap:10px;}
+.sd-items li{font-size:21px;color:var(--w);line-height:1.4;display:flex;gap:12px;align-items:flex-start;}
+.sd-items li::before{content:"✓";color:var(--teal);font-weight:700;flex-shrink:0;margin-top:2px;}
+.sd-items li code{font-family:var(--mono);font-size:19px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.s-time .ct-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;}
+.ct-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.ct-col.old{border-color:rgba(255,107,80,.3);}
+.ct-col.new{border-color:rgba(0,212,160,.32);}
+.ct-col .ct-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.ct-col.old .ct-h{color:var(--coral);}
+.ct-col.new .ct-h{color:var(--teal);}
+.ct-col .ct-total{font-family:var(--mono);font-size:92px;font-weight:900;line-height:.85;letter-spacing:-.04em;}
+.ct-col.old .ct-total{color:var(--coral);}
+.ct-col.new .ct-total{color:var(--teal);}
+.ct-col .ct-lbl{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.1em;text-transform:uppercase;}
+.ct-breakdown{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.ct-item{display:grid;grid-template-columns:180px 1fr auto;gap:16px;align-items:center;padding:14px 20px;background:var(--bg3);border-radius:10px;font-size:20px;color:var(--w);}
+.ct-item .ci-stage{font-family:var(--mono);color:var(--w2);font-size:18px;}
+.ct-item .ci-time{font-family:var(--mono);font-weight:600;letter-spacing:-.01em;}
+.ct-col.old .ci-time{color:var(--coral);}
+.ct-col.new .ci-time{color:var(--teal);}
+
+.s-recap .rc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.rc-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.rc-col.m1{border-color:rgba(99,85,245,.3);}
+.rc-col.m2{border-color:rgba(0,212,160,.3);}
+.rc-col .rc-h{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.rc-col .rc-tag{font-family:var(--mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:6px;}
+.rc-col.m1 .rc-tag{background:var(--inkd);color:var(--ink2);}
+.rc-col.m2 .rc-tag{background:var(--teald);color:var(--teal);}
+.rc-col .rc-t{font-size:28px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.015em;}
+.rc-lessons{display:flex;flex-direction:column;gap:10px;}
+.rc-lesson{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:12px 18px;background:var(--bg3);border-radius:10px;}
+.rc-lesson .rl-n{font-family:var(--mono);font-size:20px;font-weight:700;}
+.rc-col.m1 .rl-n{color:var(--ink2);}
+.rc-col.m2 .rl-n{color:var(--teal);}
+.rc-lesson .rl-t{font-size:20px;color:var(--w);line-height:1.3;}
+.rc-lesson .rl-t strong{color:var(--w);font-weight:600;}
+.rc-lesson .rl-ic{font-size:20px;opacity:.6;}
+
+.s-next .nx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:32px;}
+.nx-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:16px;}
+.nx-card.a{border-color:rgba(99,85,245,.3);}
+.nx-card.b{border-color:rgba(0,212,160,.3);}
+.nx-card.c{border-color:rgba(240,165,0,.3);}
+.nx-card .nx-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;}
+.nx-card.a .nx-n{color:var(--ink2);}
+.nx-card.b .nx-n{color:var(--teal);}
+.nx-card.c .nx-n{color:var(--amber);}
+.nx-card .nx-t{font-size:34px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.nx-card .nx-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.nx-card .nx-d strong{color:var(--w);font-weight:500;}
+.nx-card .nx-d code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.nx-tags{display:flex;flex-direction:column;gap:10px;margin-top:auto;}
+.nx-tag-item{font-family:var(--mono);font-size:19px;padding:10px 16px;background:var(--bg3);border-radius:8px;color:var(--w);border:1px solid var(--line);}
+.nx-tag-item strong{color:var(--w);font-weight:600;}
+
+.s-thanks{justify-content:center;align-items:center;text-align:center;padding:160px;position:relative;overflow:hidden;}
+.s-thanks h1{font-size:148px;font-weight:900;line-height:.92;letter-spacing:-.035em;margin-bottom:48px;}
+.s-thanks h1 em{font-style:normal;color:var(--ink2);}
+.s-thanks .th-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;margin-bottom:56px;}
+.s-thanks .th-lede strong{color:var(--w);font-weight:500;}
+.s-thanks .th-numbers{display:grid;grid-template-columns:repeat(3,auto);gap:120px;align-items:end;margin-bottom:56px;}
+.s-thanks .th-numbers .nn{font-size:140px;font-weight:900;line-height:.85;letter-spacing:-.05em;}
+.s-thanks .th-numbers .ln{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.14em;text-transform:uppercase;margin-top:14px;}
+.s-thanks .th-meta{font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-thanks .th-meta strong{color:var(--ink2);}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 2 · השיעור האחרון</div>
+  <div class="lesson-tag">שיעור 07 · מודול 2 · closing</div>
+  <h1 class="hero">Feature אחת.<br><em>מ-brief ל-production.</em></h1>
+  <div class="cover-lede">כל מה שלמדנו · במקום אחד · <strong>על פרויקט אמיתי של HealthHub.</strong> מ-<code>brief.md</code> ועד PR מאושר.</div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>07 / 11 · ~35 דק'</span>
+  </div>
+</section>
+
+<section data-label="scenario" class="s-scenario">
+  <div class="kicker">הפתיחה · התרחיש</div>
+  <h1 class="title-sm">Feature חדש: <em>Meditation tracker.</em></h1>
+
+  <div class="sc-layout">
+    <div class="sc-brief">
+      <span class="sb-tag">Client brief</span>
+      <div class="sb-t">Meditation tracker</div>
+      <div class="sb-client">Client · HealthHub · Product</div>
+      <div class="sb-d">הלקוח רוצה feature חדש: <strong>מעקב מדיטציה יומי</strong> עם streak counter, reminder, history chart.</div>
+      <ul class="sb-reqs">
+        <li>Daily meditation timer (5-30 min)</li>
+        <li>Streak counter + milestones</li>
+        <li>History chart (last 30 days)</li>
+        <li>Reminder · time of day</li>
+      </ul>
+      <div class="sb-due">
+        <span>Due</span>
+        <span><strong>Sprint current</strong></span>
+      </div>
+    </div>
+
+    <div class="sc-plan">
+      <h3>Claude Code <em>מארח את הזרימה.</em></h3>
+      <div class="sp-d">
+        <strong>Brief → Figma → code → tests → PR.</strong> 4 שלבים עיקריים, כל אחד משלב כלי שונה — אבל הכל יחד ב-session אחד.
+      </div>
+
+      <div class="sc-stages-mini">
+        <div class="sc-stage-mini">
+          <span class="sm-n">01</span>
+          <span class="sm-t">Brief analysis</span>
+          <span class="sm-tool">Claude Code + CLAUDE.md</span>
+        </div>
+        <div class="sc-stage-mini">
+          <span class="sm-n">02</span>
+          <span class="sm-t">Design extract</span>
+          <span class="sm-tool">Figma MCP</span>
+        </div>
+        <div class="sc-stage-mini">
+          <span class="sm-n">03</span>
+          <span class="sm-t">Code + tests</span>
+          <span class="sm-tool">Write + Edit + Bash</span>
+        </div>
+        <div class="sc-stage-mini">
+          <span class="sm-n">04</span>
+          <span class="sm-t">PR + review</span>
+          <span class="sm-tool">GitHub MCP</span>
+        </div>
+      </div>
+
+      <div class="sp-d" style="margin-top:16px;">
+        <strong>Skill שמפעילה את הכל:</strong> <code>/ship-feature</code> — פקודה אחת שקוראת brief, מפעילה pipeline.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="e2e-diagram" class="s-flow">
+  <div class="kicker">01 / End-to-End diagram</div>
+  <h1 class="title-sm">8 תחנות. <em>Skill אחת מבצעת.</em></h1>
+
+  <div class="flow-grid">
+    <div class="flow-stage s1">
+      <div class="fs-n">01 · READ</div>
+      <div class="fs-tool">Claude Code</div>
+      <div class="fs-t">Parse brief</div>
+      <div class="fs-d">קורא <code>briefs/meditation.md</code>, מוצא requirements</div>
+      <div class="fs-artifact"><strong>→</strong> requirements list</div>
+    </div>
+
+    <div class="flow-stage s1">
+      <div class="fs-n">02 · PLAN</div>
+      <div class="fs-tool">Thinking mode</div>
+      <div class="fs-t">Architecture</div>
+      <div class="fs-d">מתכנן components: Timer, Streak, Chart, Settings</div>
+      <div class="fs-artifact"><strong>→</strong> design doc</div>
+    </div>
+
+    <div class="flow-stage s2">
+      <div class="fs-n">03 · EXTRACT</div>
+      <div class="fs-tool">Figma MCP</div>
+      <div class="fs-t">Design specs</div>
+      <div class="fs-d">שולף Figma frames: layouts, tokens, copy</div>
+      <div class="fs-artifact"><strong>→</strong> 4 frames · 14 tokens</div>
+    </div>
+
+    <div class="flow-stage s2">
+      <div class="fs-n">04 · TOKENS</div>
+      <div class="fs-tool">Figma MCP</div>
+      <div class="fs-t">Sync variables</div>
+      <div class="fs-d">מעדכן <code>tokens.json</code> אם יש tokens חדשים</div>
+      <div class="fs-artifact"><strong>→</strong> tokens.json</div>
+    </div>
+
+    <div class="flow-stage s3">
+      <div class="fs-n">05 · CODE</div>
+      <div class="fs-tool">Write · Edit</div>
+      <div class="fs-t">Components</div>
+      <div class="fs-d">יוצר 4 קבצים: Timer, Streak, Chart, Settings</div>
+      <div class="fs-artifact"><strong>→</strong> 4 .tsx files</div>
+    </div>
+
+    <div class="flow-stage s3">
+      <div class="fs-n">06 · TEST</div>
+      <div class="fs-tool">Write · Bash</div>
+      <div class="fs-t">Unit tests</div>
+      <div class="fs-d">יוצר tests · מריץ <code>npm test</code> · לוודא שעובר</div>
+      <div class="fs-artifact"><strong>→</strong> 4 .test.tsx · ✓ pass</div>
+    </div>
+
+    <div class="flow-stage s4">
+      <div class="fs-n">07 · COMMIT</div>
+      <div class="fs-tool">Bash · git</div>
+      <div class="fs-t">Conventional commits</div>
+      <div class="fs-d">3 commits לוגיים · tokens, components, tests</div>
+      <div class="fs-artifact"><strong>→</strong> 3 commits · branch</div>
+    </div>
+
+    <div class="flow-stage s4">
+      <div class="fs-n">08 · PR</div>
+      <div class="fs-tool">GitHub MCP</div>
+      <div class="fs-t">Open + notify</div>
+      <div class="fs-d">פותח PR עם description, labels, reviewers · Slack notify</div>
+      <div class="fs-artifact"><strong>→</strong> PR #42 · ready</div>
+    </div>
+  </div>
+
+  <div class="flow-time">
+    <div class="flow-time-block">
+      <span class="tb-k">Total stages</span>
+      <span class="tb-v">8</span>
+    </div>
+    <div class="flow-time-block">
+      <span class="tb-k">MCPs used</span>
+      <span class="tb-v">2</span>
+    </div>
+    <div class="flow-time-block">
+      <span class="tb-k">Files created</span>
+      <span class="tb-v">10</span>
+    </div>
+    <div class="flow-time-block t">
+      <span class="tb-k">End-to-end</span>
+      <span class="tb-v">~15 min</span>
+    </div>
+  </div>
+</section>
+
+<section data-label="stage1-2" class="s-stage-detail">
+  <div class="kicker">02 / Stages 1-2 · Understanding</div>
+  <div class="stage-head">
+    <span class="sh-num">01 → 02</span>
+    <span class="sh-tag">Brief → Architecture</span>
+  </div>
+  <h1 class="title-sm">קוראים brief. <em>מתכננים לפני כותבים.</em></h1>
+
+  <div class="sd-layout">
+    <div class="sd-col input">
+      <div class="sd-h">Input · הבריף</div>
+      <div class="sd-t">briefs/meditation.md</div>
+      <div class="sd-d">הלקוח שלח Word, <strong>הוא כבר נשמר ב-<code>briefs/</code></strong> של הפרויקט. Claude Code קורא אותו + CLAUDE.md + brand/.</div>
+      <div class="sd-code"><span class="c"># briefs/meditation.md</span>
+
+<span class="k">## Feature</span>
+<span class="v">Meditation tracker</span>
+
+<span class="k">## Requirements</span>
+<span class="v">- Timer (5-30 min)</span>
+<span class="v">- Streak counter</span>
+<span class="v">- History chart (30d)</span>
+<span class="v">- Daily reminder</span>
+
+<span class="k">## Tech</span>
+<span class="v">- React 18 + Tailwind</span>
+<span class="v">- Reuse design system</span></div>
+    </div>
+
+    <div class="sd-col output">
+      <div class="sd-h">Output · Architecture plan</div>
+      <div class="sd-t">4 components + hook</div>
+      <div class="sd-d">Claude <strong>ב-thinking mode</strong> — מתכנן לפני שכותב. Components split, state strategy, data flow.</div>
+      <ul class="sd-items">
+        <li><code>Timer.tsx</code> — UI + countdown logic</li>
+        <li><code>Streak.tsx</code> — current streak + milestones</li>
+        <li><code>Chart.tsx</code> — 30-day history · bars</li>
+        <li><code>Settings.tsx</code> — reminder time picker</li>
+        <li><code>useMeditation.ts</code> — shared state hook</li>
+        <li><strong>Store</strong> · localStorage for v1</li>
+      </ul>
+      <div class="sd-d"><strong>כתוב אוטומטית</strong> ל-<code>briefs/meditation-design.md</code></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="stage3-4" class="s-stage-detail">
+  <div class="kicker">03 / Stages 3-4 · Design bridge</div>
+  <div class="stage-head">
+    <span class="sh-num">03 → 04</span>
+    <span class="sh-tag">Figma MCP · Extract + sync</span>
+  </div>
+  <h1 class="title-sm">מ-Figma frames <em>ל-tokens וקונטקסט.</em></h1>
+
+  <div class="sd-layout">
+    <div class="sd-col input">
+      <div class="sd-h">Input · Figma MCP</div>
+      <div class="sd-t">get_file + get_variables</div>
+      <div class="sd-d">Claude מפעיל 2 tool calls: <strong>frames של 4 מסכי ה-feature</strong>, ואז <strong>כל ה-variables ב-collection "Meditation"</strong>.</div>
+      <div class="sd-code"><span class="c"># Tool calls:</span>
+<span class="a">[Figma MCP]</span> <span class="s">get_file</span>
+  <span class="k">url:</span> <span class="v">".../?node-id=89"</span>
+<span class="c">  → 4 frames · layouts</span>
+
+<span class="a">[Figma MCP]</span> <span class="s">get_local_variables</span>
+  <span class="k">collection:</span> <span class="v">"Meditation"</span>
+<span class="c">  → 5 new tokens found:</span>
+<span class="c">    primary-calm, bg-meditation,</span>
+<span class="c">    font-tracker, etc.</span></div>
+    </div>
+
+    <div class="sd-col output">
+      <div class="sd-h">Output · Specs + tokens</div>
+      <div class="sd-t">Extracted · synced · documented</div>
+      <div class="sd-d">Claude Code <strong>מפריד design specs</strong> לקובץ משלו, ו<strong>מוסיף 5 tokens חדשים</strong> ל-<code>tokens.json</code>.</div>
+      <ul class="sd-items">
+        <li><code>briefs/design-specs.md</code> — layouts, spacing</li>
+        <li><code>brand/tokens.json</code> — +5 tokens (meditation/*)</li>
+        <li>Copy strings — extracted · ready</li>
+        <li>Component mappings — Figma → React</li>
+      </ul>
+      <div class="sd-code"><span class="c"># tokens.json update:</span>
+<span class="k">"meditation"</span>: {
+  <span class="k">"primary-calm"</span>: <span class="s">"#5A9F8B"</span>,
+  <span class="k">"bg"</span>: <span class="s">"#F2F7F5"</span>,
+  <span class="k">"timer-size"</span>: <span class="s">"240px"</span>
+}</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="stage5-6" class="s-stage-detail">
+  <div class="kicker">04 / Stages 5-6 · Build</div>
+  <div class="stage-head">
+    <span class="sh-num">05 → 06</span>
+    <span class="sh-tag">Code + Tests</span>
+  </div>
+  <h1 class="title-sm">Write · <em>Test · Iterate.</em></h1>
+
+  <div class="sd-layout">
+    <div class="sd-col input">
+      <div class="sd-h">Input · כתיבת components</div>
+      <div class="sd-t">4 files · written directly</div>
+      <div class="sd-d">עם כל ה-context מהשלבים הקודמים — Claude <strong>כותב 4 components + hook</strong> ישירות לתיקייה. משתמש ב-tokens החדשים, עוקב אחרי naming conventions.</div>
+      <div class="sd-code"><span class="c"># File writes:</span>
+<span class="a">[Write]</span> <span class="comp">Timer.tsx</span> <span class="c">· 87 lines</span>
+<span class="a">[Write]</span> <span class="comp">Streak.tsx</span> <span class="c">· 54 lines</span>
+<span class="a">[Write]</span> <span class="comp">Chart.tsx</span> <span class="c">· 112 lines</span>
+<span class="a">[Write]</span> <span class="comp">Settings.tsx</span> <span class="c">· 68 lines</span>
+<span class="a">[Write]</span> <span class="comp">useMeditation.ts</span> <span class="c">· 43 lines</span>
+
+<span class="c"># כולל:</span>
+<span class="c">- TypeScript types</span>
+<span class="c">- a11y attributes</span>
+<span class="c">- Tailwind classes</span>
+<span class="c">- Token references</span></div>
+    </div>
+
+    <div class="sd-col output">
+      <div class="sd-h">Output · Tests + verify</div>
+      <div class="sd-t">Written + executed</div>
+      <div class="sd-d">לכל component — <strong>test file</strong>. Claude מריץ <code>npm test</code> דרך Bash, <strong>מוודא שעובר</strong>. אם לא — מתקן עד שעובר.</div>
+      <ul class="sd-items">
+        <li><code>Timer.test.tsx</code> — 6 test cases</li>
+        <li><code>Streak.test.tsx</code> — 4 tests</li>
+        <li><code>Chart.test.tsx</code> — 3 tests</li>
+        <li><code>Settings.test.tsx</code> — 5 tests</li>
+        <li><strong>npm test</strong> · <code>18/18 pass</code> ✓</li>
+      </ul>
+      <div class="sd-code"><span class="a">[Bash]</span> <span class="s">npm test</span>
+
+<span class="c"># output:</span>
+<span class="c">Test Suites: 4 passed, 4 total</span>
+<span class="c">Tests:       18 passed, 18 total</span>
+<span class="c">Time:        2.4s</span>
+<span class="s">✓ all green</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="stage7-8" class="s-stage-detail">
+  <div class="kicker">05 / Stages 7-8 · Ship</div>
+  <div class="stage-head">
+    <span class="sh-num">07 → 08</span>
+    <span class="sh-tag">Git + PR · ready to merge</span>
+  </div>
+  <h1 class="title-sm">Commit · PR · <em>Slack ping.</em></h1>
+
+  <div class="sd-layout">
+    <div class="sd-col input">
+      <div class="sd-h">Input · Git flow</div>
+      <div class="sd-t">3 logical commits</div>
+      <div class="sd-d">Claude <strong>לא commit אחד ענק</strong> — מחלק ל-3 commits לוגיים לפי conventional commits. Branch חדש נוצר אוטומטי.</div>
+      <div class="sd-code"><span class="c"># Git commands:</span>
+<span class="a">[Bash]</span> <span class="s">git checkout -b feature/meditation</span>
+
+<span class="a">[Bash]</span> <span class="s">git add brand/tokens.json</span>
+<span class="a">[Bash]</span> <span class="s">git commit -m "feat(tokens):</span>
+<span class="s">  add meditation collection"</span>
+
+<span class="a">[Bash]</span> <span class="s">git add components/meditation/</span>
+<span class="a">[Bash]</span> <span class="s">git commit -m "feat(ui):</span>
+<span class="s">  add meditation tracker"</span>
+
+<span class="a">[Bash]</span> <span class="s">git add **/*.test.tsx</span>
+<span class="a">[Bash]</span> <span class="s">git commit -m "test: add suite"</span>
+
+<span class="a">[Bash]</span> <span class="s">git push origin feature/meditation</span></div>
+    </div>
+
+    <div class="sd-col output">
+      <div class="sd-h">Output · PR opened + team notified</div>
+      <div class="sd-t">PR #42 · ready for review</div>
+      <div class="sd-d">GitHub MCP <strong>פותח PR עם description מפורט</strong>, מוסיף labels, מבקש reviewers. Slack MCP שולח ping ל-<code>#design-dev</code>.</div>
+      <ul class="sd-items">
+        <li>PR title: <code>feat: meditation tracker</code></li>
+        <li>Body: linked to brief + design · screenshots</li>
+        <li>Labels: <code>feature, a11y-reviewed, design-matched</code></li>
+        <li>Reviewers: <code>@alex</code>, <code>@maya</code></li>
+        <li>Slack: <code>#design-dev</code> · PR link</li>
+      </ul>
+      <div class="sd-code"><span class="a">[GitHub MCP]</span> <span class="s">create_pr</span>
+<span class="c">  title, body, labels, reviewers</span>
+<span class="c">  → PR #42 opened</span>
+
+<span class="a">[Slack MCP]</span> <span class="s">send_message</span>
+<span class="c">  channel: #design-dev</span>
+<span class="c">  → message sent, 2 reactions</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="time" class="s-time">
+  <div class="kicker">06 / The time math</div>
+  <h1 class="title-sm">Feature שלם · <em>ביום אחד במקום שבוע.</em></h1>
+
+  <div class="ct-layout">
+    <div class="ct-col old">
+      <div class="ct-h">ללא Claude Code · manual</div>
+      <div class="ct-total">~5 days</div>
+      <div class="ct-lbl">פר feature · sprint מלא</div>
+      <div class="ct-breakdown">
+        <div class="ct-item">
+          <span class="ci-stage">Brief review</span>
+          <span>קריאה, הבהרות ללקוח</span>
+          <span class="ci-time">2h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Design handoff</span>
+          <span>Figma → specs → screenshots</span>
+          <span class="ci-time">4h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Token setup</span>
+          <span>copy hex manually, type types</span>
+          <span class="ci-time">2h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Components · write</span>
+          <span>4 components, boilerplate, styles</span>
+          <span class="ci-time">14h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Tests</span>
+          <span>unit tests · test cases · fixes</span>
+          <span class="ci-time">6h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">PR + docs</span>
+          <span>description, reviews, notify</span>
+          <span class="ci-time">2h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ct-col new">
+      <div class="ct-h">עם Claude Code · orchestrated</div>
+      <div class="ct-total">~1 day</div>
+      <div class="ct-lbl">פר feature · מהבוקר לערב</div>
+      <div class="ct-breakdown">
+        <div class="ct-item">
+          <span class="ci-stage">Brief parse</span>
+          <span>Claude קורא · מזהה requirements</span>
+          <span class="ci-time">2 min</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Architecture</span>
+          <span>Thinking mode · plan</span>
+          <span class="ci-time">5 min</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Figma + tokens</span>
+          <span>MCP · auto sync</span>
+          <span class="ci-time">3 min</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Components</span>
+          <span>Claude writes · tokens used</span>
+          <span class="ci-time">8 min</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Tests + run</span>
+          <span>write + npm test · auto-fix</span>
+          <span class="ci-time">10 min</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">Review + refine</span>
+          <span><strong>מפתח סוקר, מתקן</strong></span>
+          <span class="ci-time">4h</span>
+        </div>
+        <div class="ct-item">
+          <span class="ci-stage">PR + Slack</span>
+          <span>GitHub MCP + Slack MCP · auto</span>
+          <span class="ci-time">1 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="course-recap" class="s-recap">
+  <div class="kicker">07 / Course recap</div>
+  <h1 class="title-sm">עברנו <em>14 נושאים.</em></h1>
+
+  <div class="rc-grid">
+    <div class="rc-col m1">
+      <div class="rc-h">
+        <span class="rc-tag">Module 1 · WEB</span>
+      </div>
+      <div class="rc-t">Claude Code + claude.ai/code</div>
+      <div class="rc-lessons">
+        <div class="rc-lesson"><span class="rl-n">01</span><span class="rl-t">סביבת העבודה · Project + CLAUDE.md</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">02</span><span class="rl-t">Files · Context · Sessions</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">03</span><span class="rl-t">R·T·C·F · ניסוח פרומפטים</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">04</span><span class="rl-t">תפקיד ה-Skill</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">05</span><span class="rl-t">בניית Skill מותאם</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">06</span><span class="rl-t">Figma MCP · intro</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">07</span><span class="rl-t">פרויקט מלווה · hands-on</span><span class="rl-ic">✓</span></div>
+      </div>
+    </div>
+
+    <div class="rc-col m2">
+      <div class="rc-h">
+        <span class="rc-tag">Module 2 · TERMINAL</span>
+      </div>
+      <div class="rc-t">Claude Code · CLI · production</div>
+      <div class="rc-lessons">
+        <div class="rc-lesson"><span class="rl-n">01</span><span class="rl-t">Terminal · 7 פקודות + claude REPL</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">02</span><span class="rl-t">Slash commands + custom</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">03</span><span class="rl-t">MCP · GitHub · Notion · Slack</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">04</span><span class="rl-t">Figma tokens sync</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">05</span><span class="rl-t">Components audit · P1/P2/nit</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">06</span><span class="rl-t">Skills + MCP · orchestration</span><span class="rl-ic">✓</span></div>
+        <div class="rc-lesson"><span class="rl-n">07</span><span class="rl-t">Workflow שלם · end-to-end</span><span class="rl-ic">⚡</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="whats-next" class="s-next">
+  <div class="kicker">08 / מה הבא</div>
+  <h1 class="title-sm">הקורס נגמר. <em>ההתחלה שלכם — מתחילה.</em></h1>
+
+  <div class="nx-grid">
+    <div class="nx-card a">
+      <div class="nx-n">01 · ADVANCE</div>
+      <div class="nx-t">Hooks &amp; Subagents</div>
+      <div class="nx-d">Pre/Post hooks שרצים אוטו בזמן key events. <strong>Subagents</strong> — עוזרים מתמחים (reviewer, tester, researcher).</div>
+      <div class="nx-tags">
+        <div class="nx-tag-item"><strong>hooks</strong> · settings.json</div>
+        <div class="nx-tag-item"><strong>subagents</strong> · .claude/agents/</div>
+        <div class="nx-tag-item"><strong>parallel</strong> · 10 tasks at once</div>
+      </div>
+    </div>
+
+    <div class="nx-card b">
+      <div class="nx-n">02 · AUTOMATE</div>
+      <div class="nx-t">CI/CD integration</div>
+      <div class="nx-d">Claude Code רץ <strong>בתוך GitHub Actions</strong>. Auto-audit על PRs, auto-token-sync, auto-release notes.</div>
+      <div class="nx-tags">
+        <div class="nx-tag-item"><strong>claude -p</strong> · headless mode</div>
+        <div class="nx-tag-item"><strong>PR bot</strong> · review automation</div>
+        <div class="nx-tag-item"><strong>scheduled</strong> · nightly jobs</div>
+      </div>
+    </div>
+
+    <div class="nx-card c">
+      <div class="nx-n">03 · EXTEND</div>
+      <div class="nx-t">Custom MCPs + Skills</div>
+      <div class="nx-d">אתם יכולים <strong>לבנות MCP משלכם</strong> ל-internal tool. ולשתף Skills עם הקהילה · open source.</div>
+      <div class="nx-tags">
+        <div class="nx-tag-item"><strong>MCP SDK</strong> · node/python</div>
+        <div class="nx-tag-item"><strong>Skill marketplace</strong> · share</div>
+        <div class="nx-tag-item"><strong>Team library</strong> · internal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="thank-you" class="s-thanks">
+  <h1>תודה.<br><em>עכשיו · ללכת ולבנות.</em></h1>
+
+  <div class="th-lede">
+    הכלים בידיים שלכם. הדרך פתוחה. <strong>הצעד הבא — לפתוח את Claude Code על הפרויקט הקרוב שלכם,</strong> ולנסות <code style="font-family:var(--mono);background:var(--bg2);padding:2px 10px;border-radius:5px;border:1px solid var(--line);color:var(--teal);">/audit-components</code>.
+  </div>
+
+  <div class="th-numbers">
+    <div>
+      <div class="nn" style="color:var(--ink2);">14</div>
+      <div class="ln">נושאים</div>
+    </div>
+    <div>
+      <div class="nn" style="color:var(--teal);">5</div>
+      <div class="ln">שעות</div>
+    </div>
+    <div>
+      <div class="nn" style="color:var(--amber);">∞</div>
+      <div class="ln">תוצרים</div>
+    </div>
+  </div>
+
+  <div class="th-meta">
+    <span data-presenter-name><strong>דניאל בוארון</strong></span> · Forma · מאי 2026
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m2-07 · Full workflow</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

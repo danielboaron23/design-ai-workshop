@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<style>
+html,body{margin:0;padding:0;height:100vh;overflow:hidden;background:#000;}
+body{
+  display:grid;
+  grid-template-columns:1fr 380px;
+  font-family:var(--sans);color:var(--w);
+}
+
+/* ───────── SIDEBAR ───────── */
+.sidebar{
+  grid-column:2;grid-row:1;
+  background:var(--bg2);
+  border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+}
+
+.sb-header{
+  padding:24px 24px 18px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+.sb-brand{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.sb-brand .orb{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--ink);box-shadow:0 0 16px var(--ink);
+}
+.sb-brand strong{
+  font-family:var(--mono);font-size:14px;
+  color:var(--w);letter-spacing:.08em;
+  text-transform:uppercase;font-weight:600;
+}
+.sb-stats{
+  font-family:var(--mono);font-size:12px;
+  color:var(--w3);letter-spacing:.1em;
+  display:flex;gap:10px;align-items:center;
+}
+.sb-stats .dot{width:3px;height:3px;border-radius:50%;background:var(--w3);}
+.sb-stats strong{color:var(--ink2);font-weight:500;}
+
+.sb-search{
+  padding:14px 24px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+  position:relative;
+}
+.sb-search input{
+  width:100%;background:var(--bg3);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 14px 10px 36px;
+  font-family:var(--sans);font-size:13px;
+  color:var(--w);
+  direction:rtl;
+  outline:none;
+  transition:border-color .15s;
+}
+.sb-search input:focus{border-color:var(--ink);}
+.sb-search input::placeholder{color:var(--w3);}
+.sb-search .ic{
+  position:absolute;left:34px;top:50%;transform:translateY(-50%);
+  color:var(--w3);font-size:14px;pointer-events:none;
+}
+.sb-search .kbd{
+  position:absolute;left:34px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:10px;
+  color:var(--w3);background:var(--bg);
+  padding:2px 6px;border-radius:4px;
+  border:1px solid var(--line);
+  pointer-events:none;
+}
+.sb-search input:not(:placeholder-shown) ~ .kbd,
+.sb-search input:focus ~ .kbd{display:none;}
+
+.sb-list{
+  flex:1;overflow-y:auto;
+  padding:8px 0;
+}
+.sb-list::-webkit-scrollbar{width:6px;}
+.sb-list::-webkit-scrollbar-track{background:transparent;}
+.sb-list::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px;}
+
+.sb-group{padding:16px 0 8px;}
+.sb-group-head{
+  padding:6px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10px;
+  color:var(--w3);letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;
+  margin-bottom:4px;
+}
+.sb-group-head .g-date{color:var(--w3);opacity:.7;}
+
+.deck-item{
+  margin:2px 12px;border-radius:8px;
+  overflow:hidden;transition:background .15s;
+}
+.deck-item:hover{background:var(--bg3);}
+.deck-item.active{background:var(--inkd);}
+.deck-head{
+  display:grid;grid-template-columns:32px 1fr auto;gap:10px;
+  padding:10px 12px;align-items:center;
+  cursor:pointer;user-select:none;
+}
+.deck-head .d-num{
+  font-family:var(--mono);font-size:11px;
+  color:var(--w3);font-weight:600;
+  padding:2px 6px;background:var(--bg);
+  border-radius:4px;text-align:center;
+  letter-spacing:.04em;
+}
+.deck-item.active .deck-head .d-num{color:var(--ink2);background:rgba(99,85,245,.2);}
+.deck-head .d-name{
+  font-size:13px;color:var(--w);
+  font-weight:500;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.deck-head .d-meta{
+  font-family:var(--mono);font-size:10px;
+  color:var(--w3);letter-spacing:.05em;
+}
+.deck-head .d-chev{
+  font-family:var(--mono);font-size:12px;
+  color:var(--w3);transition:transform .2s;
+}
+.deck-item.expanded .deck-head .d-chev{transform:rotate(90deg);}
+
+.slide-list{
+  display:none;
+  padding:2px 0 10px 44px;
+  border-top:1px solid var(--line);
+}
+.deck-item.expanded .slide-list{display:block;}
+
+.slide-item{
+  display:grid;grid-template-columns:24px 1fr;gap:8px;
+  padding:6px 12px 6px 8px;
+  cursor:pointer;border-radius:6px;
+  margin:1px 0;
+  transition:background .15s;
+  align-items:center;
+}
+.slide-item:hover{background:var(--bg3);}
+.slide-item.current{background:rgba(99,85,245,.22);}
+.slide-item .s-num{
+  font-family:var(--mono);font-size:10px;
+  color:var(--w3);font-weight:500;
+  text-align:center;
+}
+.slide-item.current .s-num{color:var(--ink2);}
+.slide-item .s-label{
+  font-size:12px;color:var(--w2);
+  line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.slide-item:hover .s-label,
+.slide-item.current .s-label{color:var(--w);}
+
+.sb-footer{
+  padding:12px 24px;
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+.sb-footer .kbd-hints{
+  display:flex;flex-wrap:wrap;gap:8px 14px;
+  font-family:var(--mono);font-size:10px;
+  color:var(--w3);letter-spacing:.06em;
+}
+.sb-footer .kbd-hints kbd{
+  background:var(--bg3);padding:2px 5px;
+  border-radius:3px;border:1px solid var(--line);
+  color:var(--w2);font-family:var(--mono);
+  margin-left:4px;font-size:10px;
+}
+
+/* ───────── MAIN ───────── */
+.main{
+  grid-column:1;grid-row:1;
+  display:flex;flex-direction:column;
+  height:100vh;overflow:hidden;
+  background:#000;
+  direction:ltr;
+}
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+  direction:rtl;
+}
+.tb-info{display:flex;align-items:center;gap:14px;}
+.tb-info .tb-num{
+  font-family:var(--mono);font-size:11px;
+  background:var(--bg3);color:var(--ink2);
+  padding:4px 10px;border-radius:5px;
+  letter-spacing:.08em;font-weight:600;
+}
+.tb-info .tb-title{
+  font-size:15px;font-weight:600;color:var(--w);
+  letter-spacing:-.01em;
+}
+.tb-info .tb-sep{color:var(--w3);font-size:14px;}
+.tb-info .tb-slide{
+  font-family:var(--mono);font-size:12px;color:var(--w2);
+  display:flex;align-items:center;gap:6px;
+}
+.tb-info .tb-slide .cur{color:var(--teal);font-weight:600;}
+
+.tb-controls{display:flex;align-items:center;gap:4px;}
+.tb-btn{
+  background:transparent;border:1px solid transparent;
+  color:var(--w2);cursor:pointer;
+  padding:7px 12px;border-radius:6px;
+  font-family:var(--mono);font-size:12px;
+  display:flex;align-items:center;gap:6px;
+  transition:all .15s;font-weight:500;
+}
+.tb-btn:hover{background:var(--bg3);border-color:var(--line);color:var(--w);}
+.tb-btn:disabled{opacity:.3;cursor:not-allowed;}
+.tb-btn.primary{background:var(--ink);color:#fff;}
+.tb-btn.primary:hover{background:var(--ink2);border-color:transparent;}
+.tb-btn .ic{font-size:14px;line-height:1;}
+.tb-sep-v{width:1px;height:20px;background:var(--line);margin:0 6px;}
+
+.frame-wrap{
+  flex:1;position:relative;
+  background:#000;
+  overflow:hidden;
+}
+.deck-frame{
+  width:100%;height:100%;
+  border:none;display:block;
+}
+
+.empty-state{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:20px;color:var(--w2);
+  text-align:center;padding:40px;
+}
+.empty-state .e-icon{
+  width:64px;height:64px;border-radius:16px;
+  background:var(--inkd);border:1px solid rgba(99,85,245,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;color:var(--ink2);
+}
+.empty-state h2{
+  font-size:28px;font-weight:700;color:var(--w);
+  letter-spacing:-.02em;margin:0;
+}
+.empty-state p{font-size:16px;line-height:1.5;max-width:380px;margin:0;}
+
+/* ───────── HELP OVERLAY ───────── */
+.help-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;
+  padding:40px;
+}
+.help-overlay.show{display:flex;}
+.help-panel{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:40px;max-width:600px;width:100%;
+  direction:rtl;
+}
+.help-panel h2{
+  font-size:28px;font-weight:800;margin:0 0 24px;
+  color:var(--w);letter-spacing:-.02em;
+}
+.help-row{
+  display:grid;grid-template-columns:160px 1fr;gap:20px;
+  padding:12px 0;border-top:1px solid var(--line);
+  align-items:center;
+}
+.help-row:first-of-type{border-top:none;}
+.help-keys{display:flex;gap:6px;flex-wrap:wrap;}
+.help-keys kbd{
+  background:var(--bg3);
+  padding:4px 10px;border-radius:5px;
+  border:1px solid var(--line);
+  font-family:var(--mono);font-size:13px;
+  color:var(--w);font-weight:500;
+  min-width:30px;text-align:center;
+}
+.help-desc{font-size:14px;color:var(--w2);line-height:1.5;}
+.help-close{
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--line);
+  text-align:center;font-family:var(--mono);font-size:12px;color:var(--w3);
+  letter-spacing:.08em;
+}
+.help-close kbd{
+  background:var(--bg3);padding:2px 8px;border-radius:4px;
+  border:1px solid var(--line);margin:0 4px;font-size:11px;
+}
+
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<main class="main">
+  <div class="top-bar">
+    <div class="tb-info">
+      <span class="tb-num" id="tbNum">—</span>
+      <span class="tb-title" id="tbTitle">בחרו מצגת מהתפריט</span>
+      <span class="tb-sep">·</span>
+      <span class="tb-slide" id="tbSlide"><span class="cur" id="tbCur">—</span>/<span id="tbTot">—</span></span>
+    </div>
+    <div class="tb-controls">
+      <button class="tb-btn" id="prevDeckBtn" title="מצגת קודמת (⌘[)">‹ קודמת</button>
+      <button class="tb-btn" id="nextDeckBtn" title="מצגת הבאה (⌘])">הבאה ›</button>
+      <div class="tb-sep-v"></div>
+      <button class="tb-btn" id="prevSlideBtn" title="שקופית קודמת (←)"><span class="ic">←</span></button>
+      <button class="tb-btn" id="nextSlideBtn" title="שקופית הבאה (→)"><span class="ic">→</span></button>
+      <div class="tb-sep-v"></div>
+      <button class="tb-btn" id="fsBtn" title="מסך מלא (F)"><span class="ic">⛶</span></button>
+      <button class="tb-btn" id="helpBtn" title="עזרה (?)"><span class="ic">?</span></button>
+    </div>
+  </div>
+  <div class="frame-wrap">
+    <iframe class="deck-frame" id="deckFrame"></iframe>
+    <div class="empty-state" id="emptyState">
+      <div class="e-icon">◉</div>
+      <h2>Claude Code for Designers</h2>
+      <p>13 מצגות · ~6.5 שעות · 2 מודולים.<br>בחרו מצגת מהתפריט בצד כדי להתחיל.</p>
+    </div>
+  </div>
+</main>
+
+<aside class="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <span class="orb"></span>
+      <strong>Claude Code for Designers</strong>
+    </div>
+    <div class="sb-stats">
+      <span><strong>13</strong> מצגות</span>
+      <span class="dot"></span>
+      <span><strong>~6.5h</strong> תוכן</span>
+      <span class="dot"></span>
+      <span>מאי 2026</span>
+    </div>
+  </div>
+
+  <div class="sb-search">
+    <span class="ic">⌕</span>
+    <input type="text" id="searchInput" placeholder="חיפוש מצגת או שקופית...">
+    <span class="kbd">⌘K</span>
+  </div>
+
+  <nav class="sb-list" id="deckList"></nav>
+
+  <div class="sb-footer">
+    <div class="kbd-hints">
+      <span>ניווט<kbd>←/→</kbd></span>
+      <span>חיפוש<kbd>⌘K</kbd></span>
+      <span>עזרה<kbd>?</kbd></span>
+    </div>
+  </div>
+</aside>
+
+<div class="help-overlay" id="helpOverlay">
+  <div class="help-panel">
+    <h2>קיצורי מקלדת</h2>
+    <div class="help-row">
+      <div class="help-keys"><kbd>←</kbd><kbd>→</kbd></div>
+      <div class="help-desc">שקופית קודמת / הבאה בתוך המצגת</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>⌘</kbd><kbd>[</kbd><span style="color:var(--w3);font-family:var(--mono);">/</span><kbd>⌘</kbd><kbd>]</kbd></div>
+      <div class="help-desc">מצגת קודמת / הבאה</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>⌘</kbd><kbd>K</kbd></div>
+      <div class="help-desc">פוקוס על חיפוש</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>1</kbd>-<kbd>9</kbd></div>
+      <div class="help-desc">קפיצה לשקופית מספר N (בתוך המצגת)</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>F</kbd></div>
+      <div class="help-desc">מסך מלא</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>R</kbd></div>
+      <div class="help-desc">חזרה לשקופית הראשונה במצגת</div>
+    </div>
+    <div class="help-row">
+      <div class="help-keys"><kbd>ESC</kbd></div>
+      <div class="help-desc">יציאה ממסך מלא / סגירת עזרה</div>
+    </div>
+    <div class="help-close">לחצו <kbd>?</kbd> או <kbd>ESC</kbd> לסגירה</div>
+  </div>
+</div>
+
+<script>
+const DECKS = [
+  {
+    group: 'פתיחה',
+    items: [{
+      id: '00-opening',
+      file: '00-opening.html',
+      num: '00',
+      title: 'מצגת פתיחה',
+      subtitle: 'סילבוס + הקדמה',
+      duration: '~15 min',
+      slides: ['Cover', 'הפער', 'מפת הקורס', 'מודול 1', 'מודול 2', 'תוצרים', 'השיטה', 'דרישות', 'כלים', 'קהל יעד', 'סיום']
+    }]
+  },
+  {
+    group: 'Module 1 · WEB',
+    date: '3 במאי',
+    items: [
+      {
+        id: 'm1-01',
+        file: 'm1-01-workspace.html',
+        num: '01',
+        title: 'סביבת העבודה',
+        subtitle: 'Claude Code בווב · CLAUDE.md',
+        duration: '~30 min',
+        slides: ['Cover', 'Claude.ai vs Claude Code', 'סיור UI', 'חיבור פרויקט', 'CLAUDE.md', 'CLAUDE.md DO/DON\'T', 'Sessions', 'File operations', 'DEMO', 'Gotchas', 'סיום']
+      },
+      {
+        id: 'm1-02',
+        file: 'm1-02-files-context.html',
+        num: '02',
+        title: 'קבצים, קונטקסט, Sessions',
+        subtitle: 'Glob · Grep · /compact',
+        duration: '~30 min',
+        slides: ['Cover', 'השינוי · upload→access', 'איך מוצא קבצים', '.claudeignore', 'קונטקסט composition', 'חלון 200K vs 1M', 'סימני קונטקסט מלא', 'Slash commands', 'DEMO', '@ references', 'Gotchas', 'Cheatsheet', 'סיום']
+      },
+      {
+        id: 'm1-03',
+        file: 'm1-03-prompting.html',
+        num: '03',
+        title: 'ניסוח פרומפטים',
+        subtitle: 'R·T·C·F · Few-shot · XML',
+        duration: '~30 min',
+        slides: ['Cover', 'הפער', 'הנוסחה R·T·C·F', 'Role + Task', 'Context + Format', 'Few-shot', 'XML Tags', 'Extended Thinking', 'DEMO', 'Anti-patterns', 'Template', 'סיום']
+      },
+      {
+        id: 'm1-04',
+        file: 'm1-04-skills.html',
+        num: '04',
+        title: 'Claude Skills',
+        subtitle: 'SKILL.md · triggers · types',
+        duration: '~25 min',
+        slides: ['Cover', 'הבעיה', 'הרעיון', 'אנטומיה', 'חמישה סוגים', 'בנייה', 'רגיל vs MCP', 'מתי לבנות', 'מבנה SKILL.md', 'פלטפורמות', 'איך לגשת', 'מבנה תיקייה', 'דוגמה חיה', 'דוגמאות', 'סיכום']
+      },
+      {
+        id: 'm1-06',
+        file: 'm1-06-figma.html',
+        num: '06',
+        title: 'Figma MCP',
+        subtitle: 'Setup · 3 use cases · DEMO',
+        duration: '~30 min',
+        slides: ['Cover', 'הפער', 'מה זה MCP', 'Setup 3 צעדים', 'מה Claude רואה', 'UX copy audit', 'Design critique', 'Design → code', 'DEMO', 'Tips', 'Gotchas', 'סיום']
+      }
+    ]
+  },
+  {
+    group: 'Module 2 · TERMINAL',
+    date: '6 במאי',
+    items: [
+      {
+        id: 'm2-01',
+        file: 'm2-01-terminal.html',
+        num: '01',
+        title: 'מעבר ל-Terminal',
+        subtitle: 'cd · ls · git · claude',
+        duration: '~35 min',
+        slides: ['Cover', 'למה CLI', 'מה זה Terminal', 'פקודות בסיס', 'git workflow', 'קיצורי מקלדת', 'התקנת claude', 'REPL', 'DEMO · Web vs Terminal', 'מתי כל אחד', 'Gotchas', 'Cheatsheet', 'סיום']
+      },
+      {
+        id: 'm2-02',
+        file: 'm2-02-commands-settings.html',
+        num: '02',
+        title: 'פקודות והגדרות',
+        subtitle: 'Slash + custom commands',
+        duration: '~35 min',
+        slides: ['Cover', 'למה slash', 'Session commands', 'Utility commands', 'Advanced/Pro', 'Power moves (!, @, #)', 'Custom concept', 'DEMO /audit', 'דוגמאות נוספות', 'Gotchas', 'Cheatsheet', 'סיום']
+      },
+      {
+        id: 'm2-03',
+        file: 'm2-03-mcp.html',
+        num: '03',
+        title: 'MCP וחיבורים',
+        subtitle: 'GitHub · Notion · Slack · Drive',
+        duration: '~35 min',
+        slides: ['Cover', 'תזכורת MCP', 'הנוף · 8 MCPs', 'איך מתקינים', 'GitHub MCP', 'Notion MCP', 'Slack MCP', 'Google Workspace', 'DEMO', 'איך מוצאים עוד', 'אבטחה', 'סיום']
+      },
+      {
+        id: 'm2-04',
+        file: 'm2-04-figma-advanced.html',
+        num: '04',
+        title: 'Figma · tokens sync',
+        subtitle: 'Variables · sync · automation',
+        duration: '~30 min',
+        slides: ['Cover', 'Drift problem', 'Figma Variables', 'ארכיטקטורת sync', 'Token structure', 'One-way vs Bi-dir', 'DEMO', 'Permissions', 'Automation', 'Gotchas', 'סיום']
+      },
+      {
+        id: 'm2-05',
+        file: 'm2-05-components.html',
+        num: '05',
+        title: 'Components audit',
+        subtitle: 'Design system · P1/P2/nit',
+        duration: '~30 min',
+        slides: ['Cover', 'המציאות', '4 ממדי audit', 'מבנה דוח', 'Props consistency', 'A11y checklist', 'Naming + structure', 'DEMO', 'Fix plan', 'Gotchas', 'סיום']
+      },
+      {
+        id: 'm2-06',
+        file: 'm2-06-orchestration.html',
+        num: '06',
+        title: 'Skills + MCP + Claude Code',
+        subtitle: 'Orchestration · /critique-screen',
+        duration: '~35 min',
+        slides: ['Cover', '3 אבני בניין', 'התובנה', 'Pipeline חזותי', 'SKILL.md anatomy', 'Walkthrough 1-3', 'Walkthrough 4-5', 'DEMO', 'Before/After', 'עוד patterns', 'Gotchas', 'סיום']
+      },
+      {
+        id: 'm2-07',
+        file: 'm2-07-workflow-full.html',
+        num: '07',
+        title: 'Workflow מלא',
+        subtitle: 'End-to-end · מ-brief ל-PR',
+        duration: '~35 min',
+        slides: ['Cover', 'Scenario', 'E2E diagram', 'Stages 1-2', 'Stages 3-4', 'Stages 5-6', 'Stages 7-8', 'Time math', 'Course recap', 'What\'s next', 'Thank you']
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = 'cc-dash:last';
+const frame = document.getElementById('deckFrame');
+const emptyState = document.getElementById('emptyState');
+const searchInput = document.getElementById('searchInput');
+const deckList = document.getElementById('deckList');
+const tbNum = document.getElementById('tbNum');
+const tbTitle = document.getElementById('tbTitle');
+const tbCur = document.getElementById('tbCur');
+const tbTot = document.getElementById('tbTot');
+const helpOverlay = document.getElementById('helpOverlay');
+
+let currentDeckId = null;
+let currentDeck = null;
+let currentSlideIdx = 0;
+let flatDecks = [];
+DECKS.forEach(g => g.items.forEach(d => flatDecks.push(d)));
+
+function renderSidebar(filter = '') {
+  const q = filter.trim().toLowerCase();
+  deckList.innerHTML = '';
+
+  DECKS.forEach(group => {
+    const matchedItems = group.items.filter(deck => {
+      if (!q) return true;
+      if (deck.title.toLowerCase().includes(q)) return true;
+      if (deck.subtitle.toLowerCase().includes(q)) return true;
+      if (deck.slides.some(s => s.toLowerCase().includes(q))) return true;
+      return false;
+    });
+    if (matchedItems.length === 0) return;
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'sb-group';
+    groupEl.innerHTML = `
+      <div class="sb-group-head">
+        <span>${group.group}</span>
+        ${group.date ? `<span class="g-date">${group.date}</span>` : ''}
+      </div>
+    `;
+
+    matchedItems.forEach(deck => {
+      const deckEl = document.createElement('div');
+      deckEl.className = 'deck-item';
+      deckEl.dataset.deckId = deck.id;
+      if (deck.id === currentDeckId) {
+        deckEl.classList.add('active', 'expanded');
+      }
+      if (q && deck.slides.some(s => s.toLowerCase().includes(q))) {
+        deckEl.classList.add('expanded');
+      }
+
+      deckEl.innerHTML = `
+        <div class="deck-head">
+          <span class="d-num">${deck.num}</span>
+          <div>
+            <div class="d-name">${deck.title}</div>
+          </div>
+          <span class="d-chev">›</span>
+        </div>
+        <div class="slide-list"></div>
+      `;
+
+      const slideList = deckEl.querySelector('.slide-list');
+      deck.slides.forEach((label, idx) => {
+        if (q && !label.toLowerCase().includes(q) && !deck.title.toLowerCase().includes(q)) return;
+        const item = document.createElement('div');
+        item.className = 'slide-item';
+        item.dataset.slideIdx = idx;
+        if (deck.id === currentDeckId && idx === currentSlideIdx) item.classList.add('current');
+        item.innerHTML = `
+          <span class="s-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="s-label">${label}</span>
+        `;
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (deck.id !== currentDeckId) {
+            loadDeck(deck.id, idx);
+          } else {
+            gotoSlide(idx);
+          }
+        });
+        slideList.appendChild(item);
+      });
+
+      deckEl.querySelector('.deck-head').addEventListener('click', () => {
+        if (deck.id === currentDeckId) {
+          deckEl.classList.toggle('expanded');
+        } else {
+          loadDeck(deck.id, 0);
+        }
+      });
+
+      groupEl.appendChild(deckEl);
+    });
+
+    deckList.appendChild(groupEl);
+  });
+}
+
+function loadDeck(deckId, slideIdx = 0) {
+  const deck = flatDecks.find(d => d.id === deckId);
+  if (!deck) return;
+
+  currentDeckId = deckId;
+  currentDeck = deck;
+  currentSlideIdx = slideIdx;
+
+  emptyState.classList.add('hidden');
+  frame.src = deck.file;
+
+  tbNum.textContent = deck.num;
+  tbTitle.textContent = deck.title;
+  tbTot.textContent = deck.slides.length;
+  tbCur.textContent = slideIdx + 1;
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ deckId, slideIdx }));
+  history.replaceState(null, '', `#${deckId}${slideIdx > 0 ? '/' + slideIdx : ''}`);
+
+  renderSidebar(searchInput.value);
+  setupFrameListener(slideIdx);
+}
+
+function setupFrameListener(targetSlide) {
+  frame.addEventListener('load', function onLoad() {
+    try {
+      const ds = frame.contentWindow.document.querySelector('deck-stage');
+      if (!ds) return;
+      ds.addEventListener('slidechange', (e) => {
+        currentSlideIdx = e.detail.index;
+        tbCur.textContent = currentSlideIdx + 1;
+        updateCurrentSlideHighlight();
+      });
+      if (targetSlide > 0) {
+        setTimeout(() => ds.goTo(targetSlide), 50);
+      }
+    } catch (err) { console.warn('iframe access error', err); }
+    frame.removeEventListener('load', onLoad);
+  });
+}
+
+function updateCurrentSlideHighlight() {
+  document.querySelectorAll('.slide-item').forEach(el => el.classList.remove('current'));
+  const activeItem = document.querySelector(`.deck-item.active .slide-item[data-slide-idx="${currentSlideIdx}"]`);
+  if (activeItem) {
+    activeItem.classList.add('current');
+    activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+function gotoSlide(idx) {
+  try {
+    const ds = frame.contentWindow.document.querySelector('deck-stage');
+    if (ds) ds.goTo(idx);
+  } catch (err) {}
+}
+
+function nextSlide() { gotoSlide(currentSlideIdx + 1); }
+function prevSlide() { gotoSlide(currentSlideIdx - 1); }
+
+function goDeck(direction) {
+  const idx = flatDecks.findIndex(d => d.id === currentDeckId);
+  const nextIdx = idx + direction;
+  if (nextIdx >= 0 && nextIdx < flatDecks.length) {
+    loadDeck(flatDecks[nextIdx].id, 0);
+  }
+}
+
+searchInput.addEventListener('input', (e) => {
+  renderSidebar(e.target.value);
+});
+
+document.getElementById('prevDeckBtn').addEventListener('click', () => goDeck(-1));
+document.getElementById('nextDeckBtn').addEventListener('click', () => goDeck(1));
+document.getElementById('prevSlideBtn').addEventListener('click', prevSlide);
+document.getElementById('nextSlideBtn').addEventListener('click', nextSlide);
+document.getElementById('fsBtn').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.querySelector('.frame-wrap').requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+});
+document.getElementById('helpBtn').addEventListener('click', () => helpOverlay.classList.toggle('show'));
+helpOverlay.addEventListener('click', (e) => { if (e.target === helpOverlay) helpOverlay.classList.remove('show'); });
+
+document.addEventListener('keydown', (e) => {
+  const isTyping = document.activeElement === searchInput;
+
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+    return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === '[') { e.preventDefault(); goDeck(-1); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key === ']') { e.preventDefault(); goDeck(1); return; }
+
+  if (isTyping) {
+    if (e.key === 'Escape') searchInput.blur();
+    return;
+  }
+
+  if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); helpOverlay.classList.toggle('show'); return; }
+  if (e.key === 'Escape') {
+    if (helpOverlay.classList.contains('show')) { helpOverlay.classList.remove('show'); return; }
+  }
+  if (!currentDeck) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); prevSlide(); }
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); document.getElementById('fsBtn').click(); }
+  if (/^[1-9]$/.test(e.key)) { const idx = parseInt(e.key) - 1; if (idx < currentDeck.slides.length) gotoSlide(idx); }
+  if (e.key === 'r' || e.key === 'R') { gotoSlide(0); }
+});
+
+function initFromHash() {
+  const hash = location.hash.replace('#', '');
+  if (hash) {
+    const [deckId, slideStr] = hash.split('/');
+    const deck = flatDecks.find(d => d.id === deckId);
+    if (deck) {
+      loadDeck(deckId, parseInt(slideStr) || 0);
+      return true;
+    }
+  }
+  return false;
+}
+
+function initFromStorage() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && saved.deckId && flatDecks.find(d => d.id === saved.deckId)) {
+      loadDeck(saved.deckId, saved.slideIdx || 0);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+renderSidebar();
+if (!initFromHash() && !initFromStorage()) {
+  renderSidebar();
+}
+
+window.addEventListener('hashchange', initFromHash);
+</script>
+
+</body>
+</html>

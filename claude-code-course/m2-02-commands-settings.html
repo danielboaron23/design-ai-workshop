@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m2-02 · פקודות והגדרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.s-intro .in-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.in-box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.in-box h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.in-box h3 em{font-style:normal;color:var(--ink2);}
+.in-box .in-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.in-box .in-d strong{color:var(--w);font-weight:500;}
+.in-box .in-d code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.in-terminal{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:22px 28px;font-family:var(--mono);font-size:20px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.in-terminal .prompt{color:var(--ink2);}
+.in-terminal .cmd{color:var(--teal);}
+.in-terminal .arg{color:var(--amber);}
+.in-terminal .out{color:var(--w2);}
+.in-terminal .c{color:#4a4a5e;}
+
+.s-cmds{padding:80px 100px 100px !important;}
+.s-cmds .cat-tag{font-family:var(--mono);font-size:20px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:6px;align-self:flex-start;margin-bottom:18px;}
+.s-cmds .cat-tag.ses{background:var(--teald);color:var(--teal);}
+.s-cmds .cat-tag.util{background:var(--inkd);color:var(--ink2);}
+.s-cmds .cat-tag.pow{background:var(--amberd);color:var(--amber);}
+.cmd-table{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:180px 1fr 1fr;flex:1;margin-top:16px;}
+.cmd-table > div{padding:18px 26px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:21px;color:var(--w2);line-height:1.4;display:flex;align-items:center;}
+.cmd-table > div:nth-child(3n){border-left:none;}
+.cmd-table > div:nth-last-child(-n+3){border-bottom:none;}
+.cmd-table .head{font-family:var(--mono);font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--bg3);font-weight:500;padding:18px 26px;}
+.cmd-table .cmd{font-family:var(--mono);font-size:24px;color:var(--teal);font-weight:600;}
+.cmd-table .cmd.p{color:var(--ink2);}
+.cmd-table .cmd.a{color:var(--amber);}
+.cmd-table .cmd.c{color:var(--coral);}
+.cmd-table .what{color:var(--w);font-size:21px;}
+.cmd-table .what strong{color:var(--w);font-weight:600;}
+.cmd-table .when{font-family:var(--mono);font-size:19px;color:var(--w2);direction:ltr;text-align:left;}
+.cmd-table .when strong{color:var(--ink2);font-weight:500;}
+
+.s-power .pow-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;flex:1;margin-top:24px;}
+.pow-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px 32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;}
+.pow-card.a{border-color:rgba(99,85,245,.3);}
+.pow-card.b{border-color:rgba(0,212,160,.3);}
+.pow-card.c{border-color:rgba(240,165,0,.3);}
+.pow-card.d{border-color:rgba(148,136,255,.3);}
+.pow-card.e{border-color:rgba(255,152,128,.3);}
+.pow-card.f{border-color:rgba(255,107,80,.28);}
+.pow-card .pw-key{font-family:var(--mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px;line-height:1;letter-spacing:-.01em;white-space:nowrap;}
+.pow-card.a .pw-key{background:rgba(99,85,245,.16);color:var(--ink2);}
+.pow-card.b .pw-key{background:rgba(0,212,160,.14);color:var(--teal);}
+.pow-card.c .pw-key{background:rgba(240,165,0,.14);color:var(--amber);}
+.pow-card.d .pw-key{background:rgba(148,136,255,.16);color:#b8b0ff;}
+.pow-card.e .pw-key{background:rgba(255,152,128,.14);color:#ff9880;}
+.pow-card.f .pw-key{background:rgba(255,107,80,.14);color:var(--coral);}
+.pow-card .pw-body .pw-t{font-size:22px;font-weight:700;color:var(--w);line-height:1.2;margin-bottom:6px;}
+.pow-card .pw-body .pw-d{font-size:19px;line-height:1.4;color:var(--w2);font-weight:300;}
+.pow-card .pw-body .pw-d strong{color:var(--w);font-weight:500;}
+.pow-card .pw-body .pw-d code{font-family:var(--mono);font-size:17px;background:var(--bg3);padding:1px 7px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.s-custom .cu-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.cu-explain{display:flex;flex-direction:column;gap:22px;justify-content:center;}
+.cu-explain h3{font-size:42px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.cu-explain h3 em{font-style:normal;color:var(--ink2);}
+.cu-explain .cu-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.cu-explain .cu-d strong{color:var(--w);font-weight:500;}
+.cu-explain .cu-d code{font-family:var(--mono);font-size:22px;background:var(--bg2);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.cu-rows{display:flex;flex-direction:column;gap:12px;}
+.cu-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.cu-row .n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink2);}
+.cu-row .t{font-size:22px;color:var(--w);line-height:1.4;}
+.cu-row .t strong{color:var(--w);font-weight:600;}
+.cu-row .t code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.cu-code{
+  background:#04040a;border:1px solid var(--line);border-radius:16px;
+  padding:32px 36px;font-family:var(--mono);font-size:21px;line-height:1.8;
+  color:#c4c1b8;direction:ltr;text-align:left;position:relative;
+}
+.cu-code::before{
+  content:".claude/commands/audit-components.md";position:absolute;top:-12px;right:24px;
+  background:var(--teal);color:#02221a;padding:4px 12px;border-radius:5px;
+  font-size:16px;font-weight:700;letter-spacing:.08em;
+}
+.cu-code .h{color:var(--ink2);font-weight:700;}
+.cu-code .md-h{color:#ffc14d;font-weight:700;}
+.cu-code .c{color:#4a4a5e;}
+.cu-code .var{color:var(--teal);font-weight:600;}
+.cu-code .path{color:var(--amber);}
+.cu-code .text{color:#c4c1b8;}
+
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:28px;}
+.s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.demo-step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:flex-start;}
+.demo-step .dsn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);background:rgba(0,212,160,.14);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.demo-step .dst{font-size:22px;line-height:1.4;color:var(--w);padding-top:10px;}
+.demo-step .dst strong{color:var(--w);font-weight:600;}
+.demo-step .dst code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.demo-side{display:flex;flex-direction:column;gap:20px;}
+.demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time strong{color:var(--teal);}
+
+.s-examples .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:32px;}
+.ex-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:18px;}
+.ex-card.a{border-color:rgba(99,85,245,.28);}
+.ex-card.b{border-color:rgba(0,212,160,.28);}
+.ex-card.c{border-color:rgba(240,165,0,.28);}
+.ex-card .ex-cmd{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.01em;}
+.ex-card.a .ex-cmd{color:var(--ink2);}
+.ex-card.b .ex-cmd{color:var(--teal);}
+.ex-card.c .ex-cmd{color:var(--amber);}
+.ex-card .ex-t{font-size:24px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.ex-card .ex-d{font-size:20px;line-height:1.5;color:var(--w2);font-weight:300;}
+.ex-card .ex-d strong{color:var(--w);font-weight:500;}
+.ex-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:18px 22px;font-family:var(--mono);font-size:18px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.ex-code .md-h{color:#ffc14d;font-weight:700;}
+.ex-code .h{color:var(--ink2);}
+.ex-code .c{color:#4a4a5e;}
+.ex-code .var{color:var(--teal);}
+
+.s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+.gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+.s-cheat .cs-banner{margin-top:16px;padding:20px 28px;background:var(--inkd);border:1px solid rgba(99,85,245,.3);border-radius:12px;display:flex;gap:20px;align-items:center;font-size:24px;color:var(--w);margin-bottom:24px;}
+.s-cheat .cs-banner .k{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-cheat .cs-banner strong{color:var(--w);font-weight:600;}
+.s-cheat .cheat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;}
+.cheat-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:10px;}
+.cheat-card .cc-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.cheat-rule{font-size:20px;line-height:1.4;color:var(--w);display:flex;gap:10px;align-items:flex-start;}
+.cheat-rule::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink2);margin-top:10px;flex-shrink:0;}
+.cheat-rule code{font-family:var(--mono);font-size:18px;background:var(--bg3);padding:2px 7px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.cheat-rule strong{color:var(--w);font-weight:600;}
+.cheat-card.green .cc-h{color:var(--teal);}
+.cheat-card.green .cheat-rule::before{background:var(--teal);}
+.cheat-card.amber .cc-h{color:var(--amber);}
+.cheat-card.amber .cheat-rule::before{background:var(--amber);}
+
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 2 · 6 במאי 2026</div>
+  <div class="lesson-tag">שיעור 02 · מודול 2</div>
+  <h1 class="hero">פקודות<br><em>· הגדרות · power.</em></h1>
+  <div class="cover-lede">15 slash commands · 8 power moves · ו-<code>/audit</code> מותאם משלכם. <strong>מכאן המהירות באמת מתחילה.</strong></div>
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>02 / 13 · ~35 דק'</span>
+  </div>
+</section>
+
+<section data-label="why" class="s-intro">
+  <div class="kicker">הפתיחה · למה slash commands</div>
+  <h1 class="title-sm">פקודה אחת <em>= פרומפט של 20 שורות.</em></h1>
+
+  <div class="in-layout">
+    <div class="in-box">
+      <h3>Slash commands = <em>shortcuts.</em></h3>
+      <div class="in-d">
+        במקום להקליד כל פעם "סכם את השיחה ופתח חדשה" — <strong>כותבים <code>/compact</code></strong>. פקודה = מקרו של פעולה שחוזרת.
+      </div>
+      <div class="in-d">
+        יש <strong>built-in</strong> (מ-Anthropic) · ואפשר ליצור <strong>custom</strong> משלכם (ב-<code>.claude/commands/</code>).
+      </div>
+      <div class="in-terminal"><span class="c"># בלי slash commands:</span>
+<span class="prompt">&gt;</span> <span class="cmd">"Audit all components</span>
+<span class="cmd">  against brand tokens,</span>
+<span class="cmd">  write report to briefs/..."</span>
+
+<span class="c"># עם slash command:</span>
+<span class="prompt">&gt;</span> <span class="cmd">/audit-components</span>
+<span class="out">✓ same result, 1 word</span></div>
+    </div>
+
+    <div class="in-box">
+      <h3>שלוש קבוצות, <em>תפקיד לכל אחת.</em></h3>
+      <div class="in-d">
+        <strong>Session</strong> — ניהול השיחה (clear, compact, resume).
+      </div>
+      <div class="in-d">
+        <strong>Utility</strong> — מה קורה ברקע (model, status, config, cost).
+      </div>
+      <div class="in-d">
+        <strong>Custom</strong> — הפקודות <em>שלכם</em>, מותאמות לזרימה.
+      </div>
+      <div class="in-terminal"><span class="c"># Built-in (15+)</span>
+<span class="cmd">/help  /clear  /compact</span>
+<span class="cmd">/resume  /model  /cost</span>
+
+<span class="c"># Custom (שלכם)</span>
+<span class="cmd">/audit-components</span>
+<span class="cmd">/check-brand</span>
+<span class="cmd">/new-brief</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="session-commands" class="s-cmds">
+  <div class="kicker">01 / Session commands</div>
+  <span class="cat-tag ses">Session · ניהול שיחה</span>
+  <h1 class="title-sm">ארבע פקודות. <em>שליטה מלאה בזרימה.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">מתי להשתמש</div>
+
+    <div class="cmd">/help</div>
+    <div class="what"><strong>רשימת כל הפקודות הזמינות</strong> + custom שלכם</div>
+    <div class="when"><strong>First step.</strong> כששוכחים מה קיים</div>
+
+    <div class="cmd">/clear</div>
+    <div class="what"><strong>מוחק את השיחה</strong> — CLAUDE.md נשאר, Project נשאר</div>
+    <div class="when"><strong>עוברים למשימה חדשה</strong> לגמרי באותו פרויקט</div>
+
+    <div class="cmd">/compact</div>
+    <div class="what"><strong>דוחס את ההיסטוריה</strong> לסיכום קצר — מפנה context</div>
+    <div class="when"><strong>Approaching limit</strong> · לפני משימה חדשה גדולה</div>
+
+    <div class="cmd">/resume</div>
+    <div class="what"><strong>טוען session קודם</strong> — בוחרים מרשימה, ממשיכים</div>
+    <div class="when"><strong>חוזרים ליום הבא / אחרי הפסקה</strong></div>
+  </div>
+</section>
+
+<section data-label="utility-commands" class="s-cmds">
+  <div class="kicker">02 / Utility commands</div>
+  <span class="cat-tag util">Utility · תשתית</span>
+  <h1 class="title-sm">שש פקודות. <em>בדיקה ושליטה.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">מתי להשתמש</div>
+
+    <div class="cmd p">/model</div>
+    <div class="what">החלפת מודל בשיחה — <strong>Opus / Sonnet / Haiku</strong></div>
+    <div class="when">משימה מסובכת? → Opus. פשוטה? → Haiku</div>
+
+    <div class="cmd p">/status</div>
+    <div class="what">סטטוס נוכחי — <strong>Project · מודל · context usage</strong></div>
+    <div class="when">לפני משימה גדולה — בדיקת מצב</div>
+
+    <div class="cmd p">/login · /logout</div>
+    <div class="what">התחברות והתנתקות — <strong>החלפת חשבון Anthropic</strong></div>
+    <div class="when">עובדים על מספר חשבונות (work/personal)</div>
+
+    <div class="cmd p">/config</div>
+    <div class="what">עריכה של settings — <strong>permissions, theme, defaults</strong></div>
+    <div class="when">שינוי הגדרה קבועה</div>
+
+    <div class="cmd p">/init</div>
+    <div class="what"><strong>יוצר CLAUDE.md אוטומטי</strong> מסריקת הפרויקט</div>
+    <div class="when"><strong>פרויקט חדש</strong> — point and shoot</div>
+
+    <div class="cmd p">/cost</div>
+    <div class="what">עלות מצטברת של ה-session — <strong>tokens + $</strong></div>
+    <div class="when">מודעות לעלות · לפני הרצה ארוכה</div>
+  </div>
+</section>
+
+<section data-label="advanced-commands" class="s-cmds">
+  <div class="kicker">03 / Advanced · pro commands</div>
+  <span class="cat-tag pow">Pro · למתקדמים</span>
+  <h1 class="title-sm">חמש פקודות <em>שפחות יודעים.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">שימוש פרקטי</div>
+
+    <div class="cmd a">/review</div>
+    <div class="what">Review מובנה של <strong>PR / diff / קובץ</strong> — structured</div>
+    <div class="when">לפני שמאשרים code של Claude</div>
+
+    <div class="cmd a">/permissions</div>
+    <div class="what">ניהול <strong>אילו כלים מותר ל-Claude</strong> להפעיל (allow/deny)</div>
+    <div class="when">פרויקט רגיש — חוסמים Bash destructive</div>
+
+    <div class="cmd a">/mcp</div>
+    <div class="what">רשימה/הוספה של <strong>MCP servers</strong> פעילים</div>
+    <div class="when">בדיקת חיבורים · הוספת Figma/GitHub</div>
+
+    <div class="cmd a">/agents</div>
+    <div class="what">ניהול <strong>subagents</strong> — עוזרים מיוחדים למשימות ספציפיות</div>
+    <div class="when">מפעילים reviewer / tester אוטומטית</div>
+
+    <div class="cmd a">/memory</div>
+    <div class="what">עריכה מהירה של <strong>CLAUDE.md</strong> בלי לעזוב את הצ׳אט</div>
+    <div class="when">רואים תובנה חדשה → מעבירים ל-CLAUDE.md מייד</div>
+  </div>
+</section>
+
+<section data-label="power-moves" class="s-power">
+  <div class="kicker">04 / Power moves · מעבר ל-slash</div>
+  <h1 class="title-sm">שמונה קיצורים <em>שלא slash commands.</em></h1>
+  <div class="lede" style="max-width:1500px;">חלק מהחוכמה של Claude Code <strong>לא נמצאת בפקודות / אלא ב-prefixes ו-keystrokes.</strong> זו ה-עממיה האמיתית של משתמשים יומיומיים.</div>
+
+  <div class="pow-grid">
+    <div class="pow-card a">
+      <span class="pw-key">!cmd</span>
+      <div class="pw-body">
+        <div class="pw-t">Bash prefix</div>
+        <div class="pw-d">הרצה של shell ישר מתוך REPL. <code>!ls</code> · <code>!git log</code>. <strong>בלי לצאת מ-claude.</strong></div>
+      </div>
+    </div>
+
+    <div class="pow-card b">
+      <span class="pw-key"># note</span>
+      <div class="pw-body">
+        <div class="pw-t">הוספה ל-CLAUDE.md</div>
+        <div class="pw-d">הקלדת <code>#</code> בתחילת הודעה → Claude <strong>מוסיף את זה ל-CLAUDE.md</strong> אוטומטית.</div>
+      </div>
+    </div>
+
+    <div class="pow-card c">
+      <span class="pw-key">@file</span>
+      <div class="pw-body">
+        <div class="pw-t">קובץ mention</div>
+        <div class="pw-d"><code>@button.tsx</code> → fuzzy picker, Claude קורא <strong>רק את הקובץ הספציפי.</strong> מדויק.</div>
+      </div>
+    </div>
+
+    <div class="pow-card d">
+      <span class="pw-key">Ctrl+R</span>
+      <div class="pw-body">
+        <div class="pw-t">Show reasoning</div>
+        <div class="pw-d">חושף את <strong>thinking tokens</strong> של Claude — למה החליט מה שהחליט. debugging מעולה.</div>
+      </div>
+    </div>
+
+    <div class="pow-card e">
+      <span class="pw-key">Shift+Tab</span>
+      <div class="pw-body">
+        <div class="pw-t">Plan / auto-accept</div>
+        <div class="pw-d">Toggle בין <strong>plan mode</strong> (מתכנן לפני action) ל-<strong>auto-accept</strong> (edits בלי לשאול).</div>
+      </div>
+    </div>
+
+    <div class="pow-card f">
+      <span class="pw-key">Esc</span>
+      <div class="pw-body">
+        <div class="pw-t">Interrupt באמצע</div>
+        <div class="pw-d">Claude באמצע תשובה ארוכה · <strong>Esc עוצר</strong> בלי לאבד את ה-context. מיד ממשיכים אחרת.</div>
+      </div>
+    </div>
+
+    <div class="pow-card a">
+      <span class="pw-key">claude -p</span>
+      <div class="pw-body">
+        <div class="pw-t">Headless / one-shot</div>
+        <div class="pw-d"><code>claude -p "review PR"</code> — <strong>רץ בלי REPL, מדפיס, יוצא.</strong> מושלם ל-CI ו-scripts.</div>
+      </div>
+    </div>
+
+    <div class="pow-card b">
+      <span class="pw-key">claude -c</span>
+      <div class="pw-body">
+        <div class="pw-t">Continue last</div>
+        <div class="pw-d">ממשיך את ה-session <strong>הכי אחרון באותו folder</strong>. אלטרנטיבה מהירה ל-<code>/resume</code>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="custom-concept" class="s-custom">
+  <div class="kicker">05 / Custom slash commands</div>
+  <h1 class="title-sm">Markdown אחד <em>= פקודה מוכנה.</em></h1>
+
+  <div class="cu-layout">
+    <div class="cu-explain">
+      <h3>יוצרים <code>.claude/commands/</code>.</h3>
+      <div class="cu-d">
+        בתיקיית <code>.claude/commands/</code> — <strong>כל קובץ <code>.md</code> הופך ל-slash command.</strong> שם הקובץ = שם הפקודה.
+      </div>
+      <div class="cu-d">
+        ה-body של ה-Markdown הוא <strong>ה-prompt שמופעל.</strong> תומך ב-<code>$ARGUMENTS</code> לפרמטרים.
+      </div>
+
+      <div class="cu-rows">
+        <div class="cu-row">
+          <div class="n">01</div>
+          <div class="t"><code>audit.md</code> → <strong>/audit</strong></div>
+        </div>
+        <div class="cu-row">
+          <div class="n">02</div>
+          <div class="t"><code>check-brand.md</code> → <strong>/check-brand</strong></div>
+        </div>
+        <div class="cu-row">
+          <div class="n">03</div>
+          <div class="t">Project-level: <code>.claude/commands/</code></div>
+        </div>
+        <div class="cu-row">
+          <div class="n">04</div>
+          <div class="t">User-level: <code>~/.claude/commands/</code> (גלובלי)</div>
+        </div>
+        <div class="cu-row">
+          <div class="n">05</div>
+          <div class="t">Auto-appear ב-<code>/help</code></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cu-code"><span class="c">---</span>
+<span class="h">description:</span> <span class="var">Audit all components</span>
+<span class="h">             </span> <span class="var">against brand tokens</span>
+<span class="h">argument-hint:</span> <span class="var">[folder?]</span>
+<span class="c">---</span>
+
+<span class="md-h">## Task</span>
+Review all <span class="path">.tsx</span> files in
+<span class="var">$ARGUMENTS</span> (default: <span class="path">components/</span>).
+
+<span class="md-h">## Context</span>
+- Brand tokens: <span class="path">brand/colors.json</span>
+- Conventions: <span class="path">CLAUDE.md</span>
+- Do not edit — report only
+
+<span class="md-h">## Output</span>
+Write findings to:
+<span class="path">briefs/audit-{date}.md</span>
+
+Structure: table of
+file · line · issue · fix</div>
+  </div>
+</section>
+
+<section data-label="demo" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">יצירת /audit-components · ~5 דק'</span>
+  </div>
+  <h1 class="title-sm">בונים פקודה משלכם. <em>חי במסך.</em></h1>
+
+  <div class="demo-setup">
+    <span class="s-k">Setup</span>
+    <span class="s-t">Project: <code>design-system</code>. אין תיקיית <code>.claude/commands/</code> עדיין. המטרה: <strong>להפוך שיחה חוזרת לפקודה חד-מילה</strong>.</span>
+  </div>
+
+  <div class="demo-flow">
+    <div class="demo-steps">
+      <div class="ds-head">שלבי הבנייה</div>
+      <div class="demo-step">
+        <span class="dsn">01</span>
+        <span class="dst">בטרמינל: <code>mkdir -p .claude/commands</code></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">02</span>
+        <span class="dst">יוצרים <code>audit-components.md</code> — שם הקובץ = שם הפקודה</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">03</span>
+        <span class="dst">Frontmatter: <strong>description + argument-hint</strong> — יופיעו ב-<code>/help</code></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">04</span>
+        <span class="dst">Body: הפרומפט המלא · R·T·C·F כולל <code>$ARGUMENTS</code> לפרמטרים</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">05</span>
+        <span class="dst">ב-claude: <code>/help</code> → הפקודה כבר שם · <strong>בלי restart</strong></span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">06</span>
+        <span class="dst">מפעילים: <code>/audit-components components/</code> → Claude מריץ את הפרומפט ורץ</span>
+      </div>
+      <div class="demo-step">
+        <span class="dsn">07</span>
+        <span class="dst">הדגש: <strong>commit את <code>.claude/commands/</code> ב-git</strong> — הצוות כולו נהנה</span>
+      </div>
+    </div>
+
+    <div class="demo-side">
+      <div class="demo-goal">
+        <div class="dg-h">המטרה להראות</div>
+        <div class="dg-t">מ-prompt של 20 שורות לפקודה של מילה אחת.</div>
+        <div class="dg-d">הדגש: <strong>commit-able, shareable, reusable.</strong> ברגע שקיים, כל הצוות מקבל אותו.</div>
+      </div>
+      <div class="demo-fallback">
+        <div class="df-h">Fallback</div>
+        <div class="df-t">אם הזמן לחוץ — נציג <strong>קובץ מוכן מראש</strong>, נסביר את ה-anatomy, ונדלג על הבנייה.</div>
+        <div class="demo-time">
+          <span>⏱</span>
+          <span><strong>5 דקות</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="more-examples" class="s-examples">
+  <div class="kicker">06 / עוד דוגמאות · השראה</div>
+  <h1 class="title-sm">שלוש פקודות <em>שכדאי שיהיו לכל מעצב.</em></h1>
+
+  <div class="ex-grid">
+    <div class="ex-card a">
+      <div class="ex-cmd">/check-brand</div>
+      <div class="ex-t">בדיקת עקביות מותג</div>
+      <div class="ex-d">סורק את הקוד לכל hardcoded colors, fonts, spacings שלא תואמים ל-<strong>brand/tokens.json</strong>. מוציא רשימה.</div>
+      <div class="ex-code"><span class="c">---</span>
+<span class="h">description:</span> <span class="var">Check brand</span>
+<span class="c">---</span>
+<span class="md-h">## Task</span>
+Grep all <span class="var">*.tsx</span> for
+hex, px, font-family.
+Compare to tokens.json.</div>
+    </div>
+
+    <div class="ex-card b">
+      <div class="ex-cmd">/new-brief</div>
+      <div class="ex-t">יצירת brief חדש</div>
+      <div class="ex-d">לקוח חדש? <strong>/new-brief Pango</strong> → יוצר <code>briefs/pango.md</code> מתבנית, ממלא placeholders לפי CLAUDE.md.</div>
+      <div class="ex-code"><span class="c">---</span>
+<span class="h">description:</span> <span class="var">New brief</span>
+<span class="h">argument-hint:</span> <span class="var">&lt;client&gt;</span>
+<span class="c">---</span>
+<span class="md-h">## Task</span>
+Create briefs/<span class="var">$ARGUMENTS</span>.md
+from briefs/_template.md</div>
+    </div>
+
+    <div class="ex-card c">
+      <div class="ex-cmd">/figma-sync</div>
+      <div class="ex-t">סנכרון מ-Figma</div>
+      <div class="ex-d">משתמש ב-Figma MCP לקרוא tokens <strong>ומעדכן את <code>brand/colors.json</code></strong> אוטומטית. מקפץ את הצוות באותו מצב.</div>
+      <div class="ex-code"><span class="c">---</span>
+<span class="h">description:</span> <span class="var">Sync Figma</span>
+<span class="c">---</span>
+<span class="md-h">## Task</span>
+Read Figma styles via MCP,
+write to brand/colors.json
+Commit with msg "sync"</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="gotchas" class="s-gotchas">
+  <div class="kicker">07 / טעויות נפוצות</div>
+  <h1 class="title-sm">ארבעה בורות. <em>שקל להימנע.</em></h1>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">Custom command לא מוצא</div>
+      </div>
+      <div class="gt-bad">יצרת <code>audit.md</code> בתיקייה הלא נכונה. מקלידים <code>/audit</code> — לא קיים.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">שני מקומות בלבד: <code>.claude/commands/</code> (project) או <code>~/.claude/commands/</code> (user). <strong>לא עוד מקום.</strong></span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">/clear במקום /compact</div>
+      </div>
+      <div class="gt-bad">שיחה מלאה → <code>/clear</code> → אבדתם את ה-context וההחלטות. התחלה מחדש מאפס.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>/compact דוחס</strong> ושומר את הראש. <strong>/clear מוחק</strong> הכל. הבינו את ההבדל לפני שלוחצים.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">Custom command ענק עם הכל</div>
+      </div>
+      <div class="gt-bad">פקודה אחת שעושה audit + refactor + commit + deploy. <strong>לא דבגיבל, לא משוכתב.</strong></div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">כל command = <strong>משימה אחת.</strong> /audit · /refactor · /commit — נפרדים. מרכיבים אם צריך.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">לא committing .claude/commands/</div>
+      </div>
+      <div class="gt-bad">בנית 5 פקודות מצוינות. אבל <code>.claude/</code> ב-gitignore. הצוות לא יקבל אף אחת.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">ודאו ש-<code>.claude/commands/</code> <strong>ב-git</strong>. רק <code>.claude/settings.local.json</code> ב-gitignore.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="cheatsheet" class="s-cheat">
+  <div class="kicker">08 / Cheatsheet</div>
+  <h1 class="title-sm">כל מה שצריך לדעת <em>במקום אחד.</em></h1>
+
+  <div class="cs-banner">
+    <span class="k">להורדה</span>
+    <span>⌘P → Save as PDF. <strong>המסך השני כשעובדים בטרמינל.</strong></span>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cc-h">Session</div>
+      <div class="cheat-rule"><span><code>/help</code> · רשימה מלאה</span></div>
+      <div class="cheat-rule"><span><code>/clear</code> · שיחה נקייה</span></div>
+      <div class="cheat-rule"><span><code>/compact</code> · דחיסה</span></div>
+      <div class="cheat-rule"><span><code>/resume</code> · session קודם</span></div>
+      <div class="cheat-rule"><span><code>/cost</code> · עלות</span></div>
+    </div>
+
+    <div class="cheat-card green">
+      <div class="cc-h">Power moves</div>
+      <div class="cheat-rule"><span><code>!cmd</code> · bash inline</span></div>
+      <div class="cheat-rule"><span><code># note</code> · ל-CLAUDE.md</span></div>
+      <div class="cheat-rule"><span><code>@file</code> · fuzzy picker</span></div>
+      <div class="cheat-rule"><span><strong>Shift+Tab</strong> · plan mode</span></div>
+      <div class="cheat-rule"><span><strong>Esc</strong> · עצור תשובה</span></div>
+      <div class="cheat-rule"><span><code>claude -p "..."</code> · one-shot</span></div>
+    </div>
+
+    <div class="cheat-card amber">
+      <div class="cc-h">Custom commands</div>
+      <div class="cheat-rule"><span><code>.claude/commands/*.md</code></span></div>
+      <div class="cheat-rule"><span>שם קובץ = שם פקודה</span></div>
+      <div class="cheat-rule"><span>Frontmatter: <code>description</code></span></div>
+      <div class="cheat-rule"><span>Body: R·T·C·F prompt</span></div>
+      <div class="cheat-rule"><span><code>$ARGUMENTS</code> · פרמטרים</span></div>
+      <div class="cheat-rule"><span><strong>Commit ב-git</strong> · הצוות נהנה</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="סיום" class="s-close">
+  <h1>Commands = <em>העצמה.</em></h1>
+  <div class="cl-lede">שיחה של 20 שורות → פקודה של מילה. <strong style="color:var(--w);font-weight:500;">השיעור הבא:</strong> MCP — איך מחברים את Claude Code לכלים חיצוניים.</div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 03 · הבא בתור</div>
+      <div class="cn-t">הבנת MCP וחיבורים לכלים</div>
+      <div class="cn-d">Model Context Protocol לעומק · תהליך התקנה · Figma, GitHub, Slack, Databases · <code>.mcp.json</code>.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m2-02 · Commands</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>

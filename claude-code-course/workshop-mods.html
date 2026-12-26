@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · Mods · הממשק עצמו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+  /* ═══════ shared bits for this deck ═══════ */
+  .lede{max-width:1500px;}
+  .cat{
+    font-family:var(--mono);font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:600;padding:5px 13px;border-radius:6px;align-self:flex-start;margin-bottom:16px;
+  }
+  .cat.mod{background:rgba(255,107,80,.14);color:var(--coral);}
+  .cat.use{background:var(--teald);color:var(--teal);}
+  .cat.sec{background:var(--amberd);color:var(--amber);}
+
+  /* terminal mock */
+  .term{background:#04040a;border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+  .term .chrome{background:#1a1a2e;padding:9px 15px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);}
+  .term .chrome i{width:10px;height:10px;border-radius:50%;display:block;}
+  .term .chrome .r{background:#ff5f56;} .term .chrome .y{background:#ffbd2e;} .term .chrome .g{background:#27c93f;}
+  .term .chrome span{font-family:var(--mono);font-size:13px;color:var(--w3);margin-right:auto;letter-spacing:.07em;}
+  .term .body{padding:22px 26px;font-family:var(--mono);font-size:18px;line-height:1.8;
+    color:#c4c1b8;direction:ltr;text-align:left;flex:1;}
+  .term .p{color:var(--ink2);font-weight:600;}
+  .term .u{color:var(--w);}
+  .term .k{color:#ff7ab8;font-weight:700;}
+  .term .ok{color:var(--teal);font-weight:600;}
+  .term .dim{color:var(--w3);}
+  .term .warn{color:var(--amber);font-weight:600;}
+  .term .add{color:var(--teal);} .term .del{color:var(--coral);}
+  .term .rtl{direction:rtl;unicode-bidi:embed;font-family:var(--sans);color:var(--w2);}
+
+  /* two-column stage */
+  .duo{display:grid;gap:52px;flex:1;margin-top:22px;align-items:center;}
+  .duo.a{grid-template-columns:1fr 1fr;align-items:stretch;}
+  .duo.a > div{display:flex;flex-direction:column;}
+  .duo.a .term{flex:1;}
+  .duo.b{grid-template-columns:1.15fr .85fr;}
+  .duo h3{font-size:40px;font-weight:800;color:var(--coral);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;}
+  .duo p{font-size:25px;line-height:1.5;color:var(--w2);font-weight:300;}
+  .duo p strong{color:var(--w);font-weight:500;}
+  .duo p + p{margin-top:16px;}
+
+  /* numbered trio */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;flex:1;margin-top:26px;align-content:center;}
+  .trio .c{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:30px 32px;display:flex;flex-direction:column;gap:12px;}
+  .trio .c.a{border-color:rgba(0,212,160,.32);}
+  .trio .c.b{border-color:rgba(148,136,255,.32);}
+  .trio .c.c{border-color:rgba(255,107,80,.32);}
+  .trio .n{font-family:var(--mono);font-size:44px;font-weight:300;line-height:1;}
+  .trio .c.a .n{color:var(--teal);} .trio .c.b .n{color:var(--ink2);} .trio .c.c .n{color:var(--coral);}
+  .trio .t{font-size:34px;font-weight:800;color:var(--w);letter-spacing:-.02em;}
+  .trio .d{font-size:22px;line-height:1.45;color:var(--w2);font-weight:300;}
+  .trio .ev{font-family:var(--mono);font-size:17px;color:var(--w3);direction:ltr;text-align:right;
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+  .trio .ev b{color:var(--w2);font-weight:500;}
+
+  /* comparison table */
+  .tbl{display:grid;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:1;margin-top:20px;}
+  .tbl > div{padding:15px 26px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);
+    display:flex;align-items:center;font-size:22px;color:var(--w2);line-height:1.35;}
+  .tbl > div:nth-child(3n){border-left:none;}
+  .tbl > div:nth-last-child(-n+3){border-bottom:none;}
+  .tbl .h{font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--w3);background:var(--bg3);font-weight:500;}
+  .tbl .n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--ink2);}
+  .tbl .w{color:var(--w);}
+  .tbl .row-hi{background:rgba(255,107,80,.08);}
+  .tbl .row-hi .n{color:var(--coral);}
+  .tbl .row-hi, .tbl .row-hi ~ div{border-bottom-color:var(--line);}
+
+  /* mod gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1;margin-top:22px;grid-auto-rows:min-content;align-content:center;}
+  .gal .g{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;
+    display:flex;flex-direction:column;gap:8px;}
+  .gal .gn{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--teal);direction:ltr;text-align:right;}
+  .gal .g.p .gn{color:var(--ink2);} .gal .g.o .gn{color:var(--amber);}
+  .gal .gd{font-size:20px;line-height:1.4;color:var(--w2);font-weight:300;}
+  .gal .gt{font-family:var(--mono);font-size:15px;color:var(--w3);letter-spacing:.08em;
+    text-transform:uppercase;margin-top:auto;padding-top:10px;}
+
+  /* designer use-case list */
+  .uses{display:grid;grid-template-columns:1fr 1fr;gap:16px 46px;flex:1;margin-top:22px;grid-auto-rows:1fr;}
+  .use{display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:center;
+    border-bottom:1px solid var(--line);padding:4px 0;}
+  .use .i{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--teal);}
+  .use .ut{font-size:24px;font-weight:600;color:var(--w);line-height:1.25;margin-bottom:3px;}
+  .use .ud{font-size:20px;color:var(--w2);font-weight:300;line-height:1.35;}
+  .use .ud code{font-family:var(--mono);font-size:18px;color:var(--ink2);}
+
+  /* build slide */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:auto;}
+  .s-build .api{margin-top:auto;}
+  .s-build .steps{padding-top:8px;}
+  .step .sn{font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--coral);
+    font-weight:600;text-transform:uppercase;margin-bottom:9px;}
+  .step .sd{font-size:23px;color:var(--w2);font-weight:300;line-height:1.4;}
+  .step .sd strong{color:var(--w);font-weight:500;}
+
+  /* api vocabulary */
+  .api{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+  .api .box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;}
+  .api .box.h{border-color:rgba(148,136,255,.3);}
+  .api .box.c{border-color:rgba(0,212,160,.3);}
+  .api .bt{font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:600;margin-bottom:12px;}
+  .api .box.h .bt{color:var(--ink2);} .api .box.c .bt{color:var(--teal);}
+  .api .toks{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;}
+  .api .tk{font-family:var(--mono);font-size:17px;color:var(--w2);background:var(--bg3);
+    border:1px solid var(--line);border-radius:5px;padding:3px 9px;}
+  .api .box.h .tk.on{color:var(--ink2);border-color:rgba(148,136,255,.4);}
+  .api .box.c .tk.on{color:var(--teal);border-color:rgba(0,212,160,.4);}
+
+  /* security rows */
+  .sec-rows{display:flex;flex-direction:column;gap:16px;flex:1;margin-top:24px;justify-content:center;}
+  .sec-row{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:baseline;
+    padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .sec-row .st{font-size:30px;font-weight:800;color:var(--w);letter-spacing:-.01em;}
+  .sec-row .sx{font-size:24px;color:var(--w2);font-weight:300;line-height:1.4;}
+  .sec-row .sx strong{color:var(--w);font-weight:500;}
+  .sec-row .sx code{font-family:var(--mono);font-size:21px;color:var(--amber);}
+
+  /* exercise timeline */
+  .tl{display:flex;flex-direction:column;gap:22px;flex:1;margin-top:28px;justify-content:center;}
+  .tl .t{display:grid;grid-template-columns:170px 1fr;gap:34px;align-items:center;}
+  .tl .tm{font-family:var(--mono);font-size:38px;font-weight:700;color:var(--teal);}
+  .tl .tx{font-size:28px;color:var(--w);font-weight:300;line-height:1.35;}
+  .tl .tx strong{font-weight:600;}
+
+  /* footnote */
+  .note{margin-top:22px;font-size:20px;color:var(--w3);font-weight:300;line-height:1.4;}
+  .note code{font-family:var(--mono);font-size:18px;color:var(--w2);}
+
+  /* opener */
+  .opener{justify-content:center;align-items:center;text-align:center;}
+  .opener .ok2{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--coral);
+    letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:16px;margin-bottom:60px;}
+  .opener .ok2::before{content:"";width:56px;height:2px;background:var(--coral);}
+  .opener h1{font-size:126px;font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--w);}
+  .opener h1 em{font-style:normal;color:var(--coral);}
+  .opener .q{margin-top:52px;font-size:34px;color:var(--w2);font-weight:300;line-height:1.45;max-width:1250px;}
+  .opener .q strong{color:var(--w);font-weight:500;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- ══════════ 01 · opener ══════════ -->
+<section data-label="פרק · Mods" class="opener">
+  <div class="ok2">Mods · הרחבת Claude Code</div>
+  <h1>הממשק עצמו<br>הופך ל<em>ניתן לעיצוב.</em></h1>
+  <div class="q">״תראה לי אילו קבצים משתנים, ותן לי לאשר כל עריכה.״<br>
+  <strong>mod מוסיף התנהגות ורכיבי ממשק בתוך Claude Code.</strong></div>
+</section>
+
+<!-- ══════════ 02 · where it sits ══════════ -->
+<section data-label="Mods · איפה זה יושב">
+  <div class="kicker">01 / איפה Mods יושב</div>
+  <h1 class="title-sm">ארבע דרכים להרחיב. <em>רק אחת נוגעת בממשק.</em></h1>
+
+  <div class="tbl" style="grid-template-columns:240px 1fr 1fr;">
+    <div class="h">הרחבה</div>
+    <div class="h">מה היא מוסיפה</div>
+    <div class="h">דוגמה מעולם העיצוב</div>
+
+    <div class="n">Skill</div>
+    <div class="w"><span>הוראות למשימה</span></div>
+    <div><span>ביקורת עיצוב חוזרת על מסך</span></div>
+
+    <div class="n">MCP</div>
+    <div class="w"><span>גישה לכלים חיצוניים</span></div>
+    <div><span>קריאה מ-Figma או מ-Jira</span></div>
+
+    <div class="n">Hook</div>
+    <div class="w"><span>פעולה על אירוע בלוח הזמנים</span></div>
+    <div><span>להריץ לינטר לפני שעריכה נכנסת</span></div>
+
+    <div class="n row-hi" style="color:var(--coral);">Mod</div>
+    <div class="w row-hi"><span><strong style="color:var(--w);">ממשק והתנהגות של הסשן</strong></span></div>
+    <div class="row-hi"><span>פאנל סקירה עם כפתורים</span></div>
+  </div>
+
+  <div class="note">Plugin הוא האריזה — הוא יכול לארוז את כל אלה יחד. <code>claude plugin install</code></div>
+</section>
+
+<!-- ══════════ 03 · three ways ══════════ -->
+<section data-label="Mods · שלוש דרכי תגובה">
+  <div class="kicker">02 / שלוש דרכים ש-mod מגיב</div>
+  <h1 class="title-sm">Claude Code פולט אירועים. <em>אתם מחליטים מה לעשות איתם.</em></h1>
+
+  <div class="trio">
+    <div class="c a">
+      <span class="n">01</span>
+      <div class="t">Observe</div>
+      <div class="d">לתעד פעולה ולתת לה להמשיך. <strong style="color:var(--w);font-weight:500;">לא מתערב.</strong></div>
+      <div class="ev">לספור עריכות קבצים<br><b>tool.call</b></div>
+    </div>
+    <div class="c b">
+      <span class="n">02</span>
+      <div class="t">Rewrite</div>
+      <div class="d">לשנות את מה שהשלב הבא מקבל.</div>
+      <div class="ev">לעצב מחדש שורת כלי<br><b>ui.render</b></div>
+    </div>
+    <div class="c c">
+      <span class="n">03</span>
+      <div class="t">Answer</div>
+      <div class="d">לטפל באירוע <strong style="color:var(--w);font-weight:500;">במקום</strong> ברירת המחדל.</div>
+      <div class="ev">לסרב לפקודה<br><b>tool.check</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · Terminal Browser ══════════ -->
+<section data-label="Mods · Terminal Browser">
+  <div class="kicker">03 / Terminal Browser</div>
+  <span class="cat mod">Mod · הכי רלוונטי למעצבים</span>
+  <h1 class="title-sm">האתר, <em>ליד השיחה.</em></h1>
+
+  <div class="duo b">
+    <div class="term">
+      <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>claude — terminal browser</span></div>
+      <div class="body">
+        <div><span class="p">›</span> <span class="u">הגדל את הריווח בכרטיס המוצר ל-24px</span></div>
+        <div class="dim">Edit  src/components/Card.css  +2 −2</div>
+        <div>&nbsp;</div>
+        <div class="dim">┌─ localhost:3000 ──────────────┐</div>
+        <div class="dim">│ <span class="ok">▸</span> Product card            │</div>
+        <div class="dim">│   <span class="add">▔▔▔▔▔▔▔▔▔▔▔▔</span>            │</div>
+        <div class="dim">│   כותרת · ₪129              │</div>
+        <div class="dim">│   <span class="add">▁▁▁▁▁▁▁▁▁▁▁▁</span>            │</div>
+        <div class="dim">└───────────────────────────────┘</div>
+        <div><span class="ok">✓</span> <span class="dim">רענון אוטומטי אחרי כל עריכה</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>בלי alt-tab.<br>בלי לאבד את החוט.</h3>
+      <p>משנים CSS — <strong>ורואים את התוצאה באותו מסך</strong>, ליד השיחה שיצרה אותה.</p>
+      <p>הלולאה הקלאסית של מעצב שעובד בקוד היא <strong>שנה → עבור לדפדפן → חזור</strong>. ה-mod הזה מוחק את שני השלבים האמצעיים.</p>
+      <p class="note" style="margin-top:22px;">תצוגה טקסטואלית — לפריסה ולזרימה, לא לדיוק פיקסלים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 · Reflect ══════════ -->
+<section data-label="Mods · Reflect">
+  <div class="kicker">04 / Reflect</div>
+  <span class="cat mod">Mod · מערכת עיצוב</span>
+  <h1 class="title-sm">תיקון אחד — <em>שהופך לחוק.</em></h1>
+  <div class="lede">כל מעצב מתקן את Claude על אותו דבר שוב ושוב. <strong>Reflect לוקח את התיקון והופך אותו לכלל קבוע</strong> — אתם רק בוחרים איפה הוא נשמר.</div>
+
+  <div class="term" style="margin-top:26px;flex:1;">
+    <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>claude — reflect</span></div>
+    <div class="body">
+      <div><span class="p">›</span> <span class="u">לא — בפרויקט הזה תמיד spacing tokens, אף פעם לא px גולמי</span></div>
+      <div>&nbsp;</div>
+      <div><span class="ok">reflect ·</span> <span class="add">"Always use spacing tokens, never raw px values, in this repository."</span></div>
+      <div><span class="k">[ Save to ./CLAUDE.md ]</span> <span class="dim">[ Global instead ]  [ Edit ]  [ Skip ]</span></div>
+      <div>&nbsp;</div>
+      <div><span class="p">›</span> <span class="dim">▌</span></div>
+    </div>
+  </div>
+
+  <div class="note">דוגמאות נוספות מצוות עיצוב: ״sentence case בכל תווית ממשק״ · ״כל אייקון מ-24px grid״ · ״אל תיגע בקבצי tokens בלי לשאול״</div>
+</section>
+
+<!-- ══════════ 06 · Filetree + Replay ══════════ -->
+<section data-label="Mods · Filetree + Replay Theater">
+  <div class="kicker">05 / Filetree · Replay Theater</div>
+  <span class="cat mod">Mod · שקיפות וביקורת</span>
+  <h1 class="title-sm">מה הוא נגע — <em>ואיך זה קרה.</em></h1>
+
+  <div class="duo a">
+    <div>
+      <div class="term">
+        <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>filetree</span></div>
+        <div class="body" style="font-size:17px;line-height:1.7;">
+          <div class="dim">⌄ 📂 src</div>
+          <div class="dim">  ⌄ 📂 components</div>
+          <div>    <span class="warn">●</span> Card.tsx        <span class="add">+12 −3</span></div>
+          <div>    <span class="dim">○</span> Button.tsx      <span class="dim">read</span></div>
+          <div class="dim">  ⌄ 📂 tokens</div>
+          <div>    <span class="del">●</span> spacing.css     <span class="add">+1</span></div>
+        </div>
+      </div>
+      <p style="font-size:23px;color:var(--w2);font-weight:300;line-height:1.45;margin-top:18px;">
+        <strong style="color:var(--coral);font-weight:600;">״הוא נגע לי בדיזיין סיסטם?״</strong><br>
+        רואים מיד אם השינוי בעמוד — או בקומפוננטה המשותפת.
+      </p>
+    </div>
+
+    <div>
+      <div class="term">
+        <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>replay theater</span></div>
+        <div class="body" style="font-size:17px;line-height:1.7;">
+          <div><span class="k">▸ Replay Theater</span>   <span class="dim">step 2 of 5</span></div>
+          <div><span class="dim">1</span> <span class="ok">2</span> <span class="dim">3  4  5</span></div>
+          <div><span class="u">Card.tsx</span>  <span class="dim">Edit +3 −1</span></div>
+          <div>&nbsp;</div>
+          <div><span class="del">- padding: 16px;</span></div>
+          <div><span class="add">+ padding: var(--space-3);</span></div>
+          <div>&nbsp;</div>
+          <div class="dim">[ ◂ Prev ]  <span class="u">[ Next ▸ ]</span>  [ Close ]</div>
+        </div>
+      </div>
+      <p style="font-size:23px;color:var(--w2);font-weight:300;line-height:1.45;margin-top:18px;">
+        <strong style="color:var(--coral);font-weight:600;">ביקורת עריכה-עריכה.</strong><br>
+        עוברים צעד-צעד על מה שהשתנה לפני שמאשרים.
+      </p>
+    </div>
+  </div>
+
+  <div class="note">Replay הוא כלי סקירה — הוא מראה גם ניסיונות שנכשלו או נדחו. בדקו תמיד את התוצאה הסופית.</div>
+</section>
+
+<!-- ══════════ 07 · gallery ══════════ -->
+<section data-label="Mods · גלריה">
+  <div class="kicker">06 / עוד mods שכדאי להכיר</div>
+  <h1 class="title-sm">שישה נוספים, <em>במשפט כל אחד.</em></h1>
+
+  <div class="gal">
+    <div class="g">
+      <div class="gn">Claude Skins</div>
+      <div class="gd">משנה איך פעילות הכלים והפלט נראים. פחות רעש, יותר שינויים גלויים.</div>
+      <div class="gt">Community · <span style="color:var(--teal);">/skin noir</span></div>
+    </div>
+    <div class="g o">
+      <div class="gn">Blast Radius</div>
+      <div class="gd">פקודות shell מסוכנות נעצרות לתצוגה מקדימה: מה בדיוק יימחק.</div>
+      <div class="gt">Anthropic sample</div>
+    </div>
+    <div class="g p">
+      <div class="gn">Token Weather</div>
+      <div class="gd">מד קונטקסט קומפקטי אחרי כל תור — כמה מקום נשאר.</div>
+      <div class="gt">Anthropic sample</div>
+    </div>
+    <div class="g p">
+      <div class="gn">Savvy Progress</div>
+      <div class="gd">פאנל של הסוכנים שרצים וההתקדמות שהם מדווחים.</div>
+      <div class="gt">Community</div>
+    </div>
+    <div class="g o">
+      <div class="gn">Cache Tax</div>
+      <div class="gd">הערכות cache וחימום. שימו לב — החימום עצמו צורך מכסה.</div>
+      <div class="gt">Community</div>
+    </div>
+    <div class="g">
+      <div class="gn">Secret Redactor</div>
+      <div class="gd">מיסוך היוריסטי של טקסט רגיש לפני שהוא נכנס לשיחה.</div>
+      <div class="gt">Community</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 · designer use cases ══════════ -->
+<section data-label="Mods · use cases למעצבים">
+  <div class="kicker">07 / Use cases · מעצבים שעובדים בקוד</div>
+  <span class="cat use">Designer · למה זה שלכם</span>
+  <h1 class="title-sm">שישה רגעים <em>שה-mod פותר לכם.</em></h1>
+
+  <div class="uses">
+    <div class="use">
+      <span class="i">01</span>
+      <span><span class="ut">לולאת העיצוב</span><span class="ud">משנים CSS ורואים את התוצאה ליד השיחה — בלי alt-tab</span></span>
+    </div>
+    <div class="use">
+      <span class="i">04</span>
+      <span><span class="ut">ביקורת על קומפוננטה</span><span class="ud">עוברים עריכה-עריכה לפני שמאשרים שינוי משותף</span></span>
+    </div>
+    <div class="use">
+      <span class="i">02</span>
+      <span><span class="ut">אכיפת מערכת עיצוב</span><span class="ud">״תמיד tokens, אף פעם לא hex גולמי״ הופך לחוק קבוע</span></span>
+    </div>
+    <div class="use">
+      <span class="i">05</span>
+      <span><span class="ut">רעש נמוך</span><span class="ud">פחות שורות כלים על המסך, יותר שינויים שרואים</span></span>
+    </div>
+    <div class="use">
+      <span class="i">03</span>
+      <span><span class="ut">״הוא נגע לי בדיזיין סיסטם?״</span><span class="ud">רואים מיד אם זה העמוד או הקומפוננטה המשותפת</span></span>
+    </div>
+    <div class="use">
+      <span class="i">06</span>
+      <span><span class="ut">ה-mod שאתם בונים</span><span class="ud">״תזהיר אותי כשנכנס <code>#hex</code> גולמי במקום token״</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 · build one ══════════ -->
+<section data-label="Mods · בונים mod" class="s-build">
+  <div class="kicker">08 / בונים mod ראשון</div>
+  <h1 class="title-sm">לא כותבים קוד — <em>מתארים התנהגות.</em></h1>
+
+  <div class="term">
+    <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>claude — build a mod</span></div>
+    <div class="body" style="font-size:19px;">
+      <div><span class="p">›</span> <span class="rtl">בנה mod שמציג מעל הפרומפט אילו קבצי קומפוננטה ו-tokens השתנו בתור הנוכחי.</span></div>
+      <div><span class="dim">&nbsp;&nbsp;</span><span class="rtl">ספור רק עריכות שהצליחו. בלי קריאות מודל, והוסף פקודה להסתיר.</span></div>
+    </div>
+  </div>
+
+  <div class="api">
+    <div class="box h">
+      <div class="bt">hooks · אירועים שנרשמים אליהם</div>
+      <div class="toks">
+        <span class="tk on">turn.start</span><span class="tk on">tool.call</span><span class="tk on">ui.render</span>
+        <span class="tk">prompt.submit</span><span class="tk">session.start</span><span class="tk">turn.complete</span>
+        <span class="tk">command.run</span><span class="tk">tool.check</span><span class="tk">agent.spawn</span>
+      </div>
+    </div>
+    <div class="box c">
+      <div class="bt">calls · יכולות שה-mod רשאי להפעיל</div>
+      <div class="toks">
+        <span class="tk on">ui.log</span><span class="tk on">session.cwd</span>
+        <span class="tk">ui.toast</span><span class="tk">state.set</span><span class="tk">fs.read</span>
+        <span class="tk">process.run</span><span class="tk">http.fetch</span><span class="tk">model.fork</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="sn">תארו את ההתנהגות</div><div class="sd">בעברית פשוטה. <strong>Claude כותב את ה-mod</strong> — יש לו סקיל מובנה לזה.</div></div>
+    <div class="step"><div class="sn">נסו בסשן אחד</div><div class="sd">פרויקט חד-פעמי. <strong>לא על הקוד האמיתי</strong> בפעם הראשונה.</div></div>
+    <div class="step"><div class="sn">שמרו מה שעזר</div><div class="sd">רוב ה-mods הראשונים <strong>נזרקים.</strong> זה בסדר גמור.</div></div>
+  </div>
+</section>
+
+<!-- ══════════ 10 · security ══════════ -->
+<section data-label="Mods · אבטחה">
+  <div class="kicker">09 / mod הוא קוד שאתם בוחרים לתת בו אמון</div>
+  <span class="cat sec">Security · לפני שמתקינים</span>
+  <h1 class="title-sm">רץ בהרשאות שלכם. <em>לא בסנדבוקס.</em></h1>
+
+  <div class="duo b" style="margin-top:18px;">
+    <div class="sec-rows">
+      <div class="sec-row">
+        <span class="st">Access</span>
+        <span class="sx">קבצים, פרומפטים, תהליכים ורשת <strong>יכולים להיות בתחום</strong>.</span>
+      </div>
+      <div class="sec-row">
+        <span class="st">Usage</span>
+        <span class="sx">קריאות מודל של mod <strong>נספרות במכסה שלכם</strong>.</span>
+      </div>
+      <div class="sec-row" style="border-bottom:none;">
+        <span class="st">Review</span>
+        <span class="sx">קראו את המקור לפני התקנה: <code>claude plugin validate ./mod</code></span>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i><span>hooks/mod.js</span></div>
+      <div class="body" style="font-size:17px;line-height:1.7;">
+        <div><span class="k">export const</span> <span class="u">scan</span> = {</div>
+        <div>&nbsp;&nbsp;<span class="warn">hooks</span>: [<span class="add">"tool.call"</span>, <span class="add">"ui.render"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="warn">calls</span>: [<span class="add">"ui.log"</span>, <span class="add">"session.cwd"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="warn">env</span>: { reads: [], writes: [] }</div>
+        <div>};</div>
+        <div>&nbsp;</div>
+        <div class="dim">// no fs.read &nbsp;· no process.run</div>
+        <div class="dim">// no http.fetch · no model.fork</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><strong style="color:var(--w2);">ה-scan הוא רשימת ההרשאות של ה-mod.</strong> מה שלא כתוב שם — הוא לא יכול לעשות. זו השורה הראשונה שקוראים.</div>
+</section>
+
+<!-- ══════════ 11 · exercise ══════════ -->
+<section data-label="Mods · התרגיל">
+  <div class="kicker">10 / התרגיל · 30 דקות</div>
+  <h1 class="title-sm">חיכוך אחד שחוזר. <em>mod אחד קטן.</em></h1>
+
+  <div class="tl">
+    <div class="t"><span class="tm">5 דק׳</span><span class="tx">בחרו <strong>רגע אחד</strong> שגורם לכם לבדוק שוב ושוב את אותו דבר.</span></div>
+    <div class="t"><span class="tm">15 דק׳</span><span class="tx">התקינו mod קיים, ואז <strong>בנו אחד קטן משלכם</strong> על פרוטוטייפ חד-פעמי.</span></div>
+    <div class="t"><span class="tm">10 דק׳</span><span class="tx">השוו: <strong>בהירות · הפרעות · זמן עד סקירה.</strong> שמרו רק מה שבאמת עזר.</span></div>
+  </div>
+
+  <div class="note">ה-mod של הסדנה: <code>claude plugin install ./mods/token-guard</code> — מקומי, בלי marketplace, עובד אופליין.</div>
+</section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · Cursor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="deck-stage.js"></script>
+<style>
+.price-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:8px;}
+.price{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:32px 30px;display:flex;flex-direction:column;gap:10px;text-align:center;}
+.price .pm{font-family:var(--mono);font-size:20px;color:var(--w3);letter-spacing:.08em;}
+.price .pv{font-family:var(--mono);font-size:52px;font-weight:700;color:var(--w);direction:ltr;}
+.price .pd{font-size:21px;color:var(--w2);font-weight:300;}
+.price.hot{border-color:rgba(0,212,160,.4);}
+.price.hot .pv{color:var(--teal);}
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;margin-top:14px;}
+.map-grid .m{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.map-grid .m .ma{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--w);direction:ltr;}
+.map-grid .m .mb{font-family:var(--mono);font-size:17px;color:var(--teal);direction:ltr;}
+.src-note{font-family:var(--mono);font-size:19px;color:var(--w3);margin-top:auto;direction:ltr;text-align:left;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="פרק בונוס · Cursor">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">פרק בונוס</div>
+    <div class="kicker">מה קורה אצל השכנים</div>
+    <h1 class="hero">Cursor<em>.</em></h1>
+    <div class="cover-lede">הכלי השני הגדול בעולם ה-AI coding — ולמה <strong>כל מה שלמדתם היום עובד גם שם</strong> — <span dir="ltr" style="white-space:nowrap">skills, MCP, plugins, plan mode</span>. אותה שפה, ממשק אחר.</div>
+    <div class="src-note">Based on: "Cursor 3.0 is officially the new King" · Sonny Sangha · YouTube</div>
+  </section>
+
+  <section data-label="Cursor 3 · ממשק חדש">
+    <div class="eyebrow">מה חדש</div>
+    <h1 class="title-sm">Cursor 3 — <em>מעורך קוד לחדר בקרה של סוכנים.</em></h1>
+    <div class="lede">הממשק נכתב מחדש (ב-Rust). במקום קבצים במרכז — <strong>sessions של agents</strong> במרכז. הקוד עדיין שם, אבל בתפקיד משני.</div>
+    <div class="wd-grid c3">
+      <div class="card">
+        <div class="cn">AGENTS WINDOW</div>
+        <div class="ct">הכל זה סשנים</div>
+        <div class="cd">כל משימה = agent. רואים את כולם ברשימה אחת, מקובצים לפי פרויקט, עם חיווי מתי צריך אתכם (נקודה צהובה).</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">ANY DEVICE</div>
+        <div class="ct">שולחן ↔ ענן ↔ טלפון</div>
+        <div class="cd">מתחילים agent מקומית, לוחצים "move to cloud" — וממשיכים לעקוב מהטלפון ב-<code>cursor.com/agents</code></div>
+      </div>
+      <div class="card amber">
+        <div class="cn">BUTTONS</div>
+        <div class="ct">כפתורים במקום ידע</div>
+        <div class="cd">Plan mode, יצירת PR, פתרון merge conflicts — הכל כפתור שקופץ בזמן הנכון. לא חייבים להיות טכניים.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="Composer 2 · המודל">
+    <div class="eyebrow">המודל</div>
+    <h1 class="title-sm">Composer 2 — <em>מודל קוד מהיר וזול.</em></h1>
+    <div class="lede">המודל של Cursor עצמם, בנוי רק לקוד. לפי הסרטון — רמת ביצועים של המודלים המובילים, במחיר של <strong>עשירית</strong>:</div>
+    <div class="price-row">
+      <div class="price hot">
+        <div class="pm">COMPOSER 2</div>
+        <div class="pv">$0.50</div>
+        <div class="pd">למיליון טוקנים (קלט) · פלט $2.50</div>
+      </div>
+      <div class="price">
+        <div class="pm">GPT / OPUS</div>
+        <div class="pv">$5.00</div>
+        <div class="pd">למיליון טוקנים (קלט) · פלט ~$30</div>
+      </div>
+      <div class="price">
+        <div class="pm">COMPOSER 2 FAST</div>
+        <div class="pv">$1.50</div>
+        <div class="pd">אותה אינטליגנציה, מהיר יותר · פלט $7.50</div>
+      </div>
+    </div>
+    <div class="lede" style="margin-top:26px">ועוד טוויסט: המודל <strong>משתפר מעצמו כל 5 שעות</strong> מהשימוש של כולם.</div>
+  </section>
+
+  <section data-label="עבודה במקביל">
+    <div class="eyebrow">איך עובדים</div>
+    <h1 class="title-sm">כמה agents <em>במקביל</em> — בלי שידרסו זה את זה.</h1>
+    <div class="lede">כל agent בוחר איפה לרוץ. זה בדיוק ה-worktrees שדיברנו עליהם בפרק הפיתוח:</div>
+    <div class="wd-grid c3">
+      <div class="card">
+        <div class="cn">LOCAL</div>
+        <div class="ct">על המחשב</div>
+        <div class="cd">הכי מהיר — אבל שני agents על אותם קבצים יכולים להתנגש.</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">WORKTREE</div>
+        <div class="ct">עותק מבודד</div>
+        <div class="cd">כמו branch על הדיסק. 10 agents במקביל — <strong>אפס התנגשויות</strong>. בסוף: כפתור "move to local" או PR.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">CLOUD</div>
+        <div class="ct">בענן</div>
+        <div class="cd">סביבה מבודדת שרצה גם כשהמחשב סגור. מצלמת screenshots ואפילו וידאו של הבדיקות.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="Design Mode">
+    <div class="eyebrow">החלק שלנו</div>
+    <h1 class="title-sm">Design Mode — <em>מצביעים על אלמנט, מבקשים שינוי.</em></h1>
+    <div class="lede">החלק הכי רלוונטי למעצבים. האפליקציה רצה בדפדפן בתוך Cursor — ובמקום צילום מסך והסבר ארוך:</div>
+    <div class="versus">
+      <div class="card teal">
+        <div class="cn">DESIGN MODE</div>
+        <div class="ct">קליק על האלמנט עצמו</div>
+        <div class="cd">לוחצים על ה-FAQ בעמוד, כותבים "תעשה את הרקע ירוק" — ו-agent יוצא לדרך. בלי צילומי מסך, בלי לתאר איפה זה.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">MULTITASK MODE</div>
+        <div class="ct">מנקודות לרשימת משימות</div>
+        <div class="cd">עוברים על המסך, מסמנים תיקון אחרי תיקון — וכל אחד הופך ל-<strong>sub-agent עצמאי</strong>. לא מחכים שהקודם יסיים.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="Plugins ו-MCP">
+    <div class="eyebrow">מוכר לכם?</div>
+    <h1 class="title-sm">גם ל-Cursor יש <em>Marketplace.</em></h1>
+    <div class="lede">בדיוק כמו הפרק שסיימנו: plugin אחד מתקין <strong>MCP + skills + sub-agents + hooks</strong> ביחד. אפילו Superpowers — אותו plugin שקיים ב-Claude Code — נמצא שם.</div>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><div class="sb"><div class="st">מתקינים מה-Marketplace</div><div class="sd">Clerk, Convex, WorkOS, Superpowers — קליק אחד, בוחרים אם לפרויקט או לכל הפרופיל.</div></div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><div class="st">MCP עם כפתור Connect</div><div class="sd">שרת שדורש הזדהות? לוחצים Connect וזה פותח OAuth — בלי לערוך קבצי config.</div></div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><div class="st">חל גם על ה-cloud agents</div><div class="sd">מה שמתקינים לפרויקט — כל ה-agents שעובדים עליו מקבלים, כולל אלה שבענן.</div></div></div>
+    </div>
+  </section>
+
+  <section data-label="אותה שפה · שני כלים">
+    <div class="eyebrow">השורה התחתונה</div>
+    <h1 class="title-sm">למדתם Claude Code — <em>אתם כבר יודעים Cursor.</em></h1>
+    <div class="lede">הכלים מתחרים, אבל המושגים זהים. כל מה שעברנו היום מתרגם אחד-לאחד:</div>
+    <div class="map-grid">
+      <div class="m"><span class="ma">Skills</span><span class="mb">Skills ✓</span></div>
+      <div class="m"><span class="ma">MCP</span><span class="mb">MCP ✓</span></div>
+      <div class="m"><span class="ma">Plugins</span><span class="mb">Marketplace ✓</span></div>
+      <div class="m"><span class="ma">Plan mode</span><span class="mb">Plan mode ✓</span></div>
+      <div class="m"><span class="ma">Worktrees</span><span class="mb">Worktrees ✓</span></div>
+      <div class="m"><span class="ma">Sub-agents</span><span class="mb">Multitask ✓</span></div>
+    </div>
+    <div class="lede" style="margin-top:26px">ההשקעה שלכם היא לא בכלי — היא <strong>בדרך העבודה</strong>. הכלים יתחלפו; השפה נשארת.</div>
+  </section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

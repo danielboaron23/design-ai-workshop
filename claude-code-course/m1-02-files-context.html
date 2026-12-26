@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Designers · m1-02 · קבצים וקונטקסט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+/* ───────── SLIDE 1 · COVER ───────── */
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.s-cover h1.hero{margin-bottom:48px;font-size:144px;}
+.s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--ink2);font-size:30px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+/* ───────── SLIDE 2 · PARADIGM SHIFT ───────── */
+.s-shift .sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.sh-col{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:48px 44px;display:flex;flex-direction:column;gap:24px;}
+.sh-col.old{border-color:rgba(148,136,255,.3);opacity:.85;}
+.sh-col.new{border-color:rgba(99,85,245,.42);background:linear-gradient(180deg,var(--inkd) 0%,var(--bg2) 80%);}
+.sh-col .sh-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.sh-col.old .sh-h{color:#b8b0ff;}
+.sh-col.new .sh-h{color:var(--ink2);}
+.sh-col .sh-t{font-size:42px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;}
+.sh-col .sh-t em{font-style:normal;}
+.sh-col.old .sh-t em{color:#b8b0ff;}
+.sh-col.new .sh-t em{color:var(--ink2);}
+.sh-col .sh-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.sh-col .sh-d strong{color:var(--w);font-weight:500;}
+.sh-list{display:flex;flex-direction:column;gap:12px;}
+.sh-list li{font-size:23px;line-height:1.4;color:var(--w);display:flex;gap:14px;align-items:flex-start;}
+.sh-list li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:10px;flex-shrink:0;}
+.sh-col.old .sh-list li::before{background:#b8b0ff;opacity:.6;}
+.sh-col.new .sh-list li::before{background:var(--ink2);}
+.sh-list li strong{color:var(--w);font-weight:600;}
+
+/* ───────── SLIDE 3 · HOW CC FINDS FILES ───────── */
+.s-finds .fi-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;flex:1;margin-top:32px;}
+.fi-explain{display:flex;flex-direction:column;gap:22px;padding-top:10px;}
+.fi-explain h3{font-size:44px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;}
+.fi-explain h3 em{font-style:normal;color:var(--ink2);}
+.fi-explain .fi-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.fi-explain .fi-d strong{color:var(--w);font-weight:500;}
+.fi-tools{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+.fi-tool{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;}
+.fi-tool .ft-name{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);}
+.fi-tool .ft-d{font-size:22px;color:var(--w);line-height:1.4;}
+.fi-tool .ft-d strong{color:var(--w);font-weight:600;}
+.fi-terminal{
+  background:#04040a;border:1px solid var(--line);border-radius:18px;
+  padding:32px 36px;font-family:var(--mono);font-size:20px;line-height:1.8;
+  color:#c4c1b8;direction:ltr;text-align:left;overflow:hidden;
+}
+.fi-terminal .user{color:var(--w);font-weight:500;}
+.fi-terminal .tool{color:var(--teal);}
+.fi-terminal .tool-args{color:var(--amber);}
+.fi-terminal .result{color:var(--w2);}
+.fi-terminal .path{color:var(--ink2);}
+.fi-terminal .c{color:#4a4a5e;}
+.fi-terminal .label{color:var(--w3);font-size:16px;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ───────── SLIDE 4 · .claudeignore ───────── */
+.s-ignore .ig-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;}
+.ig-code{
+  background:#04040a;border:1px solid var(--line);border-radius:18px;
+  padding:36px 40px;font-family:var(--mono);font-size:22px;line-height:1.7;
+  color:#c4c1b8;direction:ltr;text-align:left;position:relative;
+}
+.ig-code::before{
+  content:".claudeignore";position:absolute;top:-12px;right:24px;
+  background:var(--coral);color:#1a0a08;padding:4px 12px;border-radius:5px;
+  font-size:18px;font-weight:700;letter-spacing:.08em;
+}
+.ig-code .cat{color:var(--amber);}
+.ig-code .glob{color:var(--coral);font-weight:600;}
+.ig-code .c{color:#4a4a5e;}
+.ig-code .ok{color:var(--teal);}
+.ig-side{display:flex;flex-direction:column;gap:24px;justify-content:center;}
+.ig-side h3{font-size:42px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.ig-side h3 em{font-style:normal;color:var(--coral);}
+.ig-side .ig-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.ig-side .ig-d strong{color:var(--w);font-weight:500;}
+.ig-side .ig-d code{font-family:var(--mono);font-size:24px;background:var(--bg2);padding:3px 10px;border-radius:5px;color:var(--coral);border:1px solid var(--line);}
+.ig-rules{display:flex;flex-direction:column;gap:12px;}
+.ig-rule{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.ig-rule .n{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--coral);}
+.ig-rule .t{font-size:22px;color:var(--w);line-height:1.4;}
+.ig-rule .t strong{color:var(--w);font-weight:600;}
+
+/* ───────── SLIDE 5 · CONTEXT COMPOSITION ───────── */
+.s-compose .cx-viz{margin-top:32px;flex:1;display:flex;flex-direction:column;gap:20px;}
+.cx-bar{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 44px;display:flex;flex-direction:column;gap:20px;}
+.cx-bar .cb-head{display:flex;justify-content:space-between;align-items:baseline;}
+.cx-bar .cb-title{font-size:30px;font-weight:700;color:var(--w);letter-spacing:-.015em;}
+.cx-bar .cb-title em{font-style:normal;color:var(--ink2);}
+.cx-bar .cb-size{font-family:var(--mono);font-size:24px;color:var(--w3);font-weight:500;}
+.cx-bar .cb-track{height:44px;background:var(--bg3);border-radius:10px;overflow:hidden;position:relative;display:flex;}
+.cx-bar .cb-seg{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px;color:var(--w);letter-spacing:.06em;font-weight:500;}
+.cx-bar .cb-seg.cmd{background:rgba(255,193,77,.5);color:#1a1a0a;}
+.cx-bar .cb-seg.files{background:rgba(0,212,160,.5);}
+.cx-bar .cb-seg.conv{background:rgba(99,85,245,.5);}
+.cx-bar .cb-seg.tool{background:rgba(255,152,128,.4);}
+.cx-bar .cb-seg.buffer{background:rgba(255,255,255,.04);color:var(--w3);}
+.cx-legend{display:flex;gap:28px;flex-wrap:wrap;}
+.cx-legend span{font-family:var(--mono);font-size:20px;color:var(--w2);display:flex;align-items:center;gap:10px;}
+.cx-legend .d{width:14px;height:14px;border-radius:3px;}
+.cx-note{font-size:22px;color:var(--w2);line-height:1.5;font-weight:300;}
+.cx-note strong{color:var(--w);font-weight:500;}
+.cx-note code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--ink2);border:1px solid var(--line);}
+
+/* ───────── SLIDE 6 · CONTEXT WINDOW ───────── */
+.s-window .win-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.win-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:22px;}
+.win-card.son{border-color:rgba(0,212,160,.3);}
+.win-card.opus{border-color:rgba(99,85,245,.4);background:linear-gradient(180deg,var(--inkd) 0%,var(--bg2) 80%);}
+.win-card .wn-tag{font-family:var(--mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:6px;align-self:flex-start;}
+.win-card.son .wn-tag{background:rgba(0,212,160,.14);color:var(--teal);}
+.win-card.opus .wn-tag{background:rgba(99,85,245,.22);color:var(--ink2);}
+.win-card .wn-name{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--w);}
+.win-card .wn-size{font-family:var(--mono);font-size:36px;font-weight:600;letter-spacing:-.01em;}
+.win-card.son .wn-size{color:var(--teal);}
+.win-card.opus .wn-size{color:var(--ink2);}
+.win-card .wn-eq{font-family:var(--mono);font-size:22px;color:var(--w3);}
+.win-card .wn-use{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);}
+.win-card .wn-use-h{font-family:var(--mono);font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);}
+.win-card .wn-use li{font-size:22px;color:var(--w);line-height:1.4;display:flex;gap:14px;align-items:flex-start;}
+.win-card .wn-use li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:10px;flex-shrink:0;}
+.win-card.son .wn-use li::before{background:var(--teal);}
+.win-card.opus .wn-use li::before{background:var(--ink2);}
+.win-card .wn-use li strong{color:var(--w);font-weight:600;}
+
+/* ───────── SLIDE 7 · SIGNS ───────── */
+.s-signs .sg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.sign-card{background:var(--bg2);border:1px solid rgba(255,107,80,.3);border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.sign-card .sg-h{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.sign-card .sg-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.sign-card .sg-t{font-size:28px;font-weight:800;color:var(--w);line-height:1.15;letter-spacing:-.015em;}
+.sign-card .sg-ex{background:var(--bg3);border-left:3px solid var(--coral);padding:16px 22px;border-radius:8px;font-family:var(--mono);font-size:21px;color:var(--w2);line-height:1.5;direction:ltr;text-align:left;}
+.sign-card .sg-ex strong{color:var(--w);font-weight:500;}
+.sign-card .sg-what{font-size:21px;color:var(--w2);line-height:1.5;font-weight:300;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+.sign-card .sg-what strong{color:var(--w);font-weight:500;}
+
+/* ───────── SLIDE 8 · SLASH COMMANDS ───────── */
+.s-commands .cmd-main{margin-top:32px;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.cmd-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;position:relative;}
+.cmd-card.compact{border-color:rgba(240,165,0,.35);}
+.cmd-card.resume{border-color:rgba(0,212,160,.35);}
+.cmd-card.clear{border-color:rgba(255,107,80,.3);}
+.cmd-card .cc-cmd{font-family:var(--mono);font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1;}
+.cmd-card.compact .cc-cmd{color:var(--amber);}
+.cmd-card.resume .cc-cmd{color:var(--teal);}
+.cmd-card.clear .cc-cmd{color:var(--coral);}
+.cmd-card .cc-sub{font-size:28px;font-weight:700;line-height:1.2;color:var(--w);letter-spacing:-.01em;}
+.cmd-card .cc-d{font-size:23px;line-height:1.5;color:var(--w2);font-weight:300;}
+.cmd-card .cc-d strong{color:var(--w);font-weight:500;}
+.cmd-card .cc-when{
+  margin-top:auto;padding-top:16px;border-top:1px solid var(--line);
+  font-size:22px;line-height:1.4;color:var(--w);
+}
+.cmd-card .cc-when strong{display:block;font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:500;}
+.cmd-card.compact .cc-when strong{color:var(--amber);}
+.cmd-card.resume .cc-when strong{color:var(--teal);}
+.cmd-card.clear .cc-when strong{color:var(--coral);}
+
+/* ───────── SLIDE 9 · DEMO ───────── */
+.s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.s-demo-step h1.title-sm{margin-bottom:28px;}
+.s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--ink2);border:1px solid var(--line);}
+.demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.dt-msg{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:flex-start;}
+.dt-msg .dt-num{font-family:var(--mono);font-size:20px;color:var(--w3);padding-top:12px;letter-spacing:.06em;}
+.dt-msg .dt-bubble{padding:14px 20px;border-radius:10px;font-size:21px;line-height:1.4;color:var(--w);background:var(--bg3);border:1px solid var(--line);}
+.dt-msg.warn .dt-bubble{background:rgba(240,165,0,.1);border-color:rgba(240,165,0,.3);}
+.dt-msg.warn .dt-num{color:var(--amber);}
+.dt-msg.fix .dt-bubble{background:rgba(0,212,160,.1);border-color:rgba(0,212,160,.3);}
+.dt-msg.fix .dt-num{color:var(--teal);}
+.dt-msg .dt-bubble strong{color:var(--w);font-weight:600;}
+.dt-msg .dt-bubble code{font-family:var(--mono);font-size:19px;background:rgba(255,255,255,.04);padding:2px 8px;border-radius:4px;color:var(--ink2);border:1px solid var(--line);}
+.demo-side{display:flex;flex-direction:column;gap:20px;}
+.demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.demo-time strong{color:var(--teal);}
+
+/* ───────── SLIDE 10 · @ REFERENCES ───────── */
+.s-refs .refs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.ref-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;}
+.ref-card.a{border-color:rgba(99,85,245,.3);}
+.ref-card.b{border-color:rgba(0,212,160,.3);}
+.ref-card.c{border-color:rgba(240,165,0,.3);}
+.ref-card.d{border-color:rgba(148,136,255,.32);}
+.ref-card .rf-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;}
+.ref-card.a .rf-n{color:var(--ink2);}
+.ref-card.b .rf-n{color:var(--teal);}
+.ref-card.c .rf-n{color:var(--amber);}
+.ref-card.d .rf-n{color:#b8b0ff;}
+.ref-card .rf-t{font-size:28px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.015em;}
+.ref-card .rf-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.ref-card .rf-d strong{color:var(--w);font-weight:500;}
+.ref-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:16px 22px;font-family:var(--mono);font-size:20px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.ref-code .at{color:var(--teal);font-weight:600;}
+.ref-code .path{color:var(--ink2);}
+.ref-code .glob{color:var(--amber);}
+.ref-code .c{color:#4a4a5e;}
+
+/* ───────── SLIDE 11 · GOTCHAS ───────── */
+.s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:18px;}
+.gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.gt-card .gt-bad{font-size:25px;line-height:1.4;color:var(--w);font-weight:500;}
+.gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+/* ───────── SLIDE 12 · CHEATSHEET ───────── */
+.s-cheat .cs-banner{margin-top:16px;padding:20px 28px;background:var(--inkd);border:1px solid rgba(99,85,245,.3);border-radius:12px;display:flex;gap:20px;align-items:center;font-size:24px;color:var(--w);margin-bottom:24px;}
+.s-cheat .cs-banner .k{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.s-cheat .cs-banner strong{color:var(--w);font-weight:600;}
+.s-cheat .cheat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;}
+.cheat-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;}
+.cheat-card .cc-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;}
+.cheat-card .cc-h .ic{font-size:24px;}
+.cheat-rule{font-size:22px;line-height:1.4;color:var(--w);display:flex;gap:12px;align-items:flex-start;}
+.cheat-rule::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink2);margin-top:10px;flex-shrink:0;}
+.cheat-rule code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 7px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.cheat-rule strong{color:var(--w);font-weight:600;}
+.cheat-card.warn{border-color:rgba(255,107,80,.25);}
+.cheat-card.warn .cc-h{color:var(--coral);}
+.cheat-card.warn .cheat-rule::before{background:var(--coral);}
+.cheat-card.good{border-color:rgba(0,212,160,.28);}
+.cheat-card.good .cc-h{color:var(--teal);}
+.cheat-card.good .cheat-rule::before{background:var(--teal);}
+
+/* ───────── SLIDE 13 · CLOSING ───────── */
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.s-close .cl-next .cn-body{text-align:right;flex:1;}
+.s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ══ 1 · COVER ══ -->
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Code for Designers</span></div>
+  <div class="stamp">Module 1 · 3 במאי 2026</div>
+  <div class="lesson-tag">שיעור 02 · מודול 1</div>
+
+  <h1 class="hero">
+    קבצים,<br>
+    <em>קונטקסט, Sessions.</em>
+  </h1>
+
+  <div class="cover-lede">
+    ב-Claude Code לא <strong>מעלים</strong> קבצים&nbsp;— הוא <strong>רואה</strong> אותם. איך לנצל את זה, ואיך לא ליפול לתוך <code>/compact</code>.
+  </div>
+
+  <div class="meta">
+    <span data-presenter-name>דניאל בוארון</span>
+    <span>02 / 13 · ~30 דק'</span>
+  </div>
+</section>
+
+<!-- ══ 2 · PARADIGM SHIFT ══ -->
+<section data-label="השינוי" class="s-shift">
+  <div class="kicker">הפתיחה · שינוי תפיסה</div>
+  <h1 class="title-sm">ב-Claude.ai <em>מעלים.</em> ב-Claude Code <em>נגישים.</em></h1>
+
+  <div class="sh-grid">
+    <div class="sh-col old">
+      <div class="sh-h">Claude.ai · הצ׳אט</div>
+      <div class="sh-t">קובץ = <em>upload חד-פעמי</em></div>
+      <div class="sh-d">גוררים PDF → Claude קורא → סוגרים את הצ׳אט → הקובץ נעלם. כל שיחה חדשה מתחילה מאפס.</div>
+      <ul class="sh-list">
+        <li>גבול 30MB לשיחה, 20 קבצים</li>
+        <li>העתקה ל-<strong>Knowledge</strong> לשימוש חוזר</li>
+        <li>Claude לא יודע מה יש עוד בחוץ</li>
+        <li>קובץ ב-chat ≠ קובץ ב-Project</li>
+      </ul>
+    </div>
+
+    <div class="sh-col new">
+      <div class="sh-h">Claude Code · הסוכן</div>
+      <div class="sh-t">קובץ = <em>חלק מהפרויקט</em></div>
+      <div class="sh-d">Claude רואה את כל התיקייה. בוחר לבד מה לקרוא, מתי, וכמה. עורך קבצים במקום — לא מדפיס אותם.</div>
+      <ul class="sh-list">
+        <li>גישה מלאה לכל מה שבתיקייה</li>
+        <li><strong>Glob/Grep/Read/Edit/Write</strong> כ-tools</li>
+        <li>לא קרא הכל — בחר חכם מה רלוונטי</li>
+        <li>קבצים גדולים? קורא בחלקים</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3 · HOW CC FINDS FILES ══ -->
+<section data-label="איך-מוצא-קבצים" class="s-finds">
+  <div class="kicker">01 / Claude לא קורא הכל</div>
+  <h1 class="title-sm">הוא <em>מחפש</em>, רק אחר כך קורא.</h1>
+
+  <div class="fi-layout">
+    <div class="fi-explain">
+      <h3>Tools חכמים <em>מזניחים רעש.</em></h3>
+      <div class="fi-d">
+        תיקייה עם 5,000 קבצים? Claude <strong>לא טוען הכל</strong> — הוא משתמש בכלים לחיפוש ממוקד. רק מה שמצא רלוונטי נכנס לקונטקסט.
+      </div>
+
+      <div class="fi-tools">
+        <div class="fi-tool">
+          <div class="ft-name">Glob</div>
+          <div class="ft-d">מוצא <strong>קבצים לפי pattern</strong> — "כל ה-*.tsx ב-components"</div>
+        </div>
+        <div class="fi-tool">
+          <div class="ft-name">Grep</div>
+          <div class="ft-d">מחפש <strong>טקסט בתוך קבצים</strong> — "איפה מופיע #6355F5"</div>
+        </div>
+        <div class="fi-tool">
+          <div class="ft-name">Read</div>
+          <div class="ft-d">קורא <strong>קובץ ספציפי</strong> — עם offset/limit לקבצים גדולים</div>
+        </div>
+        <div class="fi-tool">
+          <div class="ft-name">LS</div>
+          <div class="ft-d">מסתכל על <strong>תיקייה</strong> — מה יש, בלי לקרוא תוכן</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi-terminal"><span class="label">// YOU</span>
+<span class="user">איפה בקוד משתמשים בצבע הישן #6355F5?</span>
+
+<span class="label">// CLAUDE CODE</span>
+<span class="c">Let me search the codebase...</span>
+
+<span class="tool">Grep</span> <span class="tool-args">pattern="#6355F5"</span>
+       <span class="tool-args">include="*.{tsx,css,json}"</span>
+<span class="result">→ found 3 matches:</span>
+  <span class="path">components/button.tsx:12</span>
+  <span class="path">components/card.tsx:34</span>
+  <span class="path">brand/colors.json:8</span>
+
+<span class="tool">Read</span> <span class="tool-args">components/button.tsx</span>
+       <span class="tool-args">offset=10, limit=20</span>
+
+<span class="c">Context used: 3 files · ~400 tokens</span>
+<span class="c">(not 5000 lines · ~120K tokens)</span></div>
+  </div>
+</section>
+
+<!-- ══ 4 · .claudeignore ══ -->
+<section data-label=".claudeignore" class="s-ignore">
+  <div class="kicker">02 / .claudeignore · הסנן</div>
+  <h1 class="title-sm">מסננים מה ש<em>לא מעניין.</em></h1>
+
+  <div class="ig-layout">
+    <div class="ig-code"><span class="c"># Dependencies</span>
+<span class="glob">node_modules/</span>
+<span class="glob">vendor/</span>
+<span class="glob">.pnp.*</span>
+
+<span class="c"># Build output</span>
+<span class="glob">dist/</span>
+<span class="glob">build/</span>
+<span class="glob">.next/</span>
+<span class="glob">out/</span>
+
+<span class="c"># Logs &amp; temp</span>
+<span class="glob">*.log</span>
+<span class="glob">.DS_Store</span>
+<span class="glob">tmp/</span>
+
+<span class="c"># Large assets</span>
+<span class="glob">*.psd</span>
+<span class="glob">*.ai</span>
+<span class="glob">assets/raw/**</span>
+
+<span class="c"># Secrets (never!)</span>
+<span class="glob">.env*</span>
+<span class="glob">secrets/</span>
+
+<span class="c"># Keep everything else</span>
+<span class="ok">!CLAUDE.md</span></div>
+
+    <div class="ig-side">
+      <h3>בלי <code>.claudeignore</code>, <em>הכל רעש.</em></h3>
+      <div class="ig-d">
+        כמו <code>.gitignore</code> — קובץ בשורש הפרויקט שאומר ל-Claude <strong>מה להתעלם ממנו.</strong> בלעדיו, הוא מחפש גם ב-node_modules ומתעכב.
+      </div>
+
+      <div class="ig-rules">
+        <div class="ig-rule">
+          <div class="n">01</div>
+          <div class="t"><strong>Deps:</strong> node_modules, vendor, .pnp</div>
+        </div>
+        <div class="ig-rule">
+          <div class="n">02</div>
+          <div class="t"><strong>Build:</strong> dist, build, .next, out</div>
+        </div>
+        <div class="ig-rule">
+          <div class="n">03</div>
+          <div class="t"><strong>Assets כבדים:</strong> .psd, .ai, גלמיים</div>
+        </div>
+        <div class="ig-rule">
+          <div class="n">04</div>
+          <div class="t"><strong>תמיד:</strong> .env · secrets — לעולם לא!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5 · CONTEXT COMPOSITION ══ -->
+<section data-label="קונטקסט" class="s-compose">
+  <div class="kicker">03 / מה יש בקונטקסט</div>
+  <h1 class="title-sm">Claude מחזיק בראש <em>ארבעה דברים.</em></h1>
+  <div class="lede" style="max-width:1500px;">
+    כל session ב-Claude Code בנוי מ-4 שכבות. <strong>הבנת החלוקה</strong> עוזרת לדעת מתי להפנות את הקונטקסט.
+  </div>
+
+  <div class="cx-viz">
+    <div class="cx-bar">
+      <div class="cb-head">
+        <div class="cb-title">Session טיפוסי · <em>שעה של עבודה</em></div>
+        <div class="cb-size">~50K tokens מ-200K</div>
+      </div>
+      <div class="cb-track">
+        <div class="cb-seg cmd" style="width:5%">CLAUDE.md</div>
+        <div class="cb-seg files" style="width:22%">Files read</div>
+        <div class="cb-seg conv" style="width:25%">Chat history</div>
+        <div class="cb-seg tool" style="width:8%">Tool calls</div>
+        <div class="cb-seg buffer" style="width:40%">Free · 40%</div>
+      </div>
+      <div class="cx-legend">
+        <span><span class="d" style="background:rgba(255,193,77,.6);"></span>CLAUDE.md (פעיל תמיד)</span>
+        <span><span class="d" style="background:rgba(0,212,160,.6);"></span>Files Claude קרא</span>
+        <span><span class="d" style="background:rgba(99,85,245,.6);"></span>היסטוריית שיחה</span>
+        <span><span class="d" style="background:rgba(255,152,128,.5);"></span>Tool calls + results</span>
+        <span><span class="d" style="background:rgba(255,255,255,.12);"></span>Free buffer</span>
+      </div>
+      <div class="cx-note">
+        <strong>מה שאפשר לעשות:</strong> להוציא דברים ידנית עם <code>/compact</code>, לפנות את Chat history. מה ש-<strong>לא</strong> זז: CLAUDE.md — תמיד שם.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6 · CONTEXT WINDOW ══ -->
+<section data-label="חלון" class="s-window">
+  <div class="kicker">04 / גודל החלון</div>
+  <h1 class="title-sm">Sonnet 200K. <em>Opus 1M (beta).</em></h1>
+
+  <div class="win-grid">
+    <div class="win-card son">
+      <span class="wn-tag">Default · ברירת מחדל</span>
+      <div class="wn-name">Sonnet 4.6</div>
+      <div class="wn-size">200,000 tokens</div>
+      <div class="wn-eq">≈ 500 עמ׳ של קוד · ~50K שורות</div>
+      <div class="wn-use">
+        <div class="wn-use-h">מתי מספיק</div>
+        <li><strong>80% מהמקרים</strong> — עבודה יום-יומית</li>
+        <li>Feature חדש על 10-30 קבצים</li>
+        <li>Design system audit + refactor</li>
+        <li>מהיר יותר, זול יותר</li>
+      </div>
+    </div>
+
+    <div class="win-card opus">
+      <span class="wn-tag">Opus 4.6 · 1M Mode</span>
+      <div class="wn-name">Opus · Long context</div>
+      <div class="wn-size">1,000,000 tokens</div>
+      <div class="wn-eq">≈ 2,500 עמ׳ · ~250K שורות קוד</div>
+      <div class="wn-use">
+        <div class="wn-use-h">מתי כדאי לעבור</div>
+        <li><strong>Codebase שלם</strong> ב-head אחד</li>
+        <li>Refactor חוצה-מונורפו</li>
+        <li>Migration מרובת-שלבים</li>
+        <li>מחקר ארוך שחוצה כל הקוד</li>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7 · SIGNS ══ -->
+<section data-label="סימנים" class="s-signs">
+  <div class="kicker">05 / איך יודעים שהקונטקסט מלא</div>
+  <h1 class="title-sm">ארבעה סימנים. <em>תזהו אותם מהר.</em></h1>
+
+  <div class="sg-grid">
+    <div class="sign-card">
+      <div class="sg-h">
+        <div class="sg-n">01</div>
+        <div class="sg-t">"I need to re-read this file"</div>
+      </div>
+      <div class="sg-ex"><strong>Claude:</strong> "Let me re-read <span style="color:var(--ink2);">button.tsx</span> to check..."</div>
+      <div class="sg-what"><strong>המשמעות:</strong> הוא כבר קרא את הקובץ אבל <strong>יצא מהחלון.</strong> הוא משחזר.</div>
+    </div>
+
+    <div class="sign-card">
+      <div class="sg-h">
+        <div class="sg-n">02</div>
+        <div class="sg-t">מתחיל לשכוח כללים</div>
+      </div>
+      <div class="sg-ex"><strong>Claude:</strong> מוסיף inline styles למרות ש-CLAUDE.md אוסר...</div>
+      <div class="sg-what"><strong>המשמעות:</strong> CLAUDE.md עדיין בהתחלה, אבל <strong>נשבר</strong> ע"י tokens מאוחרים.</div>
+    </div>
+
+    <div class="sign-card">
+      <div class="sg-h">
+        <div class="sg-n">03</div>
+        <div class="sg-t">auto-compact alert</div>
+      </div>
+      <div class="sg-ex"><strong>System:</strong> "Approaching context limit. Run /compact to continue."</div>
+      <div class="sg-what"><strong>המשמעות:</strong> שקופית זהב — <strong>אל תתעלמו.</strong> compact לפני שהשיחה מתחילה להיכשל.</div>
+    </div>
+
+    <div class="sign-card">
+      <div class="sg-h">
+        <div class="sg-n">04</div>
+        <div class="sg-t">תשובות כלליות פתאום</div>
+      </div>
+      <div class="sg-ex"><strong>Claude:</strong> "בדרך כלל בפרויקטים כאלה..."</div>
+      <div class="sg-what"><strong>המשמעות:</strong> פספס את הספציפי של הפרויקט שלכם — חוזר לתבניות גנריות.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8 · SLASH COMMANDS ══ -->
+<section data-label="slash-commands" class="s-commands">
+  <div class="kicker">06 / שלוש פקודות · שליטה מלאה</div>
+  <h1 class="title-sm"><em>/compact</em> · <em>/resume</em> · <em>/clear</em>.</h1>
+
+  <div class="cmd-main">
+    <div class="cmd-card compact">
+      <div class="cc-cmd">/compact</div>
+      <div class="cc-sub">דוחסים את השיחה</div>
+      <div class="cc-d">Claude <strong>מסכם את הקונטקסט הנוכחי</strong> (יעד/החלטות/קבצים שנקראו) ומפנה 70-80% מהחלון. מאבדים פרטים קטנים, שומרים את הראש.</div>
+      <div class="cc-when">
+        <strong>מתי</strong>
+        כשרואים סימנים של "re-reading" או לפני שמוסיפים תת-משימה גדולה.
+      </div>
+    </div>
+
+    <div class="cmd-card resume">
+      <div class="cc-cmd">/resume</div>
+      <div class="cc-sub">חוזרים ל-session קודם</div>
+      <div class="cc-d">בוחרים מרשימה של sessions ישנים, Claude <strong>טוען את הסיכום וההיסטוריה.</strong> ממשיך בדיוק מאיפה שעצרתם — גם מחר, גם ביום שישי הבא.</div>
+      <div class="cc-when">
+        <strong>מתי</strong>
+        חוזרים אחרי הפסקה (שעה+) לאותה משימה. ממזער "איפה היינו?"
+      </div>
+    </div>
+
+    <div class="cmd-card clear">
+      <div class="cc-cmd">/clear</div>
+      <div class="cc-sub">מתחילים נקי</div>
+      <div class="cc-d">מוחק את השיחה הנוכחית <strong>לחלוטין.</strong> CLAUDE.md נשאר. מומלץ כשעוברים למשימה שונה לגמרי באותו פרויקט — לא כדי לתקן טעות.</div>
+      <div class="cc-when">
+        <strong>מתי</strong>
+        עוברים מ-"audit components" ל-"כתוב brief חדש" — שתי משימות שונות.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9 · DEMO ══ -->
+<section data-label="דמו" class="s-demo-step">
+  <div class="demo-kicker">
+    <span class="demo-badge">DEMO</span>
+    <span class="demo-num">Session management · ~5 דקות</span>
+  </div>
+  <h1 class="title-sm">Session של שעה — <em>ואיך לא ליפול.</em></h1>
+
+  <div class="demo-setup">
+    <span class="s-k">Setup</span>
+    <span class="s-t">Session פתוח של <strong>50 דקות עבודה</strong> על <code>design-system</code>. קראנו 12 קבצים, ערכנו 3, השיחה התחילה להזות.</span>
+  </div>
+
+  <div class="demo-flow">
+    <div class="demo-steps">
+      <div class="ds-head">Timeline של ה-session</div>
+      <div class="dt-msg">
+        <div class="dt-num">00:00</div>
+        <div class="dt-bubble">מתחילים: <strong>"audit all components against brand"</strong> → Claude קורא 12 קבצים</div>
+      </div>
+      <div class="dt-msg">
+        <div class="dt-num">00:30</div>
+        <div class="dt-bubble">תיקוני Edit · 15 הודעות של איטרציה על button.tsx · קבצים גדלים בקונטקסט</div>
+      </div>
+      <div class="dt-msg warn">
+        <div class="dt-num">00:48</div>
+        <div class="dt-bubble">⚠ Claude: <em>"Let me re-read card.tsx..."</em> → סימן שהקובץ יצא מהחלון</div>
+      </div>
+      <div class="dt-msg warn">
+        <div class="dt-num">00:52</div>
+        <div class="dt-bubble">⚠ System alert: <code>Approaching context limit</code></div>
+      </div>
+      <div class="dt-msg fix">
+        <div class="dt-num">00:53</div>
+        <div class="dt-bubble">אתם: <code>/compact</code> → Claude מסכם: <em>"Working on design-system audit, fixed button/card, remaining: input.tsx"</em></div>
+      </div>
+      <div class="dt-msg fix">
+        <div class="dt-num">00:55</div>
+        <div class="dt-bubble">ממשיכים עם 70% free context. <strong>"Now fix input.tsx"</strong> → עובד חלק, לא מאבד פוקוס.</div>
+      </div>
+    </div>
+
+    <div class="demo-side">
+      <div class="demo-goal">
+        <div class="dg-h">המטרה להראות</div>
+        <div class="dg-t">למנות בפועל את הסימן, להפעיל /compact, להמשיך חלק.</div>
+        <div class="dg-d">הדגש: <strong>לא מוותרים על ה-session.</strong> compact שומר התקדמות, חוסך 10 דקות של setup.</div>
+      </div>
+      <div class="demo-fallback">
+        <div class="df-h">Fallback</div>
+        <div class="df-t">אם אין session מתאים באוויר — fallback ל-screenshot של alert + /compact output. <strong>מסבירים את ה-flow</strong> על screenshot.</div>
+        <div class="demo-time">
+          <span>⏱</span>
+          <span><strong>5 דקות</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 · @ REFERENCES ══ -->
+<section data-label="references" class="s-refs">
+  <div class="kicker">07 / איך להפנות לקובץ בפרומפט</div>
+  <h1 class="title-sm">ארבעה פטרנים. <em>ל-4 מצבים.</em></h1>
+
+  <div class="refs-grid">
+    <div class="ref-card a">
+      <div class="rf-n">01 · FILE PATH</div>
+      <div class="rf-t">נתיב יחסי ישיר</div>
+      <div class="rf-d">כי שאתם יודעים בדיוק על איזה קובץ. Claude פותח אותו מייד, <strong>בלי חיפוש.</strong></div>
+      <div class="ref-code"><span class="c"># ✓ ספציפי</span>
+<span class="path">components/button.tsx</span>
+
+<span class="c"># השימוש:</span>
+<span class="at">"בדוק</span> <span class="path">components/</span>
+<span class="path">button.tsx</span> <span class="at">וסכם props"</span></div>
+    </div>
+
+    <div class="ref-card b">
+      <div class="rf-n">02 · @ MENTIONS</div>
+      <div class="rf-t">הפניית syntax מיוחדת</div>
+      <div class="rf-d">ב-claude.ai/code — הקלדת <strong><code>@</code></strong> פותחת רשימת קבצים לבחירה. fuzzy match מהיר.</div>
+      <div class="ref-code"><span class="c"># ב-chat:</span>
+<span class="at">@button</span> <span class="c">→ בחירה</span>
+<span class="at">"השווה</span> <span class="at">@button.tsx</span>
+<span class="at">ו-</span><span class="at">@card.tsx</span>
+<span class="at">ברמת הפרופס"</span></div>
+    </div>
+
+    <div class="ref-card c">
+      <div class="rf-n">03 · GLOB PATTERN</div>
+      <div class="rf-t">כמה קבצים בבת אחת</div>
+      <div class="rf-d">משתמשים בגלובס סטנדרטיים. <strong>Claude יבחר אילו לקרוא</strong> מתוך ה-match.</div>
+      <div class="ref-code"><span class="c"># Pattern matching:</span>
+<span class="glob">components/**/*.tsx</span>
+<span class="glob">briefs/*.md</span>
+<span class="glob">brand/*.{json,md}</span>
+
+<span class="c"># השימוש:</span>
+<span class="at">"review</span> <span class="glob">components/**/*</span><span class="at">"</span></div>
+    </div>
+
+    <div class="ref-card d">
+      <div class="rf-n">04 · DIRECTORY</div>
+      <div class="rf-t">הפנייה לתיקייה שלמה</div>
+      <div class="rf-d">כשרוצים overview של תיקייה — Claude משתמש ב-<strong>LS + Grep</strong> כדי להבין מה יש.</div>
+      <div class="ref-code"><span class="c"># תיקייה:</span>
+<span class="path">components/</span>
+<span class="path">briefs/</span>
+
+<span class="c"># השימוש:</span>
+<span class="at">"מה יש ב-</span><span class="path">briefs/</span><span class="at">?</span>
+<span class="at">תן לי סיכום קצר"</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11 · GOTCHAS ══ -->
+<section data-label="gotchas" class="s-gotchas">
+  <div class="kicker">08 / טעויות נפוצות</div>
+  <h1 class="title-sm">ארבעה בורות. <em>שהכי קל ליפול בהם.</em></h1>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">אין .claudeignore</div>
+      </div>
+      <div class="gt-bad">פרויקט Node עם node_modules של 300MB. Claude מחפש שם טקסט — וה-session איטי ומגמגם.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">יוצרים <code>.claudeignore</code> <strong>לפני</strong> הפרומפט הראשון. מעתיקים מה-cheatsheet.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">מתעלמים מ-auto-compact alert</div>
+      </div>
+      <div class="gt-bad">רואים "Approaching context limit" ומגיבים ב"ok" ובממשיכים. אחרי 3 הודעות Claude משכתב דברים שכבר נעשו.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">רואים alert? <code>/compact</code> <strong>מייד.</strong> חוסך זמן של תיקוני הזיות.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">מעתיקים קוד גדול לתוך chat</div>
+      </div>
+      <div class="gt-bad">מעתיקים 300 שורות של קובץ ל-chat במקום להפנות לנתיב. הקונטקסט מתפוצץ פי-3 מהצריך.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">תמיד משתמשים ב-<code>@file</code> או <strong>file path.</strong> הקובץ כבר שם — אל תכפילו אותו.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">/clear במקום /compact</div>
+      </div>
+      <div class="gt-bad">רואים שהקונטקסט מלא → <code>/clear</code> → איבדתם את כל ההחלטות מהשעה האחרונה.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>compact = דחיסה</strong> (שומר סיכום). <strong>clear = מחיקה</strong> (איבוד הכל). אל תתבלבלו.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12 · CHEATSHEET ══ -->
+<section data-label="cheatsheet" class="s-cheat">
+  <div class="kicker">09 / Cheatsheet</div>
+  <h1 class="title-sm">כל השיעור <em>בעמוד אחד.</em></h1>
+
+  <div class="cs-banner">
+    <span class="k">להורדה</span>
+    <span>⌘P → Save as PDF. <strong>Reference למסך השני</strong> כשעובדים ב-Claude Code.</span>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cc-h"><span class="ic">📁</span><span>קבצים</span></div>
+      <div class="cheat-rule"><span>Claude משתמש ב-<code>Glob / Grep / Read</code></span></div>
+      <div class="cheat-rule"><span><code>.claudeignore</code> חובה · node_modules, dist, .env</span></div>
+      <div class="cheat-rule"><span>הפנייה: <code>@file</code> · path יחסי · glob</span></div>
+      <div class="cheat-rule"><span>קובץ ענק? קורא ב-chunks אוטומטית</span></div>
+      <div class="cheat-rule"><span>Write/Edit <strong>בפועל</strong> משנה קבצים</span></div>
+    </div>
+
+    <div class="cheat-card good">
+      <div class="cc-h"><span class="ic">✓</span><span>שליטה בקונטקסט</span></div>
+      <div class="cheat-rule"><span>Sonnet 4.6 = <strong>200K</strong> (ברירת מחדל)</span></div>
+      <div class="cheat-rule"><span>Opus 4.6 = <strong>1M</strong> (codebases גדולים)</span></div>
+      <div class="cheat-rule"><span>CLAUDE.md תמיד בקונטקסט</span></div>
+      <div class="cheat-rule"><span>רק <strong>files שקרא</strong> + chat נספרים</span></div>
+      <div class="cheat-rule"><span>Free buffer צריך להישאר 20%+</span></div>
+    </div>
+
+    <div class="cheat-card warn">
+      <div class="cc-h"><span class="ic">⚠</span><span>פקודות וסימנים</span></div>
+      <div class="cheat-rule"><span><code>/compact</code> → דוחס, שומר סיכום</span></div>
+      <div class="cheat-rule"><span><code>/resume</code> → חוזר ל-session קודם</span></div>
+      <div class="cheat-rule"><span><code>/clear</code> → מוחק, <strong>זהירות</strong></span></div>
+      <div class="cheat-rule"><span>סימני מלא: "re-read", alert, generic</span></div>
+      <div class="cheat-rule"><span>Alert → <strong>compact מייד</strong>, לא אח"כ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 13 · CLOSING ══ -->
+<section data-label="סיום" class="s-close">
+  <h1>קונטקסט זה <em>שליטה.</em></h1>
+  <div class="cl-lede">
+    עכשיו Claude Code רואה את הפרויקט, ויודעים לשמר את הזרימה לכל יום העבודה. <strong style="color:var(--w);font-weight:500;">השיעור הבא:</strong> איך כותבים פרומפטים שמוציאים את המיטב.
+  </div>
+
+  <div class="cl-next">
+    <div class="cn-arrow">→</div>
+    <div class="cn-body">
+      <div class="cn-k">שיעור 03 · הבא בתור</div>
+      <div class="cn-t">ניסוח פרומפטים יעיל</div>
+      <div class="cn-d">R·T·C·F הנוסחה · Few-shot · XML tags · Extended Thinking. איך להוציא מ-Claude Code תוצרים שעובדים מהפעם הראשונה.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<!-- ══════════ TWEAKS PANEL ══════════ -->
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span><span style="color:#5a5a6e;">m1-02 · Files & Context</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option><option value="ink">Deep Ink</option><option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"indigo","background":"dark","showKickers":true,"presenterName":"דניאל בוארון"}/*EDITMODE-END*/;
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+  function sync(){ accentSel.value = state.accent; bgSel.value = state.background; kickersEl.checked = state.showKickers; nameEl.value = state.presenterName; }
+  function persist(edits){ try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){} }
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+  sync(); apply();
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+</body>
+</html>
