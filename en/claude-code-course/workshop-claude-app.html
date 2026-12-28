@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · Claude Code desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="../../claude-code-course/deck-stage.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Claude Code desktop — chapter deck
+   Tokens + kicker/title/lede come from deck-style.css.
+   Motion: one clock-based timeline engine (bottom of file).
+   Any element with data-at="ms" inside a [data-play] root gets .on
+   at that time; data-type="text" types itself; data-root="cls" adds
+   a class to the root (for choreographed CSS transitions).
+   ═══════════════════════════════════════════════════════════ */
+.lede{max-width:1500px;}
+section .kicker{margin-bottom:26px;}
+section h1.title-sm{margin-bottom:22px;}
+.c-ink{color:var(--ink2);} .c-teal{color:var(--teal);} .c-amber{color:var(--amber);} .c-coral{color:var(--coral);}
+code.k,.k{font-family:var(--mono);background:var(--bg3);border:1px solid var(--line);padding:2px 10px;border-radius:6px;color:var(--teal);font-size:.84em;direction:ltr;display:inline-block;}
+.note{margin-top:20px;font-size:20px;color:var(--w3);font-weight:300;line-height:1.45;}
+.note code{font-family:var(--mono);font-size:18px;color:var(--w2);}
+.note strong{color:var(--w2);font-weight:500;}
+.kb{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;}
+.replay{font-family:var(--mono);font-size:14px;color:var(--w3);letter-spacing:.08em;}
+[data-play]{cursor:pointer;}
+
+/* ───── motion primitives ───── */
+[data-at]{transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.fx-up[data-at]:not(.on){opacity:0;transform:translateY(14px);}
+.fx-in[data-at]:not(.on){opacity:0;}
+.fx-pop[data-at]:not(.on){opacity:0;transform:scale(.6);}
+.fx-left[data-at]:not(.on){opacity:0;transform:translateX(-22px);}
+.fx-right[data-at]:not(.on){opacity:0;transform:translateX(22px);}
+.typing::after{content:"";display:inline-block;width:.5em;height:1em;margin-inline-start:2px;vertical-align:-.12em;background:currentColor;animation:blink .9s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+@media (prefers-reduced-motion: reduce){ [data-at]{transition:none !important;} }
+
+/* ───── opener ───── */
+.opener{align-items:center;text-align:center;padding-top:84px;}
+.opener .ok2{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:16px;margin-bottom:34px;}
+.opener .ok2::before{content:"";width:56px;height:2px;background:var(--ink);}
+.opener h1{font-size:118px;font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--w);}
+.opener h1 em{font-style:normal;color:var(--ink2);}
+.opener .q{margin-top:26px;font-size:32px;color:var(--w2);font-weight:300;line-height:1.4;}
+.opener .q strong{color:var(--w);font-weight:500;}
+
+/* ───── mini app window (LTR, like the real app) ───── */
+.win{direction:ltr;text-align:left;background:#121214;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03) inset;display:flex;flex-direction:column;}
+.win .bar{height:40px;flex:0 0 40px;background:#1b1b1f;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px;}
+.win .bar i{width:12px;height:12px;border-radius:50%;display:block;}
+.win .bar .r{background:#ff5f56;} .win .bar .y{background:#ffbd2e;} .win .bar .g{background:#27c93f;}
+.win .bar .t{font-family:var(--mono);font-size:14px;color:var(--w3);margin-left:14px;letter-spacing:.04em;}
+.win .panes{flex:1;display:flex;min-height:0;}
+.pane{position:relative;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;}
+.pane:last-child{border-right:none;}
+.pane .ph{height:34px;flex:0 0 34px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;font-family:var(--mono);font-size:13px;color:var(--w3);}
+.pane .ph b{color:var(--w2);font-weight:500;}
+.pane .pb{flex:1;position:relative;overflow:hidden;}
+.tag{position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);}
+.tag::before{content:"";position:absolute;left:50%;top:-18px;width:1px;height:12px;background:var(--line2);}
+
+/* chat bits */
+.bub{margin:12px 14px 0;padding:10px 12px;border-radius:10px;background:#1d1d23;font-size:13px;line-height:1.45;color:#c9c7c0;font-family:-apple-system,system-ui,sans-serif;}
+.bub.me{background:#2a2752;color:#e6e3ff;margin-left:40px;}
+.sk{height:8px;border-radius:4px;background:#2a2a33;margin:7px 0;}
+.composer{position:absolute;left:12px;right:12px;bottom:12px;border:1px solid #33333d;background:#18181d;border-radius:12px;padding:10px 12px;font-family:-apple-system,system-ui,sans-serif;font-size:13px;color:#777;}
+.composer .meta{margin-top:7px;display:flex;gap:10px;font-size:11px;color:#8a8a96;}
+.composer .meta b{color:#c9c7c0;font-weight:500;}
+
+/* preview bits */
+.dash{position:absolute;inset:14px;display:grid;grid-template-rows:auto 1fr;gap:12px;}
+.dash .hd{display:flex;gap:8px;align-items:center;}
+.dash .hd .s{flex:0 0 120px;height:20px;border-radius:6px;background:#22222b;}
+.dash .card{border:1px solid #2a2a33;border-radius:10px;padding:12px;display:flex;align-items:flex-end;gap:7px;}
+.dash .card span{flex:1;border-radius:3px 3px 0 0;background:#3b82f6;transform-origin:bottom;transition:transform .9s cubic-bezier(.22,1,.36,1);}
+.dash .card span:nth-child(even){background:#93c5fd;}
+.grow:not(.on) span{transform:scaleY(.08);}
+
+/* phone */
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:300px;border-radius:30px;border:5px solid #2c2c33;background:#0d1020;overflow:hidden;}
+.phone .st{height:22px;}
+.phone .row{height:14px;margin:8px 12px;border-radius:4px;background:#1f2540;}
+.phone .row.big{height:70px;background:#1b2a55;}
+.phone .tb{position:absolute;left:8px;right:8px;bottom:8px;height:30px;border-radius:15px;background:rgba(40,44,70,.9);display:flex;justify-content:space-around;align-items:center;}
+.phone .tb i{width:10px;height:10px;border-radius:3px;background:#5c6390;display:block;}
+.phone .tb i:first-child{background:#c7cbff;}
+
+/* ───── anatomy (real screenshot + hotspots) ───── */
+.anat{display:grid;grid-template-columns:520px 1fr;gap:40px;flex:1;align-items:center;min-height:0;}
+.legend{display:flex;flex-direction:column;gap:10px;}
+.lg{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);}
+.lg .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px var(--mono);display:grid;place-items:center;margin-top:2px;}
+.lg .lt{font-size:23px;font-weight:700;color:var(--w);line-height:1.2;}
+.lg .ld{font-size:18px;color:var(--w2);font-weight:300;line-height:1.4;margin-top:3px;}
+.lg .ld code{font-family:var(--mono);font-size:16px;color:var(--teal);}
+.lg[data-at]:not(.on),.lg[data-step]:not(.on){opacity:.18;}
+.lg[data-step]{transition:opacity .45s cubic-bezier(.22,1,.36,1);}
+.lg.cur .lt{color:var(--ink2);}
+.anat .shot{cursor:pointer;}
+/* simulator pane enters at step 8 (pane boundary = 63.2% of the screenshot) */
+.anat .legend{position:relative;z-index:5;}
+.anat .shot{transition:transform 1s cubic-bezier(.22,1,.36,1);}
+#anat-steps:not(.sim-in) .shot{transform:translateX(18.4%);}
+.shot img.base{position:relative;z-index:1;}
+.shot .simcover{position:absolute;left:63.2%;top:-30px;right:-90px;bottom:-160px;background:var(--bg);z-index:2;opacity:1;transition:opacity .25s linear 0s;}
+#anat-steps.sim-in .shot .simcover{opacity:0;transition:opacity .3s linear .95s;}
+.shot img.simpane{position:absolute;left:0;top:0;z-index:3;border:none;box-shadow:none;clip-path:inset(0 0 0 63.2% round 0 14px 14px 0);
+  transform:translateX(22%) scale(.96);opacity:0;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .55s ease-out;}
+#anat-steps.sim-in .shot img.simpane{transform:none;opacity:1;}
+.shot .hs{z-index:4;}
+#anat-steps.sim-in .hs[data-step="8"].on{transition-delay:.75s;}
+.shot{position:relative;border-radius:14px;overflow:visible;line-height:0;}
+.shot img{width:100%;display:block;border-radius:14px;border:1px solid var(--line2);box-shadow:0 40px 100px rgba(0,0,0,.6);}
+.hs{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ink);color:#fff;font:700 18px var(--mono);display:grid;place-items:center;line-height:1;box-shadow:0 0 0 5px rgba(99,85,245,.35),0 10px 26px rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s;}
+.hs:not(.on){transform:scale(0);opacity:0;}
+.hs.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink2);animation:ring 1.6s ease-out 1;}
+@keyframes ring{from{transform:scale(1);opacity:1;}to{transform:scale(2.2);opacity:0;}}
+
+/* ───── generic layouts ───── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;margin-top:14px;min-height:0;}
+.duo.wide{grid-template-columns:1.15fr .85fr;}
+.duo > div{display:flex;flex-direction:column;min-height:0;}
+.col h3{font-size:38px;font-weight:800;color:var(--w);line-height:1.12;letter-spacing:-.02em;margin-bottom:16px;}
+.col h3 em{font-style:normal;color:var(--ink2);}
+.col p{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.col p strong{color:var(--w);font-weight:500;}
+.col p + p{margin-top:14px;}
+.points{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+.points li{display:grid;grid-template-columns:40px 1fr;gap:12px;font-size:23px;line-height:1.45;color:var(--w2);font-weight:300;}
+.points li .n{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--ink2);padding-top:2px;}
+.points li strong{color:var(--w);font-weight:600;}
+.points li code{font-family:var(--mono);font-size:.8em;color:var(--teal);background:var(--bg3);border:1px solid var(--line);border-radius:5px;padding:1px 8px;direction:ltr;display:inline-block;}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;margin-top:18px;align-content:start;}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:30px 30px;display:flex;flex-direction:column;gap:12px;}
+.box.a{border-color:rgba(148,136,255,.32);} .box.b{border-color:rgba(0,212,160,.32);} .box.c{border-color:rgba(240,165,0,.32);} .box.d{border-color:rgba(255,107,80,.32);}
+.box .bn{font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink2);}
+.box.b .bn{color:var(--teal);} .box.c .bn{color:var(--amber);} .box.d .bn{color:var(--coral);}
+.box .bt{font-size:32px;font-weight:800;color:var(--w);letter-spacing:-.015em;line-height:1.1;}
+.box .bd{font-size:21px;line-height:1.5;color:var(--w2);font-weight:300;}
+.box .bd strong{color:var(--w);font-weight:500;}
+.box .bd code{font-family:var(--mono);font-size:.85em;color:var(--teal);direction:ltr;display:inline-block;}
+.box .ex{margin-top:auto;padding:12px 16px;background:var(--bg3);border-radius:10px;font-family:var(--mono);font-size:17px;color:var(--w);line-height:1.5;direction:ltr;text-align:left;}
+.box .ex .d{color:var(--w3);}
+
+/* table */
+.tbl{display:grid;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px;}
+.tbl > div{padding:13px 24px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:21px;color:var(--w2);line-height:1.35;}
+.tbl.c3 > div:nth-child(3n){border-left:none;}
+.tbl.c3 > div:nth-last-child(-n+3){border-bottom:none;}
+.tbl.c4 > div:nth-child(4n){border-left:none;}
+.tbl.c4 > div:nth-last-child(-n+4){border-bottom:none;}
+.tbl .h{font-family:var(--mono);font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--bg3);font-weight:500;}
+.tbl .cmd{font-family:var(--mono);font-size:23px;font-weight:600;color:var(--teal);direction:ltr;justify-content:flex-end;}
+.tbl .cmd.p{color:var(--ink2);} .tbl .cmd.a{color:var(--amber);} .tbl .cmd.c{color:var(--coral);}
+.tbl .w{color:var(--w);}
+.tbl strong{color:var(--w);font-weight:600;}
+.tbl .yes{color:var(--teal);font-family:var(--mono);font-weight:600;}
+.tbl .no{color:var(--w3);font-family:var(--mono);}
+.tbl code{font-family:var(--mono);font-size:.86em;color:var(--teal);direction:ltr;display:inline-block;}
+
+/* code block */
+.codeb{background:#04040a;border:1px solid var(--line2);border-radius:14px;overflow:hidden;direction:ltr;text-align:left;}
+.codeb .cbh{background:#16161f;padding:9px 16px;font-family:var(--mono);font-size:14px;color:var(--w3);border-bottom:1px solid var(--line);letter-spacing:.05em;display:flex;justify-content:space-between;}
+.codeb pre{margin:0;padding:18px 22px;font-family:var(--mono);font-size:18px;line-height:1.65;color:#c4c1b8;white-space:pre;}
+.codeb .s{color:var(--teal);} .codeb .kk{color:var(--ink2);} .codeb .num{color:var(--amber);} .codeb .d{color:var(--w3);}
+
+/* timeline / exercise */
+.tl{display:flex;flex-direction:column;gap:16px;flex:1;margin-top:16px;justify-content:center;}
+.tl .t{display:grid;grid-template-columns:86px 1fr 330px;gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);}
+.tl .tn{font-family:var(--mono);font-size:40px;font-weight:300;color:var(--ink2);line-height:1;}
+.tl .tx{font-size:27px;color:var(--w);font-weight:300;line-height:1.35;}
+.tl .tx strong{font-weight:600;}
+.tl .tx code{font-family:var(--mono);font-size:.78em;color:var(--teal);direction:ltr;display:inline-block;}
+.tl .where{font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);text-align:left;direction:ltr;}
+.tl .where b{color:var(--teal);font-weight:600;}
+
+/* phones before/after */
+.ba{display:grid;grid-template-columns:auto auto 1fr;gap:40px;flex:1;margin-top:8px;align-items:center;min-height:0;}
+.ph-frame{position:relative;height:640px;aspect-ratio:1170/2532;border-radius:52px;padding:12px;background:#1a1a20;border:2px solid #34343c;box-shadow:0 40px 90px rgba(0,0,0,.6);}
+.ph-frame img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:40px;display:block;}
+.ph-cap{position:absolute;top:-46px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;}
+.ph-cap.bad{color:var(--coral);} .ph-cap.good{color:var(--teal);}
+
+/* ───── trio of "same engine" boxes ───── */
+.eng{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:26px;margin-top:34px;align-items:stretch;}
+.eng .box{padding:34px 34px;gap:16px;}
+.eng .box .bt{font-size:34px;}
+.eng .box ul{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:4px;}
+.eng .box li{font-size:24px;line-height:1.4;color:var(--w2);font-weight:300;display:flex;gap:12px;align-items:baseline;}
+.eng .box li::before{content:"›";font-family:var(--mono);color:var(--ink2);}
+.eng .box.b li::before{color:var(--teal);} .eng .box.c li::before{color:var(--amber);}
+.eng .box li strong{color:var(--w);font-weight:500;}
+.eng.why .box{padding:46px 40px;gap:22px;}
+.eng.why .box .bn{font-size:22px;}
+.eng.why .box .bt{font-size:40px;}
+.eng.why .box ul{gap:20px;}
+.eng.why .box li{font-size:27px;}
+.eng .box li code{font-family:var(--mono);font-size:.84em;color:var(--teal);direction:ltr;display:inline-block;}
+
+/* ───── new-session row mock ───── */
+.ns{direction:ltr;text-align:left;background:#121214;border:1px solid var(--line2);border-radius:18px;padding:34px 34px 30px;box-shadow:0 40px 100px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:20px;align-self:center;width:100%;}
+.ns .prompt{border:1px solid #33333d;background:#18181d;border-radius:14px;padding:18px 20px;font:18px -apple-system,system-ui,sans-serif;color:#8a8a96;min-height:84px;}
+.ns .prompt b{color:#e8e6df;font-weight:400;}
+.ns .row{display:flex;gap:12px;flex-wrap:wrap;}
+.chipui{font:500 17px -apple-system,system-ui,sans-serif;color:#d6d4cc;background:#1d1d23;border:1px solid #33333d;border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;gap:8px;transition:border-color .35s,box-shadow .35s,background .35s;}
+.chipui .dim{color:#7c7c88;}
+.chipui.on{border-color:var(--ink2);box-shadow:0 0 0 4px rgba(148,136,255,.18);background:#23214a;}
+.chipui.tg::before{content:"";width:30px;height:18px;border-radius:9px;background:#3a3a44;box-shadow:inset 0 0 0 2px #3a3a44;transition:background .35s;}
+.chipui.tg.on::before{background:var(--teal);}
+.ns .sb{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;}
+.ns .sr{display:flex;align-items:center;gap:10px;font:16px -apple-system,system-ui,sans-serif;color:#b9b7af;}
+.ns .sr i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);}
+.ns .sr .br{font-family:var(--mono);font-size:13px;color:#7c7c88;margin-left:auto;}
+.synced{transition:color .35s;}
+.points li[data-at]:not(.on){opacity:.28;transform:none;}
+.points li[data-s]{transition:opacity .45s cubic-bezier(.22,1,.36,1);}
+.points li.cur strong{color:var(--ink2);}
+[data-steps]{cursor:pointer;}
+
+/* ───── composer mock ───── */
+.cm{position:relative;direction:ltr;text-align:left;background:#121214;border:1px solid var(--line2);border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.55);height:100%;min-height:560px;overflow:hidden;}
+.cm .chat{position:absolute;inset:22px 22px 150px;}
+.cm .cbox{position:absolute;left:22px;right:22px;bottom:22px;border:1px solid #3a3a46;background:#18181d;border-radius:16px;padding:16px 18px 12px;font:19px -apple-system,system-ui,sans-serif;color:#e8e6df;}
+.cm .cbox .ph{color:#6f6f7b;}
+.cm .cbox .bot{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:14px;color:#8a8a96;}
+.cm .plusb{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:22px;color:#c9c7c0;border:1px solid #3a3a46;transition:background .3s,border-color .3s;}
+.p1 .plusb{background:#2a2752;border-color:var(--ink2);}
+.s2 .plusb{background:transparent;border-color:#3a3a46;}
+.cm .mic{margin-left:auto;font-size:16px;}
+.cm .meta b{color:#d6d4cc;font-weight:500;}
+.pop{position:absolute;left:22px;bottom:150px;width:420px;background:#1d1d24;border:1px solid #3a3a46;border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.6);font:17px -apple-system,system-ui,sans-serif;color:#d6d4cc;transform-origin:bottom left;}
+.pop .it{padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;transition:background .25s;}
+.pop .it .ic{width:24px;text-align:center;color:#9a98a6;font-family:var(--mono);}
+.pop .it small{margin-left:auto;color:#7c7c88;font-size:13px;}
+.pop.slash{width:560px;}
+.pop.slash .it code{font-family:var(--mono);color:var(--teal);font-size:16px;min-width:140px;}
+.s2 .pop.plus.on{opacity:0;transform:scale(.9);pointer-events:none;}
+.s3 .pop.slash.on{opacity:0;transform:scale(.9);pointer-events:none;}
+.h1 .pop.slash .it:nth-child(1){background:#2a2752;}
+.h2 .pop.slash .it:nth-child(1){background:transparent;}
+.h2 .pop.slash .it:nth-child(2){background:#2a2752;}
+.s3 .t1{display:none;}
+.c2 .pv .sel{opacity:.35;}
+.atchip{display:inline-flex;align-items:center;gap:6px;font:500 15px var(--mono);color:#c7c3ff;background:#2a2752;border:1px solid rgba(148,136,255,.5);border-radius:7px;padding:2px 9px;margin-right:6px;vertical-align:1px;}
+
+/* ───── model / effort / mode ───── */
+.mem{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;}
+.mem .box{padding:22px 26px;gap:10px;}
+.lv{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:flex-end;}
+.lv span{font:500 17px var(--mono);color:var(--w2);background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:4px 11px;}
+.lv span.hl{color:var(--teal);border-color:rgba(0,212,160,.45);}
+.scale{position:relative;margin-top:64px;direction:ltr;}
+.scale .rail{position:absolute;left:10%;right:10%;top:27px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink2),var(--teal) 50%,var(--amber) 75%,var(--coral));opacity:.55;}
+.scale .stops{display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+.scale .st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 10px;}
+.scale .dot{width:58px;height:58px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2);display:grid;place-items:center;font:700 18px var(--mono);color:var(--w3);transition:all .45s cubic-bezier(.22,1,.36,1);}
+.scale .nm{font:600 24px var(--mono);color:var(--w);direction:ltr;}
+.scale .ds{font-size:21px;line-height:1.4;color:var(--w2);font-weight:300;direction:ltr;}
+.scale .knob{position:absolute;top:-4px;width:66px;height:66px;margin-left:-33px;border-radius:50%;border:3px solid var(--w);box-shadow:0 0 0 6px rgba(242,239,233,.12),0 0 34px rgba(148,136,255,.6);left:30%;transition:left .9s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+.scale.k1 .knob{left:10%;}
+.scale.k3 .knob{left:50%;}
+.scale.k1 .st.p .dot,.scale.k3 .st.e .dot{border-color:var(--w);color:var(--w);}
+.scale.k3 .st.p .dot{border-color:var(--line2);color:var(--w3);}
+.scale.k3 .st.p .nm{color:var(--w);}
+.scale.k1 .st.p .nm,.scale.k3 .st.e .nm{color:var(--ink2);}
+.recipe{margin-top:64px;display:flex;gap:16px;align-items:center;justify-content:center;font-size:24px;color:var(--w2);}
+.recipe b{font:600 22px var(--mono);color:var(--w);background:var(--bg2);border:1px solid var(--line2);border-radius:9px;padding:6px 14px;direction:ltr;}
+.recipe .ar{color:var(--ink2);font-family:var(--mono);}
+
+/* ───── verify flow ───── */
+.vflow{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.vf{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:21px;color:var(--w2);transition:border-color .4s,background .4s;}
+.vf .i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--mono);color:var(--w3);border:1px solid var(--line2);transition:all .4s;}
+.vf.on{border-color:rgba(0,212,160,.35);background:rgba(0,212,160,.05);}
+.vf.on .i{background:var(--teal);color:#02221a;border-color:var(--teal);}
+.vf strong{color:var(--w);font-weight:500;}
+.vf[data-at]:not(.on){opacity:.4;transform:none;}
+
+/* ───── point & mark (preview mock) ───── */
+.pv{position:relative;direction:ltr;text-align:left;background:#0b1020;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);min-height:600px;height:100%;font-family:-apple-system,system-ui,sans-serif;}
+.pv .url{height:46px;background:#16161c;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;}
+.pv .url .bar{flex:1;height:28px;border-radius:8px;background:#22222b;font:14px var(--mono);color:#9a98a6;display:flex;align-items:center;justify-content:center;}
+.pv .url .pick{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#9a98a6;font-size:16px;transition:all .3s;}
+.c1 .pv .url .pick{background:#2a2752;color:#c7c3ff;}
+.pv .page{padding:30px 34px;}
+.pv h4{font-size:36px;font-weight:800;color:#f1f5f9;letter-spacing:-.02em;}
+.pv .sub{font-size:15px;color:#8b95ad;margin-top:4px;}
+.pv .btns{display:flex;gap:10px;margin-top:20px;}
+.pv .btn{font-size:15px;font-weight:600;border-radius:8px;padding:9px 16px;border:1px solid #2b3550;color:#e2e8f0;position:relative;}
+.pv .btn.pri{background:#e2e8f0;color:#0b1020;border-color:#e2e8f0;}
+.pv .sel{position:absolute;inset:-6px;border:2px solid #8b7dff;border-radius:10px;box-shadow:0 0 0 4px rgba(139,125,255,.2);}
+.pv .sel::after{content:"button · New Project";position:absolute;left:-2px;top:-30px;font:600 12px var(--mono);color:#fff;background:#6355f5;border-radius:5px;padding:3px 8px;white-space:nowrap;}
+.pv .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;position:relative;}
+.pv .stat{border-radius:12px;background:#3b1517;border:1px solid #5b1f22;padding:14px 16px;color:#fca5a5;font-size:14px;}
+.pv .stat b{display:block;font-size:26px;margin-top:4px;color:#f87171;}
+.pv svg.ann{position:absolute;left:18px;top:196px;width:calc(100% - 36px);height:224px;overflow:visible;pointer-events:none;}
+.pv svg.ann path{fill:none;stroke:#ff6b50;stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1);}
+.pv svg.ann path.on{stroke-dashoffset:0;}
+.pv .anote{position:absolute;right:26px;top:424px;background:#ff6b50;color:#1a0702;font:700 16px var(--sans);border-radius:8px;padding:6px 12px;direction:ltr;}
+.pv .cur{position:absolute;left:62%;top:88%;width:26px;height:26px;transition:left .9s cubic-bezier(.22,1,.36,1),top .9s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));}
+.c1 .pv .cur{left:23%;top:26.5%;}
+.c2 .pv .cur{left:84%;top:58%;}
+.pv .tools{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;gap:6px;background:#1b1b22;border:1px solid #33333d;border-radius:12px;padding:6px;}
+.pv .tools span{width:34px;height:30px;border-radius:7px;display:grid;place-items:center;color:#9a98a6;font-size:15px;}
+.c2 .pv .tools span.pen{background:#3a1d18;color:#ff8a73;}
+.pv .cmp{position:absolute;left:16px;right:16px;bottom:16px;border:1px solid #3a3a46;background:#18181d;border-radius:12px;padding:12px 14px;font-size:16px;color:#e8e6df;min-height:52px;}
+.pv .cmp .ph{color:#6f6f7b;}
+
+/* ───── diff mock ───── */
+.df{direction:ltr;text-align:left;background:#0d0d12;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);font-family:var(--mono);height:100%;min-height:560px;display:flex;flex-direction:column;}
+.df .fh{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#16161f;border-bottom:1px solid var(--line);font-size:16px;color:#c9c7c0;}
+.df .fh .ct{margin-left:auto;font-size:15px;}
+.df .fh .ct .a{color:var(--teal);} .df .fh .ct .r{color:var(--coral);}
+.df .ln{display:grid;grid-template-columns:50px 26px 1fr;font-size:16px;line-height:1.95;color:#a8a59a;white-space:pre;position:relative;}
+.df .ln .no{color:#4a4a5e;text-align:left;padding-right:10px;}
+.df .ln.add{background:rgba(0,212,160,.08);color:#d7fff2;} .df .ln.add .sg{color:var(--teal);}
+.df .ln.del{background:rgba(255,107,80,.08);color:#ffd9d0;} .df .ln.del .sg{color:var(--coral);}
+.df .ln .plus{position:absolute;right:18px;top:6px;width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;}
+.df .cmt{margin:6px 18px 8px 76px;background:#1b1a33;border:1px solid rgba(148,136,255,.45);border-radius:12px;padding:12px 14px;font-family:var(--sans);direction:ltr;text-align:left;}
+.df .cmt .who{font:600 13px var(--mono);color:var(--ink2);direction:ltr;text-align:left;margin-bottom:6px;}
+.df .cmt .tx{font-size:18px;color:var(--w);}
+.df .cmt .act{display:flex;gap:8px;justify-content:flex-start;margin-top:10px;direction:ltr;}
+.df .cmt .act span{font:600 13px var(--mono);padding:5px 10px;border-radius:7px;background:#2a2752;color:#d9d5ff;}
+.df .cmt .act span.go{background:var(--ink);color:#fff;}
+.df .reply{margin:4px 18px 0 76px;font:15px var(--mono);color:var(--teal);}
+
+/* ───── parallel sessions ───── */
+.par{direction:ltr;text-align:left;background:#121214;border:1px solid var(--line2);border-radius:18px;padding:22px;box-shadow:0 40px 100px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px;align-self:center;width:100%;}
+.par .hd{font:600 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7c7c88;padding:0 6px;}
+.ses{background:#1a1a20;border:1px solid #2c2c36;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;font-family:-apple-system,system-ui,sans-serif;}
+.ses .nm{font-size:19px;font-weight:600;color:#ecebe6;}
+.ses .wt{font:13px var(--mono);color:#8a8a96;grid-column:1;}
+.ses .ok{grid-row:1 / span 2;grid-column:2;font:700 14px var(--mono);color:#02221a;background:var(--teal);border-radius:20px;padding:5px 12px;}
+.ses .ok:not(.on){opacity:0;transform:scale(.6);}
+.ses .pg{grid-column:1 / span 2;height:6px;border-radius:3px;background:#2a2a33;overflow:hidden;}
+.ses .pg i{display:block;height:100%;width:6%;border-radius:3px;background:linear-gradient(90deg,var(--ink),var(--ink2));}
+.ses .pg i.on{width:100%;}
+.ses:nth-child(2) .pg i{transition:width 2.6s cubic-bezier(.4,0,.2,1);}
+.ses:nth-child(3) .pg i{transition:width 3.6s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,#0aa57e,var(--teal));}
+.ses:nth-child(4) .pg i{transition:width 4.6s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,#c98a00,var(--amber));}
+
+/* ───── away (quad) ───── */
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;height:560px;margin-top:40px;}
+.quad .box{padding:28px 26px;}
+.quad .box .bt{font-size:30px;}
+.quad .box .bd{font-size:22px;}
+.quad .box .ex{font-size:18px;}
+.quad .when{font:500 15px var(--mono);letter-spacing:.08em;color:var(--w3);text-transform:uppercase;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);direction:ltr;}
+
+/* ───── keys ───── */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;margin-top:20px;align-content:center;}
+.key{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;}
+.key .kb{display:flex;gap:6px;direction:ltr;justify-content:flex-end;}
+.key .kb kbd{font:600 24px var(--mono);color:var(--w);background:var(--bg3);border:1px solid var(--line2);border-bottom-width:3px;border-radius:9px;padding:6px 12px;min-width:46px;text-align:center;}
+.key .kt{font-size:23px;font-weight:600;color:var(--w);line-height:1.25;}
+.key .kd{font-size:17px;color:var(--w2);font-weight:300;line-height:1.35;}
+.key.a{border-color:rgba(148,136,255,.3);} .key.b{border-color:rgba(0,212,160,.3);} .key.c{border-color:rgba(240,165,0,.3);}
+
+/* ───── what's new ───── */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;margin-top:30px;}
+.hl-strip{margin-top:34px;display:flex;align-items:center;gap:22px;padding:22px 30px;border-radius:16px;background:linear-gradient(90deg,rgba(0,212,160,.12),rgba(99,85,245,.12));border:1px solid rgba(0,212,160,.35);font-size:26px;color:var(--w2);font-weight:300;}
+.hl-strip strong{color:var(--w);font-weight:700;}
+.hl-strip .hk{font:700 18px var(--mono);letter-spacing:.14em;color:#02221a;background:var(--teal);border-radius:7px;padding:5px 12px;}
+.nw{display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);}
+.nw .dt{font:600 22px var(--mono);color:var(--ink2);direction:ltr;text-align:left;}
+.nw .tx{font-size:24px;line-height:1.4;color:var(--w2);font-weight:300;}
+.nw .tx strong{color:var(--w);font-weight:600;}
+.nw .tx code{font-family:var(--mono);font-size:.82em;color:var(--teal);direction:ltr;display:inline-block;}
+.nw.hot .dt{color:var(--teal);}
+.beta{display:inline-block;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(240,165,0,.45);border-radius:5px;padding:1px 7px;margin-inline-start:8px;vertical-align:3px;}
+
+/* ───── habits ───── */
+.habits{display:flex;flex-direction:column;gap:14px;flex:1;margin-top:20px;justify-content:center;}
+.hb{display:grid;grid-template-columns:90px 1fr 360px;gap:28px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);}
+.hb .n{font:300 54px var(--mono);color:var(--ink2);line-height:1;}
+.hb .t{font-size:34px;font-weight:700;color:var(--w);letter-spacing:-.015em;line-height:1.2;}
+.hb .d{font:500 18px var(--mono);color:var(--w3);direction:ltr;text-align:left;letter-spacing:.04em;}
+.hb .d b{color:var(--teal);font-weight:600;}
+</style>
+<style>
+.btn.pri{white-space:nowrap}.ds-wrap .btn.pri{min-width:max-content}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- ══════════ 01 · opener ══════════ -->
+<section data-label="Chapter · Claude Code desktop" class="opener">
+  <div class="ok2">Claude Code · Desktop</div>
+  <h1>All your work.<br><em>One window.</em></h1>
+  <div class="q">From a conversation to a working site and an iPhone preview, <strong>all inside the app.</strong></div>
+
+  <div data-play style="position:relative;width:1460px;height:400px;margin-top:44px;">
+    <div class="win fx-up" data-at="0" style="position:absolute;inset:0;">
+      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="t">Claude · studio-os</span></div>
+      <div class="panes">
+        <div class="pane fx-left" data-at="350" style="flex:0 0 31%;">
+          <div class="ph"><b>Project setup</b></div>
+          <div class="pb">
+            <div class="bub me fx-up" data-at="700"><span data-at="700" data-type="Make the dashboard work on iPhone" data-speed="34"></span></div>
+            <div class="bub fx-up" data-at="2200"><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:80%"></div></div>
+            <div class="composer">Type / for commands<div class="meta"><b>Opus 5.5</b> Extra · Auto</div></div>
+          </div>
+          <div class="tag fx-in" data-at="900">Conversation</div>
+        </div>
+        <div class="pane fx-up" data-at="1250" style="flex:0 0 44%;">
+          <div class="ph"><b>localhost:3001</b></div>
+          <div class="pb">
+            <div class="dash">
+              <div class="hd"><div class="s"></div><div class="s" style="flex-basis:70px"></div></div>
+              <div class="card grow" data-at="1700"><span style="height:55%"></span><span style="height:40%"></span><span style="height:80%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:48%"></span><span style="height:90%"></span><span style="height:66%"></span></div>
+            </div>
+          </div>
+          <div class="tag fx-in" data-at="1500">Preview</div>
+        </div>
+        <div class="pane fx-right" data-at="2600" style="flex:1;">
+          <div class="ph"><b>iPhone 16e</b> · iOS 26.1</div>
+          <div class="pb">
+            <div class="phone"><div class="st"></div><div class="row" style="width:50%"></div><div class="row big"></div><div class="row"></div><div class="row" style="width:70%"></div><div class="tb fx-up" data-at="3300"><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="tag fx-in" data-at="2850">Simulator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 01 · why the app ══════════ -->
+<section data-label="Desktop · Why desktop?">
+  <div class="kicker">01 / Why the app?</div>
+  <h1 class="title-sm">Claude Code can see <em>what it builds.</em></h1>
+  <div class="lede">A workspace with the site, iPhone and changes <strong>beside the chat.</strong></div>
+
+  <div class="eng why" data-play style="grid-template-columns:repeat(3,1fr);flex:1;align-content:center;margin-top:30px;">
+    <div class="box a fx-up" data-at="200">
+      <div class="bn">01 · See</div>
+      <div class="bt">Site and phone, side by side.</div>
+      <ul>
+        <li><span><strong>Preview</strong> — run the site inside the app</span></li>
+        <li><span><strong>iOS Simulator</strong> — an iPhone beside your chat</span></li>
+        <li><span>Claude <strong>Captures and checks</strong> its own results</span></li>
+      </ul>
+    </div>
+    <div class="box b fx-up" data-at="700">
+      <div class="bn">02 · Point</div>
+      <div class="bt">Feedback like Figma.</div>
+      <ul>
+        <li><span><strong>Select an element</strong> with a click</span></li>
+        <li><span><strong>Mark up the screen</strong> — pen, box, text</span></li>
+        <li><span><strong>Comment on a line</strong> in Diff</span></li>
+      </ul>
+    </div>
+    <div class="box c fx-up" data-at="1200">
+      <div class="bn">03 · In parallel</div>
+      <div class="bt">Several directions, organized.</div>
+      <ul>
+        <li><span><strong>Multiple sessions</strong> side by side in the sidebar</span></li>
+        <li><span><strong>Worktree</strong> — a separate copy per direction</span></li>
+        <li><span><strong>Local or Cloud</strong> in one click</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:auto;">Start in the Claude app → open the tab <strong>Code</strong> → pick a folder → type a task and press Enter.</div>
+</section>
+
+<!-- ══════════ 02 · anatomy ══════════ -->
+<section data-label="Desktop · Anatomy">
+  <div class="kicker">02 / Window tour <span id="anat-count" style="margin-inline-start:18px;color:var(--w3);letter-spacing:.08em;direction:ltr;unicode-bidi:isolate;display:inline-block;">0 / 8</span></div>
+  <h1 class="title-sm" style="font-size:72px;">Eight things <em>to spot in the window.</em></h1>
+
+  <div class="anat" id="anat-steps">
+    <div class="legend">
+      <div class="lg" data-step="1"><span class="n">1</span><div><div class="lt">Session</div><div class="ld">Each chat is a named session. Switch in the sidebar.</div></div></div>
+      <div class="lg" data-step="2"><span class="n">2</span><div><div class="lt">Chat</div><div class="ld">See every action, file, command and task.</div></div></div>
+      <div class="lg" data-step="3"><span class="n">3</span><div><div class="lt">Composer</div><div class="ld"><code>/</code> commands · <code>@</code> files · <code>+</code> image · 🎙 dictate</div></div></div>
+      <div class="lg" data-step="4"><span class="n">4</span><div><div class="lt">Model · effort · mode</div><div class="ld">Who works, how much they think and when they ask permission.</div></div></div>
+      <div class="lg" data-step="5"><span class="n">5</span><div><div class="lt">Preview</div><div class="ld">A browser inside the app that Claude can see too.</div></div></div>
+      <div class="lg" data-step="6"><span class="n">6</span><div><div class="lt">Select an element</div><div class="ld">Point at anything on the page to add it to the chat.</div></div></div>
+      <div class="lg" data-step="7"><span class="n">7</span><div><div class="lt">Mark up the screen</div><div class="ld">Pen, box and text. Give feedback like in Figma.</div></div></div>
+      <div class="lg" data-step="8"><span class="n">8</span><div><div class="lt">Simulator</div><div class="ld">An Xcode iPhone simulator beside the chat.</div></div></div>
+    </div>
+    <div class="shot">
+      <img class="base" src="../../claude-code-course/assets/claude-app/app-3-panes.png" alt="Claude Code desktop with chat, preview and simulator">
+      <div class="simcover" aria-hidden="true"></div>
+      <img class="simpane" src="../../claude-code-course/assets/claude-app/app-3-panes.png" alt="" aria-hidden="true">
+      <span class="hs" data-step="1"  style="left:23.6%;top:2.6%;">1</span>
+      <span class="hs" data-step="2"  style="left:27.6%;top:46%;">2</span>
+      <span class="hs" data-step="3" style="left:29.2%;top:92.6%;">3</span>
+      <span class="hs" data-step="4" style="left:11.6%;top:97.6%;">4</span>
+      <span class="hs" data-step="5" style="left:44.6%;top:2.6%;">5</span>
+      <span class="hs" data-step="6" style="left:58.6%;top:8%;">6</span>
+      <span class="hs" data-step="7" style="left:36.2%;top:96.4%;">7</span>
+      <span class="hs" data-step="8" style="left:73.8%;top:8%;">8</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 · new session ══════════ -->
+<section data-label="Desktop · New session">
+  <div class="kicker">03 / Start a session <span data-scount style="margin-inline-start:18px;color:var(--w3);letter-spacing:.08em;direction:ltr;unicode-bidi:isolate;display:inline-block;">0 / 6</span></div>
+  <h1 class="title-sm">New session = <em>four decisions.</em></h1>
+
+  <div class="duo wide" data-steps="6">
+    <div style="justify-content:center;">
+      <div class="ns">
+        <div class="prompt"><b data-s="0" data-at="300" data-type="Make the dashboard work on iPhone" data-speed="32"></b></div>
+        <div class="row">
+          <span class="chipui" data-s="1" data-at="0"><span class="dim">⌂</span> Local <span class="dim">▾</span></span>
+          <span class="chipui" data-s="2" data-at="0"><span class="dim">▣</span> studio-os <span class="dim">▾</span></span>
+          <span class="chipui" data-s="3" data-at="0">Plan <span class="dim">▾</span></span>
+          <span class="chipui" data-s="4" data-at="0">Opus 5.5 <span class="dim">▾</span></span>
+          <span class="chipui tg" data-s="5" data-at="0">Worktree</span>
+        </div>
+        <div class="sb">
+          <div class="sr fx-left" data-s="6" data-at="0"><i></i>Mobile dashboard <span class="br">worktree · mobile-dash</span></div>
+          <div class="sr fx-left" data-s="6" data-at="450"><i style="background:var(--ink2);box-shadow:0 0 10px var(--ink2)"></i>Stories for tab bar <span class="br">worktree · stories</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <ul class="points">
+        <li data-s="1" data-at="0"><span class="n">01</span><span><strong>Where it runs</strong> — Local on your computer · SSH on a server · Cloud keeps running with your laptop closed</span></li>
+        <li data-s="2" data-at="0"><span class="n">02</span><span><strong>Which folder</strong> — your project. In the cloud, pick a repo.</span></li>
+        <li data-s="3" data-at="0"><span class="n">03</span><span><strong>Mode</strong> — how often Claude asks before acting. More on that next.</span></li>
+        <li data-s="4" data-at="0"><span class="n">04</span><span><strong>Model</strong> — set effort here too.</span></li>
+        <li data-s="5" data-at="0"><span class="n">+</span><span><strong>Worktree</strong> — a separate project copy so parallel sessions don’t overwrite each other.</span></li>
+      </ul>
+      <div class="note"><strong><span class="kb">⌘N</span></strong> New session · <strong><span class="kb">⌃Tab</span></strong> switch sessions · archive from the sidebar menu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · composer ══════════ -->
+<section data-label="Desktop · Composer">
+  <div class="kicker">04 / The composer <span data-scount style="margin-inline-start:18px;color:var(--w3);letter-spacing:.08em;direction:ltr;unicode-bidi:isolate;display:inline-block;">0 / 4</span></div>
+  <h1 class="title-sm">Three characters <em>open everything.</em></h1>
+
+  <div class="duo wide" data-steps="4">
+    <div>
+      <div class="cm">
+        <i data-s="1" data-at="0" data-root="p1" hidden></i>
+        <i data-s="2" data-at="0" data-root="s2" hidden></i>
+        <i data-s="2" data-at="900" data-root="h1" hidden></i>
+        <i data-s="2" data-at="1700" data-root="h2" hidden></i>
+        <i data-s="3" data-at="0" data-root="s3" hidden></i>
+        <div class="chat">
+          <div class="bub me" style="margin:0 0 0 140px;font-size:16px;">Make the dashboard work on iPhone</div>
+          <div class="bub" style="margin:14px 120px 0 0;font-size:16px;"><div class="sk" style="width:92%"></div><div class="sk" style="width:76%"></div><div class="sk" style="width:84%"></div></div>
+        </div>
+        <div class="pop plus fx-pop" data-s="1" data-at="150">
+          <div class="it"><span class="ic">⌗</span> Add files or photos</div>
+          <div class="it"><span class="ic">/</span> Slash commands</div>
+          <div class="it"><span class="ic">◇</span> Add plugins</div>
+          <div class="it"><span class="ic">⇄</span> Add connectors</div>
+          <div class="it"><span class="ic">▣</span> Add folder</div>
+        </div>
+        <div class="pop slash fx-pop" data-s="2" data-at="450">
+          <div class="it"><code>/goal</code> keep going until it's done</div>
+          <div class="it"><code>/btw</code> side question, off the record</div>
+          <div class="it"><code>/code-review</code> review before you ship</div>
+          <div class="it"><code>/effort</code> how hard Claude thinks</div>
+        </div>
+        <div class="cbox">
+          <span class="t1" data-s="2" data-at="200" data-type="/" data-speed="60"></span><span class="atchip fx-pop" data-s="3" data-at="200">@ app/page.tsx</span><span data-s="3" data-at="700" data-type="the chart overflows on 390px — fix it" data-speed="30"></span>
+          <div class="bot"><span class="plusb">+</span><span class="meta"><b>Opus 5.5</b> · Plan</span><span class="mic">🎙</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <ul class="points">
+        <li data-s="1" data-at="0"><span class="n" style="font-size:26px;">+</span><span><strong>Add menu</strong> — files, photos, commands, plugins, connectors and another folder</span></li>
+        <li data-s="2" data-at="0"><span class="n" style="font-size:26px;">/</span><span><strong>Commands and skills</strong> — type / to see the list</span></li>
+        <li data-s="3" data-at="0"><span class="n" style="font-size:26px;">@</span><span><strong>Add a file</strong> or drag it in</span></li>
+      </ul>
+      <ul class="points" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--line);">
+        <li data-s="4" data-at="0"><span class="n">↵</span><span>Type while Claude works and <strong>your message joins the queue.</strong> Esc stops it.</span></li>
+        <li data-s="4" data-at="150"><span class="n"><span class="kb">⌘;</span></span><span><strong>Side chat</strong> (<code>/btw</code>) — a quick question outside the main conversation.</span></li>
+        <li data-s="4" data-at="300"><span class="n"><span class="kb">⌃O</span></span><span><strong>Visibility</strong> — Normal · Thinking · Verbose.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 · model · effort · mode ══════════ -->
+<section data-label="Desktop · Model, effort and mode">
+  <div class="kicker">05 / Below the composer</div>
+  <h1 class="title-sm">Who works, how hard they think <em>and when they ask.</em></h1>
+
+  <div class="mem">
+    <div class="box a">
+      <div class="bn">Model · <span class="kb">⌘⇧I</span></div>
+      <div class="lv"><span class="hl">Opus 5.5</span><span>Sonnet 5.5</span><span>Haiku 5.5</span></div>
+      <div class="bd">Opus for design and open-ended tasks. Haiku for quick questions.</div>
+    </div>
+    <div class="box b">
+      <div class="bn">Effort · <span class="kb">⌘⇧E</span></div>
+      <div class="lv"><span>low</span><span>medium</span><span>high</span><span class="hl">xhigh</span><span>max</span><span>auto</span></div>
+      <div class="bd">How long Claude thinks before answering. For heavy tasks, toggle <strong>Ultracode</strong> in <code>/effort</code>.</div>
+    </div>
+  </div>
+
+  <div class="scale" data-play>
+    <i data-at="0" data-root="k1" hidden></i>
+    <i data-at="2400" data-root="k3" hidden></i>
+    <div class="rail"></div>
+    <div class="knob"></div>
+    <div class="stops">
+      <div class="st p"><span class="dot">1</span><span class="nm">Plan</span><span class="ds">Explores and proposes a plan. <strong style="color:var(--w);font-weight:500;">Leaves code untouched.</strong></span></div>
+      <div class="st"><span class="dot">2</span><span class="nm">Manual</span><span class="ds">Asks before every edit and command.</span></div>
+      <div class="st e"><span class="dot">3</span><span class="nm">Accept edits</span><span class="ds">Edits files. Asks about the rest.</span></div>
+      <div class="st"><span class="dot">4</span><span class="nm">Auto</span><span class="ds">A background classifier approves safe actions.</span></div>
+      <div class="st"><span class="dot">5</span><span class="nm">Bypass permissions</span><span class="ds">Skips prompts. Isolated environments only.</span></div>
+    </div>
+  </div>
+
+  <div class="recipe"><span>My recipe</span><b>Plan</b><span class="ar">→</span><span>Approve plan</span><span class="ar">→</span><b>Accept edits</b><span style="margin-inline-start:30px;color:var(--w3);font-size:20px;"><span class="kb">⌘⇧M</span> switches modes</span></div>
+</section>
+
+<!-- ══════════ 06 · preview ══════════ -->
+<section data-label="Desktop · Preview">
+  <div class="kicker">06 / Preview · <span class="kb">⌘⇧B</span></div>
+  <h1 class="title-sm">The site runs here. <em>Claude checks it.</em></h1>
+
+  <div class="duo" data-play>
+    <div>
+      <div class="codeb fx-up" data-at="100">
+        <div class="cbh"><span>.claude/launch.json</span><span>studio-os</span></div>
+<pre>{
+  <span class="kk">"version"</span>: <span class="s">"0.0.1"</span>,
+  <span class="kk">"configurations"</span>: [
+    {
+      <span class="kk">"name"</span>: <span class="s">"studio-os-dev"</span>,
+      <span class="kk">"runtimeExecutable"</span>: <span class="s">"npm"</span>,
+      <span class="kk">"runtimeArgs"</span>: [<span class="s">"run"</span>, <span class="s">"dev"</span>],
+      <span class="kk">"port"</span>: <span class="num">3001</span>
+    }
+  ]
+}</pre>
+      </div>
+      <ul class="points" style="margin-top:24px;">
+        <li><span class="n">01</span><span><strong>Your project’s servers.</strong> ▶ starts the server. Claude can write the configuration too.</span></li>
+        <li><span class="n">02</span><span><strong>External site?</strong> Claude asks permission. Allow once · Always allow · Deny.</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Auto-verify <em>— on by default</em></h3>
+      <p>After each change, Claude checks the result.</p>
+      <div class="vflow">
+        <div class="vf" data-at="900"><span class="i">1</span><span><strong>Edits</strong> the code</span></div>
+        <div class="vf" data-at="1700"><span class="i">2</span><span><strong>Captures</strong> the preview</span></div>
+        <div class="vf" data-at="2500"><span class="i">3</span><span><strong>Checks for errors</strong> and actual changes</span></div>
+        <div class="vf" data-at="3300"><span class="i">✓</span><span>Only then says <strong>“Done”</strong></span></div>
+      </div>
+      <p style="margin-top:18px;font-size:20px;color:var(--w3);">Disable with <code class="k">"autoVerify": false</code> or the browser’s ⋮ menu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 · point & mark ══════════ -->
+<section data-label="Desktop · Point and mark">
+  <div class="kicker">07 / Point and mark</div>
+  <h1 class="title-sm">Less explaining. <em>More pointing.</em></h1>
+
+  <div class="duo wide" data-play>
+    <div>
+      <div class="pv">
+        <i data-at="500" data-root="c1" hidden></i>
+        <i data-at="4200" data-root="c2" hidden></i>
+        <div class="url"><span style="color:#6f6f7b">‹ ›</span><div class="bar">localhost:3001/projects</div><span class="pick">⌖</span></div>
+        <div class="page">
+          <h4>Projects</h4>
+          <div class="sub">All active projects across your clients</div>
+          <div class="btns"><span class="btn">Filter</span><span class="btn pri">+ New Project<span class="sel fx-in" data-at="1400"></span></span></div>
+          <div class="stats">
+            <div class="stat">Active Projects<b>12</b></div><div class="stat">In Review<b>4</b></div>
+            <div class="stat">Completed<b>28</b></div><div class="stat">Avg. Turnaround<b>6.2d</b></div>
+          </div>
+        </div>
+        <svg class="ann" viewBox="0 0 600 190" preserveAspectRatio="none"><path data-at="4700" d="M300,8 C450,0 590,30 588,98 C586,170 430,186 296,184 C150,182 10,168 12,96 C14,26 160,10 318,14"/></svg>
+        <div class="anote fx-pop" data-at="6000">Why is everything red?</div>
+        <div class="tools"><span>↖</span><span class="pen">✎</span><span>▢</span><span>T</span></div>
+        <div class="cmp"><span class="atchip fx-pop" data-at="2000">⌖ button · New Project</span><span data-at="2500" data-type="full width on phones" data-speed="40"></span></div>
+        <svg class="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="box a" style="margin-bottom:22px;">
+        <div class="bn"><span class="kb">⌘⇧S</span> · Select an element</div>
+        <div class="bd">Click an element to add it to the conversation. <strong>Skip “the blue button in the top right.”</strong></div>
+      </div>
+      <div class="box d">
+        <div class="bn">Mark up the screen</div>
+        <div class="bd">Pen · box · text, directly on the preview. <strong>Figma-style feedback</strong> — Claude sees your markup.</div>
+      </div>
+      <p style="margin-top:22px;font-size:21px;">Screenshots work too. <strong>Drag into the box</strong> or use <strong>+</strong>.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ 08 · iOS simulator ══════════ -->
+<section data-label="Desktop · iOS Simulator">
+  <div class="kicker">08 / iOS Simulator · Public beta</div>
+  <h1 class="title-sm">Same project. <em>Now on iPhone.</em></h1>
+
+  <div class="ba" data-play>
+    <div class="ph-frame fx-up" data-at="200"><div class="ph-cap bad">Before</div><img src="../../claude-code-course/assets/claude-app/sim-before.png" alt="Before — desktop dashboard squeezed onto a phone"></div>
+    <div class="ph-frame fx-up" data-at="900"><div class="ph-cap good">After · one prompt</div><img src="../../claude-code-course/assets/claude-app/sim-after.png" alt="After — mobile dashboard with a tab bar"></div>
+    <div class="col">
+      <h3 class="fx-up" data-at="1400">Say <em>“Run it in the simulator and test it.”</em></h3>
+      <ul class="points">
+        <li class="fx-up" data-at="1800"><span class="n">01</span><span><strong>The panel opens</strong> beside the chat. Pick a device from the menu.</span></li>
+        <li class="fx-up" data-at="2200"><span class="n">02</span><span><strong>Claude taps and scrolls</strong> — “Claude is using this device” appears. You can tap too.</span></li>
+        <li class="fx-up" data-at="2600"><span class="n">03</span><span><strong>Captures, checks and fixes</strong> — then takes another screenshot before calling it done.</span></li>
+        <li class="fx-up" data-at="3000"><span class="n">04</span><span><strong><span class="kb">⌘S</span></strong> Screenshot · <strong><span class="kb">⌘R</span></strong> Record · <strong><span class="kb">⌘⇧H</span></strong> Home · up to four devices per session.</span></li>
+      </ul>
+      <p class="fx-up" data-at="3500" style="margin-top:20px;font-size:20px;"><strong>Requires</strong> Mac with Xcode and a Local session. Simulators only. <strong>No Xcode?</strong> Use iPhone mode in Chrome DevTools or your phone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 · diff ══════════ -->
+<section data-label="Desktop · Diff">
+  <div class="kicker">09 / Diff · <span class="kb">⌘⇧D</span></div>
+  <h1 class="title-sm">See what changed. <em>Comment on the line.</em></h1>
+
+  <div class="duo wide" data-play>
+    <div>
+      <div class="df">
+        <div class="fh"><span>components/mobile-tab-bar.tsx</span><span class="ct"><span class="a">+12</span> <span class="r">−1</span></span></div>
+        <div style="padding:10px 0;">
+          <div class="ln"><span class="no">71</span><span class="sg"> </span><span>  return (</span></div>
+          <div class="ln"><span class="no">72</span><span class="sg"> </span><span>    &lt;Link href={item.href}</span></div>
+          <div class="ln del fx-in" data-at="300"><span class="no">73</span><span class="sg">−</span><span>      className="text-xs"&gt;</span></div>
+          <div class="ln add fx-in" data-at="700"><span class="no">73</span><span class="sg">+</span><span>      className="h-14 text-[10px]"&gt;</span></div>
+          <div class="ln add fx-in" data-at="1000"><span class="no">74</span><span class="sg">+</span><span>      &lt;item.icon className="size-5" /&gt;<span class="plus fx-pop" data-at="1900">+</span></span></div>
+          <div class="cmt fx-up" data-at="2400">
+            <div class="who">you · line 74</div>
+            <div class="tx" data-at="2700" data-type="Icons are too small. Try 22px and a thicker active stroke." data-speed="34"></div>
+            <div class="act"><span class="go fx-pop" data-at="4700"><span class="kb">⌘↵</span> Submit</span><span>Cancel</span></div>
+          </div>
+          <div class="reply fx-up" data-at="5500">● Claude · Updated icon size and active stroke weight</div>
+          <div class="ln add fx-in" data-at="5900"><span class="no">75</span><span class="sg">+</span><span>      &lt;span&gt;{item.label}&lt;/span&gt;</span></div>
+          <div class="ln"><span class="no">76</span><span class="sg"> </span><span>    &lt;/Link&gt;</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <ul class="points">
+        <li><span class="n">01</span><span><strong>Changes card</strong> — click <code>+12 −1</code> to open the diff.</span></li>
+        <li><span class="n">02</span><span><strong>Comment on a line</strong> — hover, <strong>+</strong>, type. <strong><span class="kb">⌘↵</span></strong> sends all comments together.</span></li>
+        <li><span class="n">03</span><span><strong>In Manual mode</strong> accept or reject each change.</span></li>
+        <li><span class="n">04</span><span><code>/code-review</code> — findings card with Walk through in diff · Fix this one · Apply fixes.</span></li>
+        <li><span class="n">05</span><span><strong>PR</strong> — ⋮ menu with Auto-fix · Merge when ready.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 10 · parallel ══════════ -->
+<section data-label="Desktop · Parallel work">
+  <div class="kicker">10 / Parallel sessions · Worktree</div>
+  <h1 class="title-sm">Three directions. <em>At the same time.</em></h1>
+
+  <div class="duo" data-play>
+    <div class="col" style="justify-content:center;">
+      <p>Each session with a <strong>Worktree</strong> uses its own copy of the project (<code class="k">.claude/worktrees/</code>). <strong>No overwrites.</strong></p>
+      <ul class="points" style="margin-top:26px;">
+        <li><span class="n">A</span><span><strong>Three designs</strong> for the same screen. Compare in Preview and choose.</span></li>
+        <li><span class="n">B</span><span><strong>Divide the work</strong> — one session builds, one writes stories, one runs <code>/code-review</code>.</span></li>
+        <li><span class="n">C</span><span><strong>Explore safely</strong> — dislike it? Delete the worktree. Main stays intact.</span></li>
+      </ul>
+      <div class="note">Requires Git · copy files like <code>.env</code> using <code>.worktreeinclude</code> · <span class="kb">⌃Tab</span> switch sessions.</div>
+    </div>
+    <div style="justify-content:center;">
+      <div class="par">
+        <div class="hd">Sessions · studio-os</div>
+        <div class="ses"><span class="nm">Tasks screen · minimal</span><span class="wt">worktree · tasks-a</span><span class="ok" data-at="2900">✓ done</span><div class="pg"><i data-at="300"></i></div></div>
+        <div class="ses"><span class="nm">Tasks screen · bold kanban</span><span class="wt">worktree · tasks-b</span><span class="ok" data-at="3900">✓ done</span><div class="pg"><i data-at="300"></i></div></div>
+        <div class="ses"><span class="nm">Tasks screen · swipe list</span><span class="wt">worktree · tasks-c</span><span class="ok" data-at="4900">✓ done</span><div class="pg"><i data-at="300"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 · away from the computer ══════════ -->
+<section data-label="Desktop · Away from your desk">
+  <div class="kicker">11 / Background and mobile</div>
+  <h1 class="title-sm">Claude keeps working <em>while you’re away.</em></h1>
+
+  <div class="quad" data-play>
+    <div class="box a fx-up" data-at="200">
+      <div class="bn">Scheduled tasks</div>
+      <div class="bt">Recurring task</div>
+      <div class="bd">In the sidebar <strong>Scheduled → New task</strong>. Hourly, daily, weekdays or your own schedule.</div>
+      <div class="ex">every morning: screenshot all screens, flag what changed</div>
+      <div class="when">Runs with the app open</div>
+    </div>
+    <div class="box b fx-up" data-at="600">
+      <div class="bn">Routines · /schedule</div>
+      <div class="bt">Cloud task</div>
+      <div class="bd">Like Scheduled, but <strong>in the cloud</strong>. GitHub events can trigger it too.</div>
+      <div class="ex">on every new PR: run /code-review</div>
+      <div class="when">Runs with your computer off</div>
+    </div>
+    <div class="box c fx-up" data-at="1000">
+      <div class="bn">Remote Control · /rc</div>
+      <div class="bt">Continue on your phone</div>
+      <div class="bd">Access your computer session <strong>in the Claude mobile app</strong> or at claude.ai/code. <code>/mobile</code> shows a QR code.</div>
+      <div class="when">Keep your computer on</div>
+    </div>
+    <div class="box d fx-up" data-at="1400">
+      <div class="bn">Dispatch</div>
+      <div class="bt">Start from your phone</div>
+      <div class="bd">Send a task from your phone, <strong>the session opens on your computer</strong> and you’re notified when it’s done.</div>
+      <div class="when">Pro · Max · Ultra</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 12 · commands ══════════ -->
+<section data-label="Desktop · Commands">
+  <div class="kicker">12 / Commands to remember</div>
+  <h1 class="title-sm">Ten commands. <em>Most of your work.</em></h1>
+
+  <div class="tbl c3" style="grid-template-columns:250px 1fr 1fr;flex:1;" data-play>
+    <div class="h">Command</div><div class="h">What it does</div><div class="h">When</div>
+    <div class="cmd">/goal</div><div class="w">Works until a condition is met</div><div>“Every screen has empty, loading and error states”</div>
+    <div class="cmd">/code-review</div><div class="w">Code review with an in-app findings card</div><div>Before a PR · <code>ultra</code> = deeper cloud review</div>
+    <div class="cmd p">/effort</div><div class="w">How hard Claude thinks · Ultracode</div><div>Heavy tasks or quick edits</div>
+    <div class="cmd p">/btw</div><div class="w">Ask a question outside the chat</div><div>“Wait, what’s flex-1?”</div>
+    <div class="cmd p">/compact · /context</div><div class="w">Compression and context usage</div><div>A long chat is slowing down</div>
+    <div class="cmd p">/rename</div><div class="w">Give a session a clear name</div><div>Several sessions running in parallel</div>
+    <div class="cmd a">/artifacts</div><div class="w">A shared live page from the session</div><div>Reports, summaries, client demos</div>
+    <div class="cmd a">/slides</div><div class="w">A presentation from the session <span class="beta">beta</span></div><div>Present design directions</div>
+    <div class="cmd c">/rc · /mobile</div><div class="w">Continue on your phone</div><div>Leaving your desk mid-task</div>
+    <div class="cmd c">/schedule</div><div class="w">Scheduled cloud task</div><div>Daily checks</div>
+  </div>
+</section>
+
+<!-- ══════════ 13 · commands for working in code ══════════ -->
+<section data-label="Desktop · Coding commands">
+  <div class="kicker">13 / Coding commands</div>
+  <h1 class="title-sm">Ten more <em>for working in code.</em></h1>
+
+  <div class="tbl c3" style="grid-template-columns:420px 1fr 1fr;flex:1;" data-play>
+    <div class="h">Command</div><div class="h">What it does</div><div class="h">When</div>
+    <div class="cmd">/init</div><div class="w"><span>Creates <code>CLAUDE.md</code> with project rules</span></div><div>New project, before your first prompt</div>
+    <div class="cmd">/fewer-permission-prompts</div><div class="w">Fewer approval dialogs for reads</div><div>When prompts get tiring</div>
+    <div class="cmd p">/design</div><div class="w">Screens, flows and landing pages as Claude Design artboards</div><div>Explore directions before coding</div>
+    <div class="cmd p">/motion</div><div class="w">Animate an Artifact in the desktop app</div><div>Transitions, loading, microinteractions</div>
+    <div class="cmd p">/run</div><div class="w">Runs the app and demonstrates the change</div><div>“Show me it works”</div>
+    <div class="cmd p">/loop</div><div class="w">Repeat a prompt while the session is open</div><div>“Every 10 min, capture screens and report changes”</div>
+    <div class="cmd a">/rewind · /undo</div><div class="w">Rewind the code and conversation</div><div>Claude took a wrong turn</div>
+    <div class="cmd a">/simplify</div><div class="w">Remove duplication and complexity</div><div>When it works, before the PR</div>
+    <div class="cmd c">/ship</div><div class="w">Commit, push, PR, review and fix until the PR closes</div><div>Ready to share with the team</div>
+    <div class="cmd c">/insights</div><div class="w">Report on recent sessions and what worked</div><div>Review your habits at week’s end</div>
+  </div>
+</section>
+
+<!-- ══════════ 14 · shortcuts ══════════ -->
+<section data-label="Desktop · Shortcuts">
+  <div class="kicker">14 / Keyboard shortcuts</div>
+  <h1 class="title-sm">Twelve shortcuts. <em><span class="kb">⌘/</span> shows them all.</em></h1>
+
+  <div class="keys" data-play>
+    <div class="key a fx-pop" data-at="100"><div class="kb"><kbd>⌘</kbd><kbd>N</kbd></div><div class="kt">New session</div></div>
+    <div class="key a fx-pop" data-at="200"><div class="kb"><kbd>⌃</kbd><kbd>Tab</kbd></div><div class="kt">Switch sessions</div></div>
+    <div class="key a fx-pop" data-at="300"><div class="kb"><kbd>Esc</kbd></div><div class="kt">Stop</div><div class="kd">Stops Claude immediately.</div></div>
+    <div class="key a fx-pop" data-at="400"><div class="kb"><kbd>⌘</kbd><kbd>;</kbd></div><div class="kt">Side chat</div></div>
+    <div class="key b fx-pop" data-at="500"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd></div><div class="kt">Browser · Preview</div></div>
+    <div class="key b fx-pop" data-at="600"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>S</kbd></div><div class="kt">Select an element</div></div>
+    <div class="key b fx-pop" data-at="700"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></div><div class="kt">Diff</div></div>
+    <div class="key b fx-pop" data-at="800"><div class="kb"><kbd>⌃</kbd><kbd>]</kbd></div><div class="kt">Latest Artifact</div></div>
+    <div class="key c fx-pop" data-at="900"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></div><div class="kt">Permission mode</div></div>
+    <div class="key c fx-pop" data-at="1000"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>I</kbd></div><div class="kt">Model</div></div>
+    <div class="key c fx-pop" data-at="1100"><div class="kb"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>E</kbd></div><div class="kt">Effort</div></div>
+    <div class="key c fx-pop" data-at="1200"><div class="kb"><kbd>⌃</kbd><kbd>O</kbd></div><div class="kt">Visibility</div><div class="kd">Normal · Thinking · Verbose</div></div>
+  </div>
+</section>
+
+<!-- ══════════ 15 · what's new ══════════ -->
+<section data-label="Desktop · What’s new">
+  <div class="kicker">15 / Recent updates</div>
+  <h1 class="title-sm">Three months. <em>Lots of changes.</em></h1>
+
+  <div data-play>
+  <div class="news">
+    <div class="nw hot fx-up" data-at="100"><span class="dt">31.10</span><span class="tx"><code>/code-review</code> shows a <strong>findings card</strong> inside the app</span></div>
+    <div class="nw fx-up" data-at="550"><span class="dt">28.09</span><span class="tx"><strong>Ultracode</strong> — a separate toggle in <code>/effort</code> for heavy tasks</span></div>
+    <div class="nw hot fx-up" data-at="200"><span class="dt">30.10</span><span class="tx"><strong>Automatic compression</strong> for very long sessions</span></div>
+    <div class="nw fx-up" data-at="650"><span class="dt">23.09</span><span class="tx"><strong>Artifacts</strong> even when continuing on mobile</span></div>
+    <div class="nw fx-up" data-at="300"><span class="dt">16.10</span><span class="tx"><strong>Subagents stay in the background</strong> — chat stays responsive</span></div>
+    <div class="nw fx-up" data-at="750"><span class="dt">27.08</span><span class="tx">Desktop sessions <strong>are no longer deleted</strong> after 30 days</span></div>
+    <div class="nw fx-up" data-at="400"><span class="dt">30.09</span><span class="tx"><strong>Mods</strong> work inside the app</span></div>
+    <div class="nw fx-up" data-at="850"><span class="dt">17.08</span><span class="tx">Effort and permissions <strong>sync to mobile</strong> (Remote Control)</span></div>
+  </div>
+  <div class="hl-strip fx-up" data-at="1100"><span class="hk">New</span><span><strong>iOS Simulator</strong> in the app — Claude runs, taps and captures an Xcode iPhone simulator</span><span class="beta">public beta</span></div>
+  </div>
+  <div class="note" style="margin-top:auto;">Source · Claude Code changelog · code.claude.com/docs/en/changelog · November 2, 2026</div>
+</section>
+
+<!-- ══════════ 16 · live demo ══════════ -->
+<section data-label="Desktop · Live demo">
+  <div class="kicker">16 / Live demo · Studio OS</div>
+  <h1 class="title-sm">Desktop to iPhone. <em>In one window.</em></h1>
+
+  <div class="tl" data-play>
+    <div class="t fx-up" data-at="100"><span class="tn">01</span><span class="tx"><strong>Open the folder</strong> — server starts automatically from <code>launch.json</code></span><span class="where"><b>Preview</b> · <span class="kb">⌘⇧B</span></span></div>
+    <div class="t fx-up" data-at="400"><span class="tn">02</span><span class="tx">In <strong>Plan</strong>, ask “Build a mobile version of the dashboard and projects”</span><span class="where"><b>Mode</b> · <span class="kb">⌘⇧M</span></span></div>
+    <div class="t fx-up" data-at="700"><span class="tn">03</span><span class="tx"><strong>Approve the plan</strong> and switch to Accept edits</span><span class="where"><b>Accept edits</b></span></div>
+    <div class="t fx-up" data-at="1000"><span class="tn">04</span><span class="tx">Claude <strong>runs on iPhone, captures and fixes</strong> on its own</span><span class="where"><b>iOS Simulator</b></span></div>
+    <div class="t fx-up" data-at="1300"><span class="tn">05</span><span class="tx"><strong>Use the pen</strong> to flag what’s off. “Why is everything red?”</span><span class="where"><b>Annotate</b> · <span class="kb">⌘⇧S</span></span></div>
+    <div class="t fx-up" data-at="1600"><span class="tn">06</span><span class="tx"><strong>Comment on a line</strong> in Diff, then <strong>Add to Home Screen</strong></span><span class="where"><b>Diff</b> · <span class="kb">⌘⇧D</span></span></div>
+  </div>
+</section>
+
+<!-- ══════════ 17 · habits ══════════ -->
+<section data-label="Desktop · Takeaways">
+  <div class="kicker">17 / Takeaways</div>
+  <h1 class="title-sm">Five habits <em>for desktop.</em></h1>
+
+  <div class="habits" data-play>
+    <div class="hb fx-up" data-at="100"><span class="n">1</span><span class="t">Plan first. Approve. Then edit.</span><span class="d"><b>Plan</b> → Accept edits</span></div>
+    <div class="hb fx-up" data-at="450"><span class="n">2</span><span class="t">Point to what you mean.</span><span class="d"><b><span class="kb">⌘⇧S</span></b> · annotate</span></div>
+    <div class="hb fx-up" data-at="800"><span class="n">3</span><span class="t">Let Claude check its work.</span><span class="d"><b>Preview</b> · auto-verify</span></div>
+    <div class="hb fx-up" data-at="1150"><span class="n">4</span><span class="t">Explore directions in parallel.</span><span class="d"><b>Worktree</b> · <span class="kb">⌃Tab</span></span></div>
+    <div class="hb fx-up" data-at="1500"><span class="n">5</span><span class="t">Comment directly in Diff.</span><span class="d"><b><span class="kb">⌘⇧D</span></b> · <span class="kb">⌘↵</span></span></div>
+  </div>
+</section>
+
+
+</deck-stage>
+
+<script>
+/* ═══ timeline engine — clock-based (elapsed time, one interval) so
+   Chrome's timer throttling in an occluded window can't stall it.
+   Plays when its slide becomes active; click a [data-play] root to replay;
+   reduced-motion or any other slide → final state. ═══ */
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var players = [];
+  document.querySelectorAll('[data-play]').forEach(function(root){
+    var slide = root.closest('section');
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-at]'));
+    if (root.hasAttribute('data-at')) items.unshift(root);
+    var total = 0;
+    items.forEach(function(el){
+      var end = +el.getAttribute('data-at') || 0;
+      var txt = el.getAttribute('data-type');
+      if (txt != null) end += txt.length * (+el.getAttribute('data-speed') || 30);
+      if (end > total) total = end;
+    });
+    var iv = null, t0 = 0;
+    function apply(t){
+      items.forEach(function(el){
+        var at = +el.getAttribute('data-at') || 0;
+        var on = t >= at;
+        el.classList.toggle('on', on);
+        var txt = el.getAttribute('data-type');
+        if (txt != null){
+          var sp = +el.getAttribute('data-speed') || 30;
+          var n = Math.max(0, Math.min(txt.length, Math.floor((t - at) / sp)));
+          if (el.textContent !== txt.slice(0, n)) el.textContent = txt.slice(0, n);
+          el.classList.toggle('typing', on && n < txt.length);
+        }
+        var rc = el.getAttribute('data-root');
+        if (rc) root.classList.toggle(rc, on);
+      });
+    }
+    function stop(){ if (iv){ clearInterval(iv); iv = null; } }
+    function finish(){ stop(); apply(1e9); }
+    function play(){
+      stop(); apply(-1);
+      if (reduced){ finish(); return; }
+      t0 = Date.now();
+      iv = setInterval(function(){ var t = Date.now() - t0; apply(t); if (t > total + 300) stop(); }, 40);
+    }
+    root.addEventListener('click', play);
+    players.push({ slide: slide, play: play, finish: finish });
+  });
+  var deck = document.querySelector('deck-stage');
+  if (deck) deck.addEventListener('slidechange', function(e){
+    var s = e.detail && e.detail.slide;
+    players.forEach(function(p){ if (p.slide === s) setTimeout(p.play, 320); else p.finish(); });
+  });
+  players.forEach(function(p){ p.finish(); });
+})();
+</script>
+<script>
+/* ═══ click-step engine — any root with data-steps="N": each click / → reveals step k
+   (elements with data-s="k"; data-at = ms after that click; data-type types; data-root
+   adds a class to the root). data-s="0" plays on entering the slide. Keys are caught
+   only while the slide is active; after the last step navigation moves on. ═══ */
+(function(){
+  var deck=document.querySelector('deck-stage'); if(!deck) return;
+  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctrls=Array.prototype.slice.call(document.querySelectorAll('[data-steps]')).map(function(root){
+    var MAX=+root.getAttribute('data-steps'), slide=root.closest('section');
+    var items=Array.prototype.slice.call(root.querySelectorAll('[data-s]'));
+    var count=slide.querySelector('[data-scount]');
+    var step=0, iv=null, t0=0;
+    function setEl(el,on,t){
+      var at=+el.getAttribute('data-at')||0, show=on&&t>=at;
+      el.classList.toggle('on',show);
+      var txt=el.getAttribute('data-type');
+      if(txt!=null){
+        var sp=+el.getAttribute('data-speed')||30;
+        var n=!show?0:(t===Infinity?txt.length:Math.max(0,Math.min(txt.length,Math.floor((t-at)/sp))));
+        if(el.textContent!==txt.slice(0,n)) el.textContent=txt.slice(0,n);
+        el.classList.toggle('typing',show&&n<txt.length);
+      }
+      var rc=el.getAttribute('data-root'); if(rc) root.classList.toggle(rc,show);
+    }
+    function apply(t){
+      items.forEach(function(el){
+        var k=+el.getAttribute('data-s');
+        setEl(el, k<=step, k<step?Infinity:t);
+        el.classList.toggle('cur', k===step && step>0);
+      });
+      if(count) count.textContent=step+' / '+MAX;
+    }
+    function stop(){ if(iv){ clearInterval(iv); iv=null; } }
+    function play(){
+      stop(); if(reduced){ apply(Infinity); return; }
+      t0=Date.now(); apply(0);
+      iv=setInterval(function(){ var t=Date.now()-t0; if(t>7000){ stop(); apply(Infinity); } else apply(t); },40);
+    }
+    function active(){ return slide.hasAttribute('data-deck-active'); }
+    root.addEventListener('click',function(e){ if(!active()) return; e.preventDefault(); e.stopPropagation(); if(step<MAX){ step++; play(); } });
+    return {
+      slide:slide,
+      next:function(){ if(!active()||step>=MAX) return false; step++; play(); return true; },
+      prev:function(){ if(!active()||step<=0) return false; step--; stop(); apply(Infinity); return true; },
+      enter:function(back){ stop(); if(back){ step=MAX; apply(Infinity); } else { step=0; play(); } },
+      leave:function(){ stop(); }
+    };
+  });
+  if(!ctrls.length) return;
+  window.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key, isN=(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Spacebar'||k==='Enter'), isP=(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp');
+    if(!isN&&!isP) return;
+    for(var i=0;i<ctrls.length;i++){ if(isN?ctrls[i].next():ctrls[i].prev()){ e.preventDefault(); e.stopImmediatePropagation(); return; } }
+  },true);
+  if(typeof deck.next==='function'){ var n0=deck.next.bind(deck); deck.next=function(){ for(var i=0;i<ctrls.length;i++) if(ctrls[i].next()) return; return n0.apply(null,arguments); }; }
+  if(typeof deck.prev==='function'){ var p0=deck.prev.bind(deck); deck.prev=function(){ for(var i=0;i<ctrls.length;i++) if(ctrls[i].prev()) return; return p0.apply(null,arguments); }; }
+  deck.addEventListener('slidechange',function(e){
+    var d=e.detail||{}, back=(typeof d.previousIndex==='number' && d.previousIndex>d.index);
+    ctrls.forEach(function(c){ if(d.slide===c.slide) c.enter(back); else c.leave(); });
+  });
+  ctrls.forEach(function(c){ c.enter(true); }); /* sensible default (print / landing mid-deck) */
+})();
+</script>
+<script>
+/* slide "Desktop · Anatomy" — one number per click / arrow, so each can be explained.
+   Intercepts keys only while this slide is active (capture phase, same pattern as the
+   terminal chapter's REPL slide) and also wraps deck.next/prev so on-screen / shell
+   navigation steps through the numbers too. After the 8th, navigation moves on. */
+(function(){
+  var LABEL='Desktop · Anatomy', MAX=8, step=0;
+  var root=document.getElementById('anat-steps'); if(!root) return;
+  var count=document.getElementById('anat-count');
+  var deck=document.querySelector('deck-stage');
+  function slide(){ return root.closest('section'); }
+  function isActive(){ var s=slide(); return !!(s && s.hasAttribute('data-deck-active')); }
+  function render(){
+    root.querySelectorAll('[data-step]').forEach(function(el){
+      var n=+el.getAttribute('data-step');
+      el.classList.toggle('on', n<=step);
+      el.classList.toggle('cur', n===step);
+    });
+    if(count) count.textContent=step+' / '+MAX;
+    root.classList.toggle('sim-in', step>=MAX);
+  }
+  function doNext(){ if(!isActive()||step>=MAX) return false; step++; render(); return true; }
+  function doPrev(){ if(!isActive()||step<=0) return false; step--; render(); return true; }
+  window.addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(!isActive()) return;
+    var k=e.key, isN=(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Spacebar'||k==='Enter'), isP=(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp');
+    if(!isN && !isP) return;
+    if(isN?doNext():doPrev()){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  root.addEventListener('click', function(e){ if(!isActive()) return; e.preventDefault(); e.stopPropagation(); doNext(); });
+  if(deck){
+    if(typeof deck.next==='function'){ var n0=deck.next.bind(deck); deck.next=function(){ if(doNext()) return; return n0.apply(null,arguments); }; }
+    if(typeof deck.prev==='function'){ var p0=deck.prev.bind(deck); deck.prev=function(){ if(doPrev()) return; return p0.apply(null,arguments); }; }
+    deck.addEventListener('slidechange', function(e){
+      var d=e.detail||{};
+      if(d.slide===slide()){ step=(typeof d.previousIndex==='number' && d.previousIndex>d.index)?MAX:0; render(); }
+    });
+  }
+  step=0; render();
+})();
+</script>
+<script src="../../claude-code-course/workshop-bridge.js"></script>
+</body>
+</html>

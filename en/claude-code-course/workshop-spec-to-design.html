@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · spec → design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="../../claude-code-course/deck-stage.js"></script>
+<style>
+.pipe{display:flex;align-items:stretch;gap:0;flex:1;margin-top:20px;}
+.pipe .node{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+.pipe .node .nt{font-family:var(--mono);font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.pipe .node .nh{font-size:30px;font-weight:800;color:var(--w);line-height:1.1;}
+.pipe .node .nd{font-size:21px;color:var(--w2);font-weight:300;line-height:1.4;}
+.pipe .node.a{border-color:rgba(99,85,245,.35);} .pipe .node.a .nt{color:var(--ink2);}
+.pipe .node.b{border-color:rgba(0,212,160,.32);} .pipe .node.b .nt{color:var(--teal);}
+.pipe .arr{display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:38px;padding:0 18px;flex:0 0 auto;}
+.map-row{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line);}
+.map-row:first-child{border-top:none;}
+.map-row .ml{font-family:var(--mono);font-size:23px;color:var(--ink2);letter-spacing:.04em;}
+.map-row .mv{font-size:24px;color:var(--w2);font-weight:300;line-height:1.4;}
+.map-row .mv strong{color:var(--w);font-weight:500;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="Opening · spec→design">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">Section 05</div>
+    <div class="kicker">My workflow · spec → design</div>
+    <h1 class="hero">spec <em>→</em> design<em>.</em></h1>
+    <div class="cover-lede">From <strong>PRD</strong> to screens. The <strong>PM</strong> skill analyzes the document. The <strong>designer</strong> skill creates features and screens.</div>
+  </section>
+
+  <section data-label="The idea">
+    <div class="eyebrow">The idea</div>
+    <h1 class="title-sm">From a document <em>to screens.</em></h1>
+    <div class="pipe">
+      <div class="node a"><div class="nt">PRD</div><div class="nh">Document</div><div class="nd">Requirements, context, goals.</div></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="nt">PM skill</div><div class="nh">Analysis</div><div class="nd">Turn text into a clear task.</div></div>
+      <div class="arr">→</div>
+      <div class="node b"><div class="nt">designer skill</div><div class="nh">Screens</div><div class="nd">Features and concepts.</div></div>
+    </div>
+  </section>
+
+  <section data-label="pm-skill">
+    <div class="eyebrow"><span class="n">01</span> The PM skill</div>
+    <h1 class="title-sm">Build a <em>PM skill</em> to analyze the document.</h1>
+    <div class="lede" style="margin-bottom:8px">The same <strong>six elements</strong> from a product manager’s perspective.</div>
+    <div>
+      <div class="map-row"><div class="ml">Purpose</div><div class="mv">Analyze the PRD and turn it into a <strong>clear task</strong>.</div></div>
+      <div class="map-row"><div class="ml">Triggers</div><div class="mv">When I provide a document or spec for analysis.</div></div>
+      <div class="map-row"><div class="ml">Method</div><div class="mv">RICE · JTBD · Product playbooks.</div></div>
+      <div class="map-row"><div class="ml">Org Context</div><div class="mv">OKRs, prior decisions, code.</div></div>
+      <div class="map-row"><div class="ml">Output</div><div class="mv">Specs, decisions, briefs.</div></div>
+      <div class="map-row"><div class="ml">MCP &amp; Tools</div><div class="mv">JIRA · Mixpanel · Slack.</div></div>
+    </div>
+  </section>
+
+  <section data-label="designer-skill-prd">
+    <div class="eyebrow"><span class="n">02</span> The main task</div>
+    <h1 class="title-sm">Use the <em>designer skill</em> to turn PRDs into screens.</h1>
+    <div class="lede">I do most of this work with <strong>the designer I created</strong>. This skill reads the document and creates <strong>screens and features</strong> as needed based on the PRD. It’s the skill from Section 03 in action.</div>
+  </section>
+
+  <section data-label="direct-from-prd">
+    <div class="eyebrow"><span class="n">03</span> Try it</div>
+    <h1 class="title-sm">Build features <em>directly from a PRD.</em></h1>
+    <div class="lede">Try building features and screens <strong>directly from the text</strong> of the PRD. See how far the document alone takes you.</div>
+  </section>
+
+  <section data-label="two-concepts">
+    <div class="eyebrow"><span class="n">04</span> My recommendation</div>
+    <h1 class="title-sm">Generate <em>two concepts</em> in separate environments.</h1>
+    <div class="versus">
+      <div class="card accent"><div class="cn">CONCEPT A</div><div class="ct">Environment one</div><div class="cd">One direction, visual language and structure.</div></div>
+      <div class="card teal"><div class="cn">CONCEPT B</div><div class="ct">Environment two</div><div class="cd">A different approach. Compare and choose.</div></div>
+    </div>
+  </section>
+
+  <section data-label="refine-ui">
+    <div class="eyebrow"><span class="n">05</span> Finally</div>
+    <h1 class="title-sm">Refine the UI <em>to match the design.</em></h1>
+    <div class="lede">Bring the whole UI in line with the design. <strong>Focus on the case details screen</strong> we added without any early corrections. Finish the polish there.</div>
+  </section>
+
+  <section class="cover" data-label="Closing">
+    <div class="kicker">Spec → Design · Recap</div>
+    <h1 class="title-sm">PRD in. <em>Screens out.</em></h1>
+    <div class="cover-lede">PM skill analyzes · designer skill creates · two concepts · final design polish.</div>
+    <div class="footer"><span>Daniel Boaron · Design&nbsp;AI</span><span>Section 05 · spec → design</span></div>
+  </section>
+
+</deck-stage>
+<script src="../../claude-code-course/workshop-bridge.js"></script>
+</body>
+</html>

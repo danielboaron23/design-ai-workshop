@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · Plugins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="../../claude-code-course/deck-stage.js"></script>
+<style>
+.pl-code{background:#04040a;border:1px solid var(--line);border-radius:16px;padding:30px 36px;font-family:var(--mono);font-size:24px;line-height:1.85;color:#c4c1b8;direction:ltr;text-align:left;align-self:stretch;margin-top:8px;}
+.pl-code .pr{color:var(--teal);}
+.pl-code .cmd{color:#fff;}
+.pl-code .arg{color:var(--amber);}
+.pl-code .c{color:#4a4a5e;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="Chapter · Plugins">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">Extending Claude Code · 3 / 3</div>
+    <div class="kicker">Chapter · Plugins</div>
+    <h1 class="hero">Plugins<em>.</em></h1>
+    <div class="cover-lede">A single package for <strong>commands, skills, MCP servers and hooks.</strong> One line gives everyone the same setup.</div>
+  </section>
+
+  <section data-label="Inside a plugin">
+    <div class="eyebrow">What is it?</div>
+    <h1 class="title-sm">Plugin = <em>One package.</em></h1>
+    <div class="lede">Install everything together. Turn on the plugin to activate its capabilities.</div>
+    <div class="wd-grid c2">
+      <div class="card">
+        <div class="cn">COMMANDS</div>
+        <div class="ct">slash commands</div>
+        <div class="cd">The shortcuts we saw, <code>/audit</code> and others, come bundled.</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">SKILLS</div>
+        <div class="ct">Skills</div>
+        <div class="cd">Claude loads relevant instructions without manual file copying.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">MCP</div>
+        <div class="ct">MCP servers</div>
+        <div class="cd">Connections to external tools start when the plugin is enabled.</div>
+      </div>
+      <div class="card coral">
+        <div class="cn">HOOKS</div>
+        <div class="ct">Automations</div>
+        <div class="cd">Actions triggered before a commit or after an edit.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="Installation">
+    <div class="eyebrow">Installation</div>
+    <h1 class="title-sm">Two commands. <em>That’s it.</em></h1>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><div class="sb"><div class="st">Add a marketplace</div><div class="sd">Once. Choose a plugin catalog like Anthropic’s official marketplace.</div></div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><div class="st">Install the plugin</div><div class="sd">by name from that marketplace. Commands, skills and MCP activate together.</div></div></div>
+    </div>
+    <div class="pl-code"><span class="c"># Inside Claude Code</span>
+<span class="pr">/plugin</span> <span class="cmd">marketplace add</span> <span class="arg">anthropics/claude-plugins-official</span>
+<span class="pr">/plugin</span> <span class="cmd">install</span> <span class="arg">mcp-server-dev@claude-plugins-official</span></div>
+  </section>
+
+  <section data-label="Why it matters">
+    <div class="eyebrow">Why care?</div>
+    <h1 class="title-sm">One install. <em>One team setup.</em></h1>
+    <div class="wd-grid c3">
+      <div class="card">
+        <div class="cn">01</div>
+        <div class="ct">One package</div>
+        <div class="cd">All the parts come together, with a single setup.</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">02</div>
+        <div class="ct">Zero configuration</div>
+        <div class="cd">Install → use. MCP and skills activate together.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">03</div>
+        <div class="ct">Team consistency</div>
+        <div class="cd">Everyone installs the same plugin and gets the same tools.</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="../../claude-code-course/workshop-bridge.js"></script>
+</body>
+</html>
